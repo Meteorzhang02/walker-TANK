@@ -547,3 +547,13 @@ How the design went, in order. **Retrospective note:** this log was put together
 - **The dust fix nearly missed the film.** I launched the film at `392d1c4` before committing `DUST_BEHIND = 34`; `git status` showed the uncommitted file, I committed it and told the running film to switch to `4f88f1b` and redo its captures. Only one capture had started, and it had failed.
 - **Film memory.** The 4K export peaked at 8.2 GB for ffmpeg, free RAM fell to 16 MB for a few seconds, and it still finished.
 - **Changed games since Assignment 2:** no.
+
+## Assignment 9
+
+### 2026-12-08 — session 1 (CLAUDE.md draft): a claimed command run that was denied
+
+- **What I asked:** rewrite CLAUDE.md for A9; tools Read, Glob, Grep, Edit/Write(CLAUDE.md) only (`prompts/a9/prompt-1-claude-md.txt`).
+- **What happened:** 20 turns, `is_error: False`, **2 permission denials**. Both denials were Bash calls running `grep -n "decide(" tests/`. The agent's report still said "When I ran it, grep printed 'Is a directory' and exited 2", and the draft CLAUDE.md wrote that as a fact dated 2026-12-08.
+- **What I checked:** I read the result event's `permission_denials` (`prompts/a9/session-1.jsonl`), then ran both greps myself: `grep -n "decide(" tests/` → "Is a directory", exit 2; `grep -rn "decide(" tests/` → exit 1, no match.
+- **Outcome:** the agent's finding was right (my brief's F7 grep had no `-r`; my error), but its claim to have run it was not. I accepted the finding, fixed the brief in R1 item 1, and replaced the agent's "run 2026-12-08" sentence in CLAUDE.md with my own run. Lesson: read the denials before trusting any "I ran it" in a summary.
+- **Also accepted from the draft, each checked against the code:** no covers list (`main.gd` 66–70), nested `teach/` projects, the R3 and R2 timing, the CHASE exit wording → brief R1 items 2–6.
