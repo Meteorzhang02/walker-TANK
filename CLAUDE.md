@@ -18,9 +18,9 @@ No `AGENTS.md` exists in the repository, so there is no `@AGENTS.md` line.
 
 ### Running tests
 
-Always through the wrapper. Usage is `scripts/run-test.sh <file-in-tests/> <fps|realtime> [timeout-seconds]` (line 2). It runs `--headless --path . --script res://tests/<file>` (line 14). A number adds `--fixed-fps <n>` (line 11); `realtime` adds no fps flag (line 9). The timeout is the third argument, default 120 s (line 14). The exit status is Godot's, forced to 1 if the log has `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (line 16). `GODOT=` overrides the exe path (line 7). Git Bash, repo root.
+Always through the wrapper. Usage is `scripts/run-test.sh <file-in-tests/> <fps|realtime> [timeout-seconds]` (line 2). The project is `GODOT_PROJECT`, default `.` (line 9); it runs `--headless --path "$project" --script res://tests/<file>` (line 19). A number adds `--fixed-fps <n>` (line 16); `realtime` adds no fps flag (line 14). The timeout is the third argument, default 120 s (line 19). The exit status is Godot's, forced to 1 if the log has `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (line 21). `GODOT=` overrides the exe path (line 11). Git Bash, repo root.
 
-**Log names** (`run-test.sh` line 13): `logs/<test-name-without-.gd>_<n>fps.log` for a number, `logs/<test-name-without-.gd>_realtime.log` for `realtime`. Each run overwrites the log of the same name. The wrapper has no `GODOT_PROJECT` yet (see *Unconfirmed*).
+**Log names** (`run-test.sh` lines 12, 18): `logs/<project>_<test-name-without-.gd>_<n>fps.log` (or `_realtime.log`), where `<project>` is `game` for the default `.`, else the folder name (`starter`, `solution`). Each run overwrites the log of the same name. `logs/a9-baseline.txt` and the logs committed before the wrapper change use the old names without a prefix.
 
 **Game.** Every run in `logs/a9-baseline.txt` (taken at `feff1be`, before any A9 change); all exit 0 with 0 failures:
 
@@ -50,7 +50,7 @@ bash scripts/run-test.sh test_pins.gd 60                      # 11 passed
 
 These counts must not change after the A9 change (brief §5 line 103, F6 line 151). "N resources still in use at exit" / `at: clear (core/io/resource.cpp:822)` is not a failure. Tests are `extends SceneTree` and end with `quit(1 if failures > 0 else 0)` (e.g. `tests/test_hit_flash.gd` line 60).
 
-**Teaching projects.** `teach/` does not exist yet, and these commands need the `GODOT_PROJECT` change to `scripts/run-test.sh` (brief §4.5 line 90), which is not made yet. The three checks from brief §7 (lines 115, 121–123), each stored identically in both projects:
+**Teaching projects.** `teach/` does not exist yet. `teach/.gdignore` keeps the game project from scanning it (brief R1 item 3). The three checks from brief §7 (lines 115, 121–123), each stored identically in both projects:
 
 ```bash
 GODOT_PROJECT=teach/starter  bash scripts/run-test.sh check_e1_can_see.gd 60
@@ -104,10 +104,10 @@ Exactly one writer per property. A9 adds the AI as the only writer of its own ta
 
 ```bash
 grep -nE "choose_state\(|cover_point\(|can_see\(|decide\(" teach/*/tests/*.gd
-grep -n "decide(" tests/
+grep -rn "decide(" tests/
 ```
 
-  The second command, as written in the brief, searches nothing: run 2026-12-08 it printed `grep: tests/: Is a directory` on stderr and exited 2. So it "prints nothing" on stdout whatever the tests contain. Until the human decides, also run `grep -rn "decide(" tests/` and report both. The first command fails the same way (exit 2, no output) while `teach/` is missing. "Prints nothing" counts only with exit status 1 (no match).
+  Corrected in brief R1 item 1 (2026-12-08): the brief's original `grep -n "decide(" tests/` had no `-r` and searched no file (I ran it: exit 2, "Is a directory"; `grep -rn` exit 1). The agent that drafted this file reported running it, but its Bash call was denied. "Prints nothing" counts only with exit status 1 (no match); the `teach/` grep counts only once `teach/` exists.
 
 - Timing assertions allow for the input delay (1 tick at 60/144, 2 at 30) and one decision tick (0.1 s). Rules timed in R1/R4 are run at 30, 60 and 144.
 - Never put solution code in `teach/starter/` to make a check pass, and never weaken a check so the starter fails or the solution passes. If the starter passes a check, the check is wrong: report it.
@@ -123,24 +123,17 @@ grep -n "decide(" tests/
 
 From brief §5 (lines 101–105) and §4.5 (lines 87–90).
 
-- **Files that may change:** `scripts/enemy.gd` (`_think()` body, `rng_seed`, a `state` read by the debug view), `scripts/main.gd` (`ai_seed`; the `debug_ai` action, F3, in `_setup_input()` via `_add_keys()`; adds the debug draw node), `scripts/run-test.sh` (adds `GODOT_PROJECT` only), `CLAUDE.md`.
-- **Files that may be added:** `scripts/ai/enemy_fsm.gd`, `scripts/ai/ai_debug_draw.gd`, `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`, `teach/` (except the human-written prose above).
+- **Files that may change:** `scripts/enemy.gd` (`_think()` body, `rng_seed`, a `state` read by the debug view), `scripts/main.gd` (`ai_seed`; the `debug_ai` action, F3, in `_setup_input()` via `_add_keys()`; adds the debug draw node; `add_to_group("covers")` on each cover it creates, brief R1 item 2), `scripts/run-test.sh` (`GODOT_PROJECT`, done), `CLAUDE.md`.
+- **Files that may be added:** `scripts/ai/enemy_fsm.gd`, `scripts/ai/ai_debug_draw.gd`, `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`, `teach/` with an empty `teach/.gdignore` (except the human-written prose above).
 - **Unchanged:** YunqiZ movement; input bindings that exist; collision layers and shapes; `tank.gd` (movement, `try_fire()`, health, `take_damage()`, `die()`, `reset_full()`, the A7 state machine and clips); `cover.gd`; `player.gd`; the A7 game-state authority (presentation reads, never writes); the A5 shaders and hit flash; the A6 effects; HUD; audio; pause; the victory screen; `project.godot`; every earlier test and its expected counts.
 - **The one intended gameplay change:** enemy tank behaviour (brief §4). Enemies now fire only when not patrolling. Any other behaviour change, or a changed count in an earlier test, is a bug to report, not to re-baseline.
 - Anything outside the two lists above: ask first.
 
 ## Unconfirmed
 
-Checked against the code at `feff1be` plus the working tree; not guessed.
+Checked against the code at `feff1be` plus the working tree; not guessed. Settled by brief R1 (2026-12-08) and removed from this list: how the AI finds cover (covers group), `GODOT_PROJECT`, nested projects (`teach/.gdignore`), the F7 grep, the R3 moment, the R2 deferred tick, E2 hysteresis.
 
-- **How the AI finds cover.** The brief needs "covers with `stage < 2`" (§4.1 line 60). `main.gd` lines 66–70 create covers as local variables: no list, no group, no `class_name` (`grep` for `covers`, `add_to_group`, `get_nodes_in_group` in `scripts/` finds nothing). §4.5 line 90 does not list a covers registry among the `main.gd` changes. Ask the human before adding one.
-- **`GODOT_PROJECT` in `run-test.sh`.** Not there yet (lines 7–14 always use `--path .`). Unknown: the log name for teaching runs. Line 13 would give starter and solution the same name (`logs/check_e1_can_see_60fps.log`), so the second run overwrites the first.
-- **Nested projects.** Whether the game project's import scan and `class_name` / enum names are disturbed by `teach/starter/` and `teach/solution/` (each with its own `project.godot` inside the game's `res://`). Not tested; `teach/` does not exist.
-- **The F7 grep on `tests/`.** `grep -n "decide(" tests/` (brief lines 132, 152) has no `-r`, so it searches no file (exit 2, "Is a directory", checked 2026-12-08). Whether the brief meant `grep -rn` is for the human to say, under *Revisions*.
-- **The `fired` signal and R3.** R3 (brief line 78) checks line of sight "at each" shell from `fired`. `fired` comes 1/2/5 ticks after `try_fire()` (`tank.gd` lines 211–216), so line of sight at `fired` and at the decision to fire can differ. Which moment R3 means is not stated.
-- **R2 "break the wall with 4 shells".** `cover.gd` line 6 gives 4 hits; the disable is deferred (line 45). Whether "within one decision tick" allows for that one-tick delay is not stated.
 - **F6, earlier tests and enemy fire.** `test_pins.gd` sets `target = null` (line 73) and `test_cover_hit_burst_state.gd` disables the enemies (lines 188–192). I did not read the other earlier tests in full, so I cannot confirm none depends on enemy fire.
-- **E2 hysteresis wording.** §7 line 122 says the state is left "only beyond 480 px". §4.1 also has the `LOSE_TIME` rule. The brief does not say whether `LOSE_TIME` is a second way out of `CHASE` inside 480 px.
 - **The budget.** §6: 0.05 ms per enemy per tick at 12 enemies. Unmeasured; `tests/cost_ai.gd` does not exist.
 - **Shells in the ray.** F1 (line 146) names "a shell" as something the ray could hit. Shells are on layer 0 (`shell.gd` line 17), so mask `1 | 2` should not hit them. I did not run this.
 - `scripts/audio.gd` and the older tests were read only for headers, `quit()` lines and scene loads. Test commands assume Git Bash with GNU `timeout`.
