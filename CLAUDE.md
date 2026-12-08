@@ -4,45 +4,76 @@ No `AGENTS.md` exists in the repository, so there is no `@AGENTS.md` line.
 
 ## Project context
 
-- **Engine:** Godot 4.7.2 stable (`README.md` line 6; `scripts/run-test.sh` line 7 runs `Godot_v4.7.2-stable_win64_console.exe`). `project.godot` line 19 (`config/features=PackedStringArray("4.7")`).
-- **Renderer:** Forward+, the engine default: `project.godot` has no `rendering/` section (`README.md` line 6 says "Forward+ (engine default)"). Human-confirmed in Project Settings, 2026-10-27.
-- **Layout:** `project.godot` is at the repository root; there is no `godot/` folder. Brief paths map to `tests/`, `animations/`, `shaders/` (`CHANGE-BRIEF.md` line 7). `animations/` does not exist yet. Neither do `tools/bake_tank_clips.gd`, `tools/make_dust_sheet.gd`, `assets/game/fx/` or `previews/shoot_preview.tscn`; the brief names them.
-- **2D:** viewport 1280×720, stretch `canvas_items` (`project.godot` lines 23–25). Main scene `res://scenes/main.tscn` (`project.godot` line 18): one `Node2D` with `scripts/main.gd` (`scenes/main.tscn` lines 5–6).
-- **Clip 1, `track_dust` (brief lines 21–28, 63–69):** Sprite2D `Dust` under Node2D `DustMount`, driven by an AnimationPlayer `MotionAnim` with a `frame` track. Sheet `assets/game/fx/track_dust_sheet.png`, 4×1 cells of 16×16, 10 fps, looping.
-- **Clip 2, `shoot` (brief lines 30–36, 71–82):** cutout rig. `Suspension` (Node2D) holds `hull` and `turret`; AnimationPlayer `FireAnim` plays the clip, baked by `tools/bake_tank_clips.gd` into `animations/fire_clips.tres`. 30 fps, length 5/30 s, no loop.
-- **State machine owner:** `scripts/tank.gd`. No AnimationTree, no AnimatedSprite2D (brief line 88). The three state variables are changed only there (brief line 88).
-- **Tank code today (nothing of A7 exists yet):** `tank.gd` `_ready()` (line 42) adds `hull` (lines 54–56) and `turret` (lines 57–60) as direct children, plus `smoke` (line 61) and `flames` (line 64). `_physics_process()` is line 116; it returns on `is_dead` at lines 120–121, then calls `_think()`. It writes `hull.position` and `turret.position` at lines 132–133. `try_fire()` is line 143; it spawns the shell, muzzle FX and fire sound on the press tick (lines 148–151).
-- **Tank classes:** `scripts/player.gd` (YunqiZ) and `scripts/enemy.gd` extend `tank.gd` (line 1 of each). `player.gd` `_think()` (line 7) polls `Input.is_action_pressed("fire")` (line 13) and calls `try_fire()`. `enemy.gd` calls `try_fire()` at line 32. `move_dir` is set in `_think()` (`player.gd` line 11, `enemy.gd` line 27).
-- **Scenes the clips appear in:** `scenes/main.tscn` — `main.gd` builds the player (lines 71–76) and three enemies (lines 80–93) under `World/Actors` (lines 53–56). `scenes/gallery.tscn` — `scripts/gallery.gd` preloads `tank.gd` and `enemy.gd` (lines 5–6) and builds tanks with them. Previews (`previews/`, `effects/`) hold A6 files only.
-- **A5/A6 code on the tank:** `scripts/hit_flash_driver.gd` is attached to YunqiZ only (`main.gd` line 79) and drives the ShaderMaterial shared by `hull` and `turret`. `tank.gd` instances `effects/damage_smoke.tscn` as `smoke` (A6). `smoke` and `flames` stay direct children of the tank; only `hull` and `turret` move under `Suspension`.
-- **Tests, always through the wrapper.** Usage is `scripts/run-test.sh <file-in-tests/> <fps|realtime> [timeout-seconds]` (line 2). It runs `--headless --path . --script res://tests/<file>`. A number adds `--fixed-fps <n>` and logs to `logs/<name>_<n>fps.log`. `realtime` adds no fps flag and logs to `logs/<name>_realtime.log` (lines 8–13). The timeout is the third argument, default 120 s (line 14). The exit status is Godot's, forced to 1 if the log has `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (line 16). `GODOT=` overrides the exe path (line 7). Git Bash, repo root:
+- **Engine:** Godot 4.7.2 stable (`README.md` line 7; `scripts/run-test.sh` line 7 runs `Godot_v4.7.2-stable_win64_console.exe`). `project.godot` line 19 (`config/features=PackedStringArray("4.7")`).
+- **Renderer:** Forward+, the engine default: `project.godot` has no `rendering/` section (`README.md` line 7 says "Forward+ (engine default)"). Human-confirmed in Project Settings, 2026-10-27.
+- **Layout:** `project.godot` is at the repository root; there is no `godot/` folder. `res://` is the repository root, so `tests/`, `scripts/`, `scenes/` are top-level folders. The A7 files exist: `animations/fire_clips.tres`, `animations/motion_clips.tres`, `tools/bake_tank_clips.gd`, `tools/make_dust_sheet.gd`, `assets/game/fx/track_dust_sheet.png`, `previews/shoot_preview.tscn`.
+- **Does not exist yet (A9, brief §4.5 lines 89–90):** `teach/` (no starter, no solution), `scripts/ai/` (`enemy_fsm.gd`, `ai_debug_draw.gd`), `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`.
+- **2D:** viewport 1280×720, stretch `canvas_items` (`project.godot` lines 23–25). Main scene `res://scenes/main.tscn` (`project.godot` line 18): one `Node2D` with `scripts/main.gd` (`scenes/main.tscn` lines 5–6). `main.gd` builds everything in `_ready()` (line 42): covers (lines 66–70), YunqiZ (lines 71–79), three enemies (lines 80–93) under `World/Actors` (lines 53–56).
+- **Enemy today (`scripts/enemy.gd`, the code A9 replaces):** `extends "res://scripts/tank.gd"` (line 1). `target`, `arena`, `_wp`, `_wp_left`, `_rng` (lines 5–9). `_ready()` calls `_rng.randomize()` (line 14) and sets `reload_left = _rng.randf_range(1.5, 3.0)` (line 15). `_think()` (lines 18–33): no-target guard (lines 19–21), waypoint wander (lines 22–27), turret `lerp_angle` at `delta * 3.0` (line 29), fire rule — reloaded, < 700 px, aim off < 0.15 rad, line of sight; reload `reload_time + randf_range(0, 1)` (lines 30–33). `_has_line_of_sight()` (lines 36–39): ray on mask `1 | 2`, exclude `[get_rid()]`, true only if the first collider is `target`. No `rng_seed`, no `state` yet.
+- **Main today:** no `ai_seed`, no `debug_ai` action, no debug draw node. `_setup_input()` is lines 100–113, `_add_keys()` lines 116–123 (skips an action that already exists, line 117). Enemies get `max_health = 75`, `speed = 70.0`, `reload_time = 1.8`, `target = player` (lines 85–90). `level_won` is `main.gd` line 26, set at line 290.
+- **Tank (`scripts/tank.gd`, unchanged in A9):** `signal fired(tank)` (line 6), emitted on the shoot clip's active tick, not on the `try_fire()` call (lines 211–216). Tanks are on collision layer 2, mask `1 | 2` (lines 58–59). `_physics_process()` (line 160): `_weapon_tick()` before the `is_dead` return (lines 165–168), then `_think(delta)` (line 169). `try_fire()` (lines 228–238) returns false if dead, already firing, reloading, or `world == null`. `take_damage()` lines 250–262, `die()` 266–280, `reset_full()` 294–302. A7 state variables `_motion`, `_weapon`, `_fire_ticks` (lines 47–49).
+- **Cover (`scripts/cover.gd`):** layer 1, mask 0 (lines 17–18). `stage` 0 intact → 1 cracked after 2 hits → 2 broken after 4 hits (lines 5–6, 37). At `stage == 2` the shape is disabled with `set_deferred` (lines 44–45). Arena bounds are also layer 1 (`main.gd` line 139). Shells are layer 0, mask `1 | 2` (`scripts/shell.gd` lines 17–18); a shell calls `take_hit()` on cover (lines 45–46) or `take_damage()` on a tank (lines 47–48).
+- **Other users of `enemy.gd`:** `scripts/gallery.gd` preloads `tank.gd` and `enemy.gd` (lines 5–6). `scripts/player.gd` (YunqiZ) polls input in `_think()` (lines 7–14).
+- **A5/A6/A7 on the tank:** `scripts/hit_flash_driver.gd` is attached to YunqiZ only (`main.gd` line 79). `tank.gd` instances `effects/damage_smoke.tscn` as `smoke` (line 105). `MotionAnim` and `FireAnim` load `animations/motion_clips.tres` and `animations/fire_clips.tres` (lines 93–104).
+
+### Running tests
+
+Always through the wrapper. Usage is `scripts/run-test.sh <file-in-tests/> <fps|realtime> [timeout-seconds]` (line 2). It runs `--headless --path . --script res://tests/<file>` (line 14). A number adds `--fixed-fps <n>` (line 11); `realtime` adds no fps flag (line 9). The timeout is the third argument, default 120 s (line 14). The exit status is Godot's, forced to 1 if the log has `SHADER ERROR`, `SCRIPT ERROR` or `Failed loading resource` (line 16). `GODOT=` overrides the exe path (line 7). Git Bash, repo root.
+
+**Log names** (`run-test.sh` line 13): `logs/<test-name-without-.gd>_<n>fps.log` for a number, `logs/<test-name-without-.gd>_realtime.log` for `realtime`. Each run overwrites the log of the same name. The wrapper has no `GODOT_PROJECT` yet (see *Unconfirmed*).
+
+**Game.** Every run in `logs/a9-baseline.txt` (taken at `feff1be`, before any A9 change); all exit 0 with 0 failures:
 
 ```bash
-bash scripts/run-test.sh test_hit_flash.gd 30      # also 60, 144   (50 passed)
-bash scripts/run-test.sh test_materials.gd 60                      # 76
-bash scripts/run-test.sh check_tools_parse.gd 60                   # 9
-bash scripts/run-test.sh check_a3_assets.gd 60                    # PASS (0 failures)
-bash scripts/run-test.sh test_sound_triggers.gd 60                 # RESULT: 0 failed
-bash scripts/run-test.sh test_cover_hit_burst_config.gd 60         # 128
-bash scripts/run-test.sh test_cover_hit_burst_state.gd 30          # also 60, 144 (82)
-bash scripts/run-test.sh test_damage_smoke_config.gd 60            # 76
-bash scripts/run-test.sh test_damage_smoke_state.gd 30             # also 60, 144 (81)
-bash scripts/run-test.sh <test>.gd realtime 180                    # realtime mode, optional timeout
+bash scripts/run-test.sh test_hit_flash.gd 30                 # 50 passed
+bash scripts/run-test.sh test_hit_flash.gd 60                 # 50 passed
+bash scripts/run-test.sh test_hit_flash.gd 144                # 50 passed
+bash scripts/run-test.sh test_materials.gd 60                 # 76 passed
+bash scripts/run-test.sh check_tools_parse.gd 60              # 9 passed
+bash scripts/run-test.sh check_a3_assets.gd 60                # 18 passed, "RESULT: PASS (0 failure(s))"
+bash scripts/run-test.sh test_sound_triggers.gd 60            # 8 passed
+bash scripts/run-test.sh test_cover_hit_burst_config.gd 60    # 128 passed
+bash scripts/run-test.sh test_cover_hit_burst_state.gd 30     # 82 passed
+bash scripts/run-test.sh test_cover_hit_burst_state.gd 60     # 82 passed
+bash scripts/run-test.sh test_cover_hit_burst_state.gd 144    # 82 passed
+bash scripts/run-test.sh test_damage_smoke_config.gd 60       # 76 passed
+bash scripts/run-test.sh test_damage_smoke_state.gd 30        # 81 passed
+bash scripts/run-test.sh test_damage_smoke_state.gd 60        # 81 passed
+bash scripts/run-test.sh test_damage_smoke_state.gd 144       # 81 passed
+bash scripts/run-test.sh test_clip_readback.gd 60             # 49 passed
+bash scripts/run-test.sh test_anim_states.gd 30               # 34 passed
+bash scripts/run-test.sh test_anim_states.gd 60               # 34 passed
+bash scripts/run-test.sh test_anim_states.gd 144              # 34 passed
+bash scripts/run-test.sh test_anim_edges.gd 60                # 27 passed
+bash scripts/run-test.sh test_pins.gd 60                      # 11 passed
 ```
 
-- Baseline: `logs/a7-baseline.txt` (all runs exit 0, counts as above). "N resources still in use at exit" is not a failure. Every test is `extends SceneTree` and `quit(1)` on a failure (e.g. `test_hit_flash.gd` line 60).
+These counts must not change after the A9 change (brief §5 line 103, F6 line 151). "N resources still in use at exit" / `at: clear (core/io/resource.cpp:822)` is not a failure. Tests are `extends SceneTree` and end with `quit(1 if failures > 0 else 0)` (e.g. `tests/test_hit_flash.gd` line 60).
+
+**Teaching projects.** `teach/` does not exist yet, and these commands need the `GODOT_PROJECT` change to `scripts/run-test.sh` (brief §4.5 line 90), which is not made yet. The three checks from brief §7 (lines 115, 121–123), each stored identically in both projects:
+
+```bash
+GODOT_PROJECT=teach/starter  bash scripts/run-test.sh check_e1_can_see.gd 60
+GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e1_can_see.gd 60
+GODOT_PROJECT=teach/starter  bash scripts/run-test.sh check_e2_choose_state.gd 60
+GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e2_choose_state.gd 60
+GODOT_PROJECT=teach/starter  bash scripts/run-test.sh check_e3_cover_point.gd 60
+GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e3_cover_point.gd 60
+```
+
+- **Starter: must FAIL, on an assertion.** Exit 1, with the check's own failure message from brief §7 (the column "Failure message for a typical wrong answer") in the log. A `SCRIPT ERROR`, `Failed loading resource`, a parse error, a missing scene or a timeout is a failure for the **wrong reason**: it means the starter is broken, not that the learner's function is wrong. Read the log; never count a non-zero exit alone as the expected FAIL.
+- **Solution: must PASS.** Exit 0, 0 failures, and no `SCRIPT ERROR` / `SHADER ERROR` / `Failed loading resource` in the log.
 
 ## Headless facts
 
-- A headless run uses a dummy renderer: it draws nothing. Tests prove node state, properties and timing, never what the screen shows. Every look is a human check recorded in `TEST-REPORT.md`.
+- A headless run uses a dummy renderer: it draws nothing. Tests prove node state, properties and timing, never what the screen shows. Every look (R10, the debug view) is a human check recorded in `TEST-REPORT.md`.
 - Headless does report shader parse errors: a deleted semicolon in `shaders/hit_flash.gdshader` printed `SHADER ERROR` and exited 1 (`logs/mutation1_semicolon_60fps.log`).
-- Headless `realtime` runs are paced at about 1/144 s, so frame time prices nothing; GPU render time reads 0 headless (`tests/price_measure.gd`).
-- Headless window is 64×64, so mouse positions need `get_final_transform()`. `process_mode = DISABLED` removes a body from physics; use KEEP_ACTIVE.
-- A headless run advances clips and reads their structure (tracks, keys, `step`, `loop_mode`, `current_animation`); it draws nothing, so it never shows whether motion reads.
-- Key times are saved as 32-bit floats (`0.033333335` in `animations/fire_clips.tres`): compare with half a frame period, never `==`.
-- `value_track_get_update_mode()` is asked only of value tracks (`tests/test_clip_readback.gd`).
-- `Input.parse_input_event` is buffered: the game sees an injected action 1 tick later at 60/144 and 2 ticks later at `--fixed-fps 30` (`tests/test_pins.gd` PIN-0, `tests/test_anim_states.gd`).
-- Frame strips come from a windowed Movie Maker run of `previews/shoot_preview.tscn`, which I start; it moves the real mouse.
+- Headless `realtime` runs are paced at about 1/144 s, so frame time prices nothing; GPU render time reads 0 headless (`tests/price_measure.gd`). The A9 budget is CPU time (brief §6).
+- Headless window is 64×64, so mouse positions need `get_final_transform()` (`tests/test_cover_hit_burst_state.gd` line 136). `process_mode = DISABLED` removes a body from physics; set `disable_mode = DISABLE_MODE_KEEP_ACTIVE` first (same file, lines 188–192).
+- `Input.parse_input_event` is buffered: the game sees an injected action 1 tick later at 60/144 and 2 ticks later at `--fixed-fps 30` (`tests/test_pins.gd` lines 15–16 and PIN-0 at line 150; `tests/test_anim_states.gd`).
+- The `fired` signal comes `_ticks_for_frame(1)` physics ticks after the `try_fire()` call (`tank.gd` lines 184–185, 211–216): round(fps / 30), so 1 tick at 30, 2 at 60, 5 at 144.
+- A broken wall's shape is disabled deferred (`cover.gd` line 45): a ray on the same tick may still hit it.
+- A headless run advances clips and reads their structure; key times are 32-bit floats (`0.033333335` in `animations/fire_clips.tres` line 12): compare with half a frame period, never `==`.
 
 ## Current change
 
@@ -51,41 +82,65 @@ bash scripts/run-test.sh <test>.gd realtime 180                    # realtime mo
 ## Ownership
 
 - Every file in `shaders/` is hand-written by the human. An agent never creates, edits, reformats or "fixes" a file in `shaders/`. If a shader looks wrong, report it and stop. `shaders/standard_generated.gdshader` and `shaders/particles_generated.gdshader` are saved by the human from Godot's converters.
-- Clips live as resources in `animations/` or in the scene that owns them, and are never built in code at runtime. Building one in `tools/bake_tank_clips.gd` and saving it with `ResourceSaver.save()` is the brief's route; `tank.gd` loads the saved resource and only plays it.
-- `CHANGE-BRIEF.md` is the human's spec. Its original text is never edited; changes go only under *Revisions*, dated, and only when the human asks. `LANGUAGE-NOTES.md` is written by the human.
+- `CHANGE-BRIEF.md` is the human's spec. Its original text is never edited; changes go only under *Revisions* (line 163), dated, and only when the human asks. `LANGUAGE-NOTES.md` is written by the human.
+- Written by the human; agents never create, edit or reformat them:
+  - in `CHANGE-BRIEF.md`: the learner (§2, line 21), the learning objectives (§3, lines 23–30), the exercise plan (§7, lines 113–132) and the predicted learner challenges (§8, lines 134–140);
+  - the prose of `teach/TUTORIAL.md`, `teach/DEBUGGING.md` and `teach/REPORT.md`.
+- Agents may write code blocks and commands for those documents, and give them to the human to paste in. An agent does not paste them itself.
+- Clips (A7) live as resources in `animations/`, baked by `tools/bake_tank_clips.gd`; `tank.gd` only loads and plays them. A9 adds no clip.
 
 ## One authority
 
-Exactly one node writes each animated property (brief lines 38–45). Never add a second writer to a node that has one.
+Exactly one writer per property. A9 adds the AI as the only writer of its own tank's decisions (brief R9, line 84):
 
-- `Dust.frame`: only `MotionAnim`.
-- `DustMount.position` and `.visible`: only `tank.gd` (behind the tank; visible only while `MOVING`).
-- `Suspension.position` and `.scale`: only `FireAnim`. Do not point the per-tick position code in `tank.gd` at `Suspension`.
-- `hull`, `turret` `texture`, `flip_h`, `position`: only `tank.gd` (the A2 code, lines 126–133, unchanged).
-- Which clip plays on `MotionAnim` and `FireAnim`: only the `tank.gd` state machine. `autoplay` stays empty.
-- Two AnimationPlayers, so firing while driving does not stop the dust.
+- `enemy.gd` / `scripts/ai/enemy_fsm.gd` write only their own tank's `move_dir`, `aim_angle`, AI state and AI timers, and call only `try_fire()`. They never write YunqiZ, cover, `world`, or any tank's `health` / `is_dead`. (Tests, not the AI, may call `take_damage()` as a shell would, brief R5 line 80.)
+- `scripts/ai/ai_debug_draw.gd` reads enemy state; it never writes it (brief §4.6 line 94).
+- The A7 authorities are unchanged: `tank.gd` alone writes `_motion`, `_weapon`, `_fire_ticks`, `DustMount`, `hull`/`turret` texture, `flip_h`, `position`; `MotionAnim` alone writes `Dust.frame`; `FireAnim` alone writes `Suspension.position` / `.scale`.
+
+## AI tests
+
+- Tests drive the real loop: instance `scenes/main.tscn` (or `scenes/ai_cover_yard.tscn`), set `ai_seed` before adding it to the tree, place YunqiZ at fixed positions before the first tick, run with a pinned `--fixed-fps`, and after setup move YunqiZ only by `Input.parse_input_event` (brief §4.3 lines 68–70). Walls are broken with shells; damage is dealt with `take_damage()`.
+- Tests read state, positions, `move_dir`, the `fired` signal and cover `stage`. They never call `decide()`, `choose_state()`, `cover_point()` or `can_see()` directly. Both commands from brief §9 F7 (line 152) must print nothing:
+
+```bash
+grep -nE "choose_state\(|cover_point\(|can_see\(|decide\(" teach/*/tests/*.gd
+grep -n "decide(" tests/
+```
+
+  The second command, as written in the brief, searches nothing: run 2026-12-08 it printed `grep: tests/: Is a directory` on stderr and exited 2. So it "prints nothing" on stdout whatever the tests contain. Until the human decides, also run `grep -rn "decide(" tests/` and report both. The first command fails the same way (exit 2, no output) while `teach/` is missing. "Prints nothing" counts only with exit status 1 (no match).
+
+- Timing assertions allow for the input delay (1 tick at 60/144, 2 at 30) and one decision tick (0.1 s). Rules timed in R1/R4 are run at 30, 60 and 144.
+- Never put solution code in `teach/starter/` to make a check pass, and never weaken a check so the starter fails or the solution passes. If the starter passes a check, the check is wrong: report it.
+- Pin first (brief §5 line 105): the pin test of today's enemy behaviour is committed before `enemy.gd` changes; the change and the re-pin are separate commits. Commit only when the human asks.
 
 ## Godot 4 names
 
-- Use `AnimationPlayer`, `Animation`, `AnimationLibrary`, `Sprite2D` with `hframes` / `vframes` / `frame`. Never `AnimatedSprite` (Godot 3) and, by the brief, no `AnimatedSprite2D` either.
-- Loop is `Animation.loop_mode` with `Animation.LOOP_NONE` / `LOOP_LINEAR`. Never the Godot 3 boolean `loop`; it loads without error and changes nothing (brief line 154). Always read `loop_mode` back.
-- Speed is `AnimationPlayer.speed_scale`, never `playback_speed`. Frame length is `Animation.step` and `Animation.length`.
-- Callback clock: `callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS` (brief lines 110–111). Update mode `Animation.UPDATE_DISCRETE` for the frame track.
-- Particle names from A6 still apply: `CPUParticles2D`, `GPUParticles2D`, `ParticleProcessMaterial`, the `_min` / `_max` pairs, never Godot 3 `Particles2D` / `ParticlesMaterial`.
-- `track_problems()` is a helper in `tests/test_clip_readback.gd`, taken from the assignment; it is not an engine name.
-- Not yet checked in this build: `AnimationPlayer.autoplay`, `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`, `Animation.step`, `value_track_set_update_mode()`. `tests/test_clip_readback.gd` reads each one back; until it passes, say so instead of guessing.
+- Ray query: `PhysicsRayQueryParameters2D.create(from, to, collision_mask, exclude)` and `get_world_2d().direct_space_state.intersect_ray(q)`, which returns an empty `Dictionary` on no hit, else `collider`, `position`, … (as used in `enemy.gd` lines 37–39). `exclude` takes RIDs (`get_rid()`), not nodes.
+- `RandomNumberGenerator`: `.seed`, `.randomize()`, `.randf_range()`.
+- Animation names from A7 still apply (`AnimationPlayer`, `Animation.loop_mode`, `speed_scale`, `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`); A9 does not touch them. `tests/test_clip_readback.gd` reads them back (49 passed in `logs/a9-baseline.txt` line 17). No `AnimationTree` for the AI (brief §10 line 156).
 
 ## Out of scope
 
-- Do not change `collision`, movement, input, `reload_time`, the recoil kick, enemy AI, HUD, audio, music, pause handling or the victory screen (brief line 119).
-- Do not change `shaders/`, the A5 hit flash and `hit_flash_driver.gd`, the A6 effects in `effects/`, `project.godot`, `scripts/run-test.sh`, or the existing tests and their expectations.
-- Health stays as it is: `take_damage()`, `die()`, `reset_full()` and `modulate`. Presentation code may read game state; it never writes it.
-- The one intended gameplay change: the shell, muzzle FX and fire sound move from the press tick to frame 1, two physics ticks later (brief line 127). Pins that read them on the press tick may change by that and nothing else.
-- No new clips beyond `track_dust` and `shoot`, no AnimationTree, no method track, no 3D scene change.
+From brief §5 (lines 101–105) and §4.5 (lines 87–90).
+
+- **Files that may change:** `scripts/enemy.gd` (`_think()` body, `rng_seed`, a `state` read by the debug view), `scripts/main.gd` (`ai_seed`; the `debug_ai` action, F3, in `_setup_input()` via `_add_keys()`; adds the debug draw node), `scripts/run-test.sh` (adds `GODOT_PROJECT` only), `CLAUDE.md`.
+- **Files that may be added:** `scripts/ai/enemy_fsm.gd`, `scripts/ai/ai_debug_draw.gd`, `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`, `teach/` (except the human-written prose above).
+- **Unchanged:** YunqiZ movement; input bindings that exist; collision layers and shapes; `tank.gd` (movement, `try_fire()`, health, `take_damage()`, `die()`, `reset_full()`, the A7 state machine and clips); `cover.gd`; `player.gd`; the A7 game-state authority (presentation reads, never writes); the A5 shaders and hit flash; the A6 effects; HUD; audio; pause; the victory screen; `project.godot`; every earlier test and its expected counts.
+- **The one intended gameplay change:** enemy tank behaviour (brief §4). Enemies now fire only when not patrolling. Any other behaviour change, or a changed count in an earlier test, is a bug to report, not to re-baseline.
+- Anything outside the two lists above: ask first.
 
 ## Unconfirmed
 
-- Whether `test_hit_flash.gd` (line 239) and `test_sound_triggers.gd` (lines 32, 36) still pass with the shell and sound two ticks late. The brief expects pin changes (line 127); I did not read those tests in full.
-- The clock disagreement is unmeasured: the brief has a placeholder (line 114).
-- The weapon tick that runs before the `is_dead` return (brief) does not exist yet; it is added in the wiring step. Today the return is at `tank.gd` lines 120–121.
+Checked against the code at `feff1be` plus the working tree; not guessed.
+
+- **How the AI finds cover.** The brief needs "covers with `stage < 2`" (§4.1 line 60). `main.gd` lines 66–70 create covers as local variables: no list, no group, no `class_name` (`grep` for `covers`, `add_to_group`, `get_nodes_in_group` in `scripts/` finds nothing). §4.5 line 90 does not list a covers registry among the `main.gd` changes. Ask the human before adding one.
+- **`GODOT_PROJECT` in `run-test.sh`.** Not there yet (lines 7–14 always use `--path .`). Unknown: the log name for teaching runs. Line 13 would give starter and solution the same name (`logs/check_e1_can_see_60fps.log`), so the second run overwrites the first.
+- **Nested projects.** Whether the game project's import scan and `class_name` / enum names are disturbed by `teach/starter/` and `teach/solution/` (each with its own `project.godot` inside the game's `res://`). Not tested; `teach/` does not exist.
+- **The F7 grep on `tests/`.** `grep -n "decide(" tests/` (brief lines 132, 152) has no `-r`, so it searches no file (exit 2, "Is a directory", checked 2026-12-08). Whether the brief meant `grep -rn` is for the human to say, under *Revisions*.
+- **The `fired` signal and R3.** R3 (brief line 78) checks line of sight "at each" shell from `fired`. `fired` comes 1/2/5 ticks after `try_fire()` (`tank.gd` lines 211–216), so line of sight at `fired` and at the decision to fire can differ. Which moment R3 means is not stated.
+- **R2 "break the wall with 4 shells".** `cover.gd` line 6 gives 4 hits; the disable is deferred (line 45). Whether "within one decision tick" allows for that one-tick delay is not stated.
+- **F6, earlier tests and enemy fire.** `test_pins.gd` sets `target = null` (line 73) and `test_cover_hit_burst_state.gd` disables the enemies (lines 188–192). I did not read the other earlier tests in full, so I cannot confirm none depends on enemy fire.
+- **E2 hysteresis wording.** §7 line 122 says the state is left "only beyond 480 px". §4.1 also has the `LOSE_TIME` rule. The brief does not say whether `LOSE_TIME` is a second way out of `CHASE` inside 480 px.
+- **The budget.** §6: 0.05 ms per enemy per tick at 12 enemies. Unmeasured; `tests/cost_ai.gd` does not exist.
+- **Shells in the ray.** F1 (line 146) names "a shell" as something the ray could hit. Shells are on layer 0 (`shell.gd` line 17), so mask `1 | 2` should not hit them. I did not run this.
 - `scripts/audio.gd` and the older tests were read only for headers, `quit()` lines and scene loads. Test commands assume Git Bash with GNU `timeout`.

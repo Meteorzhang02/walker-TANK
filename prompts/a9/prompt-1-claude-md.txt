@@ -1,0 +1,36 @@
+Read CLAUDE.md, CHANGE-BRIEF.md, scripts/run-test.sh, logs/a9-baseline.txt,
+scripts/enemy.gd and scripts/main.gd first. CHANGE-BRIEF.md is the contract
+for Assignment 9 and must not be edited.
+
+Rewrite CLAUDE.md for Assignment 9. Edit only CLAUDE.md. Do not commit.
+
+1. "Project context": keep the engine, renderer, layout and headless facts
+   that are still true, each with a file and line reference. Remove the
+   Assignment 7 "does not exist yet" notes that are now false. Give the
+   exact check commands for:
+   - the game: every run in logs/a9-baseline.txt, with its expected count;
+   - the starter and the solution, using
+     GODOT_PROJECT=teach/starter bash scripts/run-test.sh <check>.gd 60 and
+     GODOT_PROJECT=teach/solution bash scripts/run-test.sh <check>.gd 60
+     for the three checks named in CHANGE-BRIEF.md section 7. Say that
+     teach/ does not exist yet. Say what each must do: FAIL on an assertion
+     on the starter (a SCRIPT ERROR is the wrong reason), PASS on the
+     solution.
+   - the log names scripts/run-test.sh now writes.
+2. "Ownership": keep the shaders/ and CHANGE-BRIEF.md rules. Add: the
+   learner, the learning objectives, the exercise plan and the predicted
+   learner challenges in CHANGE-BRIEF.md, and the prose of
+   teach/TUTORIAL.md, teach/DEBUGGING.md and teach/REPORT.md, are written
+   by the human; agents never create, edit or reformat them. Agents may
+   write code blocks and commands that the human pastes in.
+3. "Out of scope": replace the Assignment 7 list with the boundaries in
+   CHANGE-BRIEF.md section 5 and the files list in section 4.5.
+4. Add "AI tests": tests drive the real loop (seeded ai_seed, pinned
+   --fixed-fps, YunqiZ moved by Input.parse_input_event after setup) and
+   never call decide(), choose_state(), cover_point() or can_see()
+   directly; the grep commands in CHANGE-BRIEF.md section 9 F7 must print
+   nothing. Never put solution code in teach/starter/ to make a check pass.
+5. "Unconfirmed": list anything in the brief you could not confirm from
+   the code, with the line you checked. Do not guess.
+
+Then show me the full new CLAUDE.md.
