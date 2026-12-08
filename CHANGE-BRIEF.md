@@ -163,3 +163,15 @@ This command must print nothing. The game-side tests are covered separately by `
 ## Revisions
 
 (dated revisions are added below during this assignment)
+
+### R1 — 2026-12-08, after reviewing the agent's CLAUDE.md draft (session 1)
+
+The agent's "Unconfirmed" list found real gaps. I checked each against the code.
+
+1. **F7 grep.** `grep -n "decide(" tests/` has no `-r`, so it searches no file (exit 2, "Is a directory"; I ran it). Corrected to `grep -rn "decide(" tests/`. "Prints nothing" counts only with exit status 1. The `teach/*/tests/*.gd` grep counts only once `teach/` exists.
+2. **Cover list.** `main.gd` lines 66–70 keep covers in local variables. `main.gd` now also calls `add_to_group("covers")` on each cover it creates, and `scenes/ai_cover_yard.tscn` does the same for its walls. `enemy_fsm.gd` reads `get_tree().get_nodes_in_group("covers")`. `cover.gd` stays unchanged. This is added to §4.5's `main.gd` changes.
+3. **Nested projects.** `teach/` gets an empty `teach/.gdignore`, so the game project does not scan `teach/starter/` or `teach/solution/`; each still opens on its own.
+4. **R2 timing.** A broken wall's shape is disabled deferred (`cover.gd` line 45), so "within one decision tick" is counted from the physics tick after the fourth hit.
+5. **R3 moment.** Line of sight is checked on the press tick: the `fired` tick minus `_ticks_for_frame(1)` (1 at 30 fps, 2 at 60, 5 at 144). The test records line of sight every tick.
+6. **"Seen" while chasing.** In `CHASE` or `ATTACK`, YunqiZ counts as seen while the ray reaches him and the distance is ≤ 480 px (the exit range). `LOSE_TIME` (2.0 s) runs from the last tick he was seen. So `CHASE` ends 2 s after YunqiZ goes beyond 480 px or behind a wall; inside 480 px with line of sight the tank never leaves `CHASE`.
+7. **E2 hysteresis check (my exercise design).** Because of item 6, a version without hysteresis is held in `CHASE` by `LOSE_TIME`, so the 425/430 px test cannot tell it from a correct one. The check moves to the attack boundary, which has no such hold: YunqiZ drives in to 290 px (`ATTACK`), then parks at 305 px and at 320 px for 1 s each. Correct: one switch into `ATTACK` and no switch after it (exit is beyond 340 px). Without hysteresis: `ATTACK → CHASE` at 305 px, so the check fails with "Left ATTACK at 305 px — once in ATTACK, the tank should stay until YunqiZ is beyond 340 px (ATTACK_RANGE_EXIT)."
