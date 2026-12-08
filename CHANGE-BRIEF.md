@@ -1,174 +1,165 @@
-# CHANGE-BRIEF — Assignment 7: Animation (walker-TANK)
+# CHANGE-BRIEF — Assignment 9: a finite state machine for the enemy tanks, and a tutorial that teaches it
 
-Date: 2026-11-20 · Godot 4.7.2 · repository `walker-TANK`
+CSYE 7270 · Assignment 9 · walker-TANK · Godot 4.7.2 stable · Forward+ · Windows 11
+Previous brief (Assignment 7) is kept in history at tag `a7`. This file is the contract for tag `a9`.
+This brief is committed before the first agent prompt of Assignment 9.
 
-This replaces the A6 brief (kept at tag `a6`). Later changes go in *Revisions* at the end, dated.
+Connection to Assignment 8: my pitch was "one finished level". Enemy tanks that decide what to do, instead of wandering at random, are part of that level, so this assignment is its first piece.
 
-Project note: `project.godot` is at the repository root, so the assignment's `godot/` paths map to the root (`godot/tests/` → `tests/`, `godot/animations/` → `animations/`, `godot/shaders/` → `shaders/`). All tests run through `scripts/run-test.sh`.
+---
 
-## Facts this brief is built on
+## 1. The technique
 
-- Every tank (player and enemies) runs `scripts/tank.gd`; `scripts/player.gd` and `scripts/enemy.gd` extend it.
-- `tank.gd` `_ready()` builds the tank's nodes in code: `hull` and `turret` (Sprite2D, scale 0.5).
-- Facing is shown by swapping textures, not by rotation: `_set_sprite()` writes `texture` and `flip_h` from `_slot_for()` (8 slots, 5 textures, 3 mirrored).
-- Every physics tick `_physics_process()` writes `hull.position` and `turret.position` (idle shake, moving wobble, recoil kick).
-- `player.gd` `_think()` polls `Input.is_action_pressed("fire")` and calls `try_fire()`, inside `_physics_process()`.
-- `try_fire()` today spawns the shell, the muzzle FX and the fire sound on the press tick; `reload_time` is 0.8 s.
-- A2 made no track-rolling frames (TEST-REPORT, "Character against the sheet").
+**What it is.** A finite state machine (FSM) that decides for each enemy tank. The tank is always in exactly one state: `PATROL`, `CHASE`, `ATTACK` or `TAKE_COVER`. On a fixed decision tick it reads what it can perceive (distance to YunqiZ, line of sight, its own health, which cover is still standing) and either stays or moves to another state. Each state sets the tank's `move_dir` and `aim_angle` and may call `try_fire()`.
 
-## The two clips
+**Why it is worth teaching.** An FSM is the first AI structure most game programmers meet, and the one they keep using. It is small enough to read in one file, it turns "the enemy should be smart" into rules that can be tested, and it teaches three ideas that carry over to behaviour trees and utility AI: perception (what the agent can know), decision (which rule wins when several apply), and the clock the decision runs on.
 
-### Clip 1 — `track_dust` (the cycle)
+**Where it does real work.** It replaces the body of `enemy.gd` `_think()` (lines 18–33). Today every enemy tank wanders between random waypoints (lines 22–27), always turns its turret toward YunqiZ even through walls (line 29), and fires when aimed, reloaded, within 700 px and in line of sight (line 31). It never reacts to the player, never uses cover, and its random number generator is randomized (line 14), so no test can repeat a run. After this change the three enemy tanks in `scenes/main.tscn` patrol, notice YunqiZ only when they can see it, close in, stop to fire, and retreat behind standing brick cover when badly hurt. The destructible cover from Assignment 2 becomes part of the AI's decision: a wall that breaks stops being a hiding place.
 
-- **Communicates:** the tank is driving. The hull art has no track frames, so a moving tank only wobbles; dust kicked up behind the tracks says "moving" at a glance, and stops when the tank stops.
-- **Plays on:** `Dust` (Sprite2D) under `DustMount` (Node2D), children of every tank, built in `tank.gd` `_ready()`.
-- **Route:** Sprite2D with an AnimationPlayer frame track.
-- **Why this route:** the AnimationPlayer read-back sees the frame track, and one AnimationPlayer owns the sprite.
-- **Authority:** `MotionAnim` (AnimationPlayer, child of the tank), played only by `tank.gd` on entering motion state `MOVING`.
+## 2. The learner
 
-### Clip 2 — `shoot` (the committing action)
+The learner is a programmer who has finished Assignments 1–7 of this course and has written a small Godot 2D game in GDScript, but has never touched game AI. They are comfortable with nodes, scenes, signals, `CharacterBody2D` and `_physics_process`, and they can read headless test output; given an existing script such as `enemy.gd`, they can explain what it does line by line. What they have not done is this: organise enemy behaviour into a state machine; run a 2D ray query with `PhysicsRayQueryParameters2D`, especially its exclude list; and work out why a decision should run on a fixed tick rather than once every frame. They also have no experience making AI deterministic enough that a headless test can repeat it. That is why the seeded random numbers and the 0.1 s decision clock are taught together with the technique, not added afterwards.
 
-- **Communicates:** the tank fired. The whole tank sits down on its suspension and springs back, so the shot has weight in every one of the 8 facings.
-- **Plays on:** cutout rig: `Suspension` (Node2D pivot, child of the tank) with `hull` and `turret` (Sprite2D) as its parts.
-- **Route:** cutout rig, baked from code — `tools/bake_tank_clips.gd` builds the clip and saves it with `ResourceSaver.save()` to the committed `animations/fire_clips.tres`.
-- **Why this route:** the motion is a move of parts, not a frame swap; a vertical dip reads the same in every facing, so it needs no per-direction keys.
-- **Authority:** `FireAnim` (AnimationPlayer, child of the tank), played only by `tank.gd` on entering weapon state `FIRING`.
+## 3. Learning objectives
 
-### One authority per animated node
-
-| Node | Property | Only writer |
-|---|---|---|
-| `Dust` | `frame` | `MotionAnim` |
-| `DustMount` | `position`, `visible` | `tank.gd` (behind the tank; visible only while `MOVING`) |
-| `Suspension` | `position`, `scale` | `FireAnim` |
-| `hull`, `turret` | `texture`, `flip_h`, `position` | `tank.gd` (unchanged A2 code) |
-| `MotionAnim`, `FireAnim` | which clip plays | `tank.gd` state machine; `autoplay` stays empty |
-
-Two AnimationPlayers, because one AnimationPlayer plays one clip at a time: firing while driving must not stop the dust.
-
-## The sheet
-
-| Field | Value |
-|---|---|
-| Source | written by code: `tools/make_dust_sheet.gd` (Claude, reviewed by me) |
-| Author | me, with Claude |
-| Licence | my own work; no third-party art; allows a public repository and a published film |
-| Date checked | 2026-11-20 |
-| File | `assets/game/fx/track_dust_sheet.png` (the generator output, committed with its generator) |
-| Credits file | `assets/game/fx/ATTRIBUTION.md` |
-| Cell size | 16 × 16 px |
-| Grid | hframes = 4, vframes = 1 |
-| Frame order for `track_dust` | cells 0, 1, 2, 3 |
-
-## Cycle spec — `track_dust`
-
-- Frame count: 4. Frame rate: 10 fps → key interval 0.1 s. Length 0.4 s.
-- `Animation.step` = 0.1 s.
-- Loop mode: `Animation.LOOP_LINEAR`. Update mode: `Animation.UPDATE_DISCRETE`.
-- **Seam rule (frame track):** no duplicate across the wrap (last key cell 3, first key cell 0), and the gap from the last key (0.3 s) to `length` (0.4 s) equals the key interval (0.1 s).
-- Each cell holds four puffs at four life stages, one stage apart, so cell 3 → cell 0 continues the emission instead of restarting it.
-
-## Phase table — `shoot`
-
-Frame rate: 30 fps. `Animation.step` = 1/30 s. Length 5/30 = 0.1667 s. Loop mode: `Animation.LOOP_NONE`. At 60 physics ticks per second, one frame = 2 ticks.
-
-| Phase | Frames | Begins on frame | Key time | What the player may do | What the game reads |
-|---|---|---|---|---|---|
-| Startup | 1 | 0 | 0.0000 s | move and aim; "fire" ignored | reload starts (0.8 s); recoil kick starts; no shell yet |
-| Active | 1 | 1 | 0.0333 s | move and aim; "fire" ignored | shell, muzzle FX and fire sound spawn (physics tick 2 after the press) |
-| Recovery | 3 | 2 | 0.0667 s | move and aim; "fire" ignored | nothing new |
-| (end) | — | 5 | 0.1667 s = length | weapon back to `READY`; "fire" still waits for reload | — |
-
-Keys: `Suspension:position` (0, 0) on frame 0 → (0, 2) on frame 1 → (0, 0) on frame 5, ease-out from frame 1 (settles through recovery). `Suspension:scale` (1, 1) on frame 0 → (1.04, 0.96) on frame 1 → (1, 1) on frame 2.
-
-Reference: the current game, played by me. Firing should feel crisp: the shell leaves almost as soon as I press fire, so startup gets one frame. Playing the A6 build, I cannot feel any recoil when the tank fires (the code kick is 3 px and fades in about 0.15 s), so the weight of the shot has to come from this clip: the tank sits down on frame 1 and settles over three recovery frames. I did not measure external footage; the frame counts are my design, to be checked in the frame strip and in play.
-
-## State machine
-
-Owner: `scripts/tank.gd`. No AnimationTree. Three state variables, each changed only in `tank.gd`.
-
-| Machine | State | Clip | Transition → | Condition |
-|---|---|---|---|---|
-| Motion | `IDLE` | none (`MotionAnim` stopped, `DustMount` hidden) | `MOVING` | `move_dir != Vector2.ZERO` on a physics tick |
-| Motion | `MOVING` | `track_dust` | `IDLE` | `move_dir == Vector2.ZERO`, or the tank dies |
-| Weapon | `READY` | none | `FIRING` | `try_fire()` succeeds (alive, reload 0) |
-| Weapon | `FIRING` | `shoot` | `READY` | physics tick 10 after the press (frame 5) |
-| Health (A2, unchanged) | alive → hit → destroyed | none new | — | `take_damage()`, `die()`, `reset_full()` |
-
-Interrupts during `FIRING`:
-
-| Event | Startup | Active | Recovery |
+| # | After the tutorial, the learner can … | Exercise | Check |
 |---|---|---|---|
-| Tank is hit | shot continues | shot continues | shot continues |
-| Tank is destroyed | shot continues; the shell still spawns on frame 1 | shot continues | shot continues |
-| "fire" pressed again | ignored | ignored | ignored |
+| LO1 | write `can_see(target)` so that it checks distance and casts a 2D ray, excluding the tank itself, and say what each of the four ray-query parameters asks. | E1 | `teach/*/tests/check_e1_can_see.gd` |
+| LO2 | order the state transitions by priority (cover > attack > chase > patrol), and explain why a hurt tank must be able to run before it is allowed to fire. | E2 | `teach/*/tests/check_e2_choose_state.gd` |
+| LO3 | pick the nearest cover that is not yet broken (ignoring walls at `stage == 2`), and get the sign of the offset vector right to find the point on the side facing away from YunqiZ. | E3 | `teach/*/tests/check_e3_cover_point.gd` |
+| LO4 | explain why decisions run on a 0.1 s tick accumulated from the physics `delta` (and why it is `acc -= 0.1`, not `acc = 0`), and how that makes switch times agree at 30, 60 and 144 fps. | (shown only in the film / tryout; the challenge asks the learner to measure the difference) | not checkable headlessly — shown by the learner's tryout or the challenge write-up |
 
-The weapon tick runs before the `is_dead` early return in `_physics_process()`, so a shot already committed finishes after death. A dead tank cannot start a new one (`try_fire()` checks `is_dead`).
+## 4. Implementation specification
 
-## The two clocks
+All numbers below are starting values. If a playtest shows one is wrong, I change it under *Revisions*, with the reason.
 
-- `MotionAnim.callback_mode_process` = `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`.
-- `FireAnim.callback_mode_process` = `AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`.
-- No AnimatedSprite2D is used.
-- Gameplay reads the active window on the physics tick: the shell spawns from a physics-tick counter in `_physics_process()`, not from the clip.
-- Largest disagreement: predicted ≤ 1 physics tick (0.0167 s), from whether the AnimationPlayer advances before or after `tank.gd` on the press tick. Measured: <测出来填>
-- No method track is used.
+### 4.1 States and transitions
 
-## Boundaries
+Priority, checked in this order on every decision tick; the first rule that holds wins:
 
-Unchanged: collision, movement, input, `reload_time`, the recoil kick, existing tests, `shaders/` (A5, hand-written), the A6 effects, `enemy.gd` AI, every other object. Presentation code may read game state; it never writes it.
-
-Changes this brief makes:
-
-- `tank.gd` `_ready()`: adds `Suspension` (parent of `hull` and `turret`), `DustMount`/`Dust`, `MotionAnim`, `FireAnim`.
-- `tank.gd`: motion and weapon states; the shell, muzzle FX and fire sound move from the press tick to frame 1 (2 physics ticks later).
-- Enemies get the same clips, because they run `tank.gd`.
-
-Pins expected to change: any pin that reads the shell or fire sound on the press tick now sees it 2 physics ticks (1/30 s) later. Nothing else.
-
-## Evidence split
-
-| Rule | Checked by | How |
+| Priority | Condition (on a decision tick) | State |
 |---|---|---|
-| Every track resolves | read-back | `track_problems()` empty for both players |
-| Key times, step, loop mode, discrete, frame range, seam | read-back | tolerance half a frame period |
-| Callback mode physics, autoplay empty | read-back | asserted on both players |
-| State table | structure test | every clip a state requests exists; transitions driven by `Input.parse_input_event` |
-| Shell on frame 1, interrupts | edge tests | input one tick before, on, after each boundary |
-| Existing behaviour | pins | Step 2 pins before and after |
-| Phases read as distinct | frame strip + my eyes in play | Movie Maker at 30 fps; play at normal speed and `--time-scale 0.25` |
-| Dust seam, registration | my eyes, ≥ 5 wraps; strip of the cycle | |
-| Over dark and light ground | my eyes | darkest and lightest ground the tank can reach |
+| 0 | `target == null`, `target.is_dead`, `world == null` or `world.level_won` | no state change; `move_dir = 0`, no fire (today's line 19–21, kept) |
+| 1 | `health <= 0.4 * max_health` and at least one cover with `stage < 2` exists | `TAKE_COVER` |
+| 2 | can see YunqiZ and distance ≤ `ATTACK_RANGE` (300 px) | `ATTACK` |
+| 3 | can see YunqiZ and distance ≤ `SIGHT_RANGE` (420 px), or in `CHASE` and YunqiZ was seen less than `LOSE_TIME` (2.0 s) ago | `CHASE` |
+| 4 | otherwise | `PATROL` |
 
-## Frame strip
+Hysteresis: a tank already in `CHASE` or `ATTACK` keeps "in range" until distance > `SIGHT_RANGE_EXIT` (480 px) or > `ATTACK_RANGE_EXIT` (340 px), so a player parked on the boundary does not flip the state every tick.
 
-- Preview scene: `res://previews/shoot_preview.tscn` — YunqiZ on a representative stretch of the real arena ground, facing right.
-- Capture at 30 fps. Trigger frame N = the frame "fire" is injected on.
-  - N (startup): tank at rest, no shell
-  - N + 1 (active opens): tank fully down and squashed, muzzle flash, shell at the muzzle
-  - N + 2 (recovery begins): squash gone, tank rising, shell clear of the muzzle
-  - N + 5 (end): tank at rest
+"Can see" = distance ≤ the range **and** a ray from the tank to YunqiZ on collision mask `1 | 2`, excluding the tank's own RID, hits YunqiZ first (the existing `_has_line_of_sight()`, lines 36–39, kept).
 
-## Predicted failures
+What each state does, every physics tick:
 
-1. **The agent writes the Godot 3 `loop = true`, so `track_dust` plays once and stops.** The property loads without complaint and `loop_mode` stays `LOOP_NONE`. Caught by the read-back assertion "track_dust loops LINEAR", and confirmed by mutation 2 (flip the cycle's loop mode).
-2. **The dust disappears on light ground.** The dust colour sits between the mud and the broken brick, so on the lightest stretch of the arena it may not separate. Caught by my human check "against the background": drive over the darkest and the lightest ground and look.
-3. **The dip is too small to see in play.** 2 px down and a 4 % squash for one frame may be lost at game size and normal speed. Caught by the frame strip (frame N + 1 against N) and by playing at normal speed and at `--time-scale 0.25`. If it does not read, I change the phase table or the key values in a tuning revision, not the gameplay timing.
+- `PATROL`: today's waypoint wander (lines 22–27) with the seeded RNG. Turret aims along the movement direction.
+- `CHASE`: drive toward YunqiZ's last seen position. Turret aims at YunqiZ while seen.
+- `ATTACK`: `move_dir = 0`; turret turns toward YunqiZ at today's rate (line 29).
+- `TAKE_COVER`: drive to the cover point; on arrival (within 16 px) stop. Turret aims at YunqiZ while seen.
+- Firing, in `CHASE`, `ATTACK` and `TAKE_COVER`: today's rule unchanged (line 31–33: reloaded, within 700 px, aimed within 0.15 rad, line of sight; reload `reload_time + rand(0, 1)`). `PATROL` never fires.
 
-## Answers
+Cover point: among covers with `stage < 2`, the one nearest the tank; the point is `cover.global_position + (cover.global_position - player.global_position).normalized() * 44` (the far side of the wall from YunqiZ). Re-picked on every decision tick, so it follows the player and drops a wall the moment it breaks.
 
-*Provenance: Claude explained each concept in chat; I restated questions 1–5 in my own notes (Chinese), and Claude wrote them up in English with question 6. I reviewed every answer and agree with it. See FRICTIONAL.md.*
+### 4.2 The clock
 
-1. **Routes, and what each read-back sees.** Both clips are on AnimationPlayers (`MotionAnim` frame track, `FireAnim` baked cutout rig), so the AnimationPlayer read-back checks every track of both. If the dust used an AnimatedSprite2D instead, it would sit outside any AnimationPlayer: this read-back would never see it, and I would need a separate check against its SpriteFrames.
-2. **Frame track left on continuous updates.** `frame` is an integer, and continuous updates interpolate between keys. The worst place is the wrap: going from the last key (cell 3) back to the first (cell 0) it interpolates through 2 and 1, so the dust flashes backwards once per loop. Discrete updates jump straight to each key's cell.
-3. **Animation.step.** `shoot` is at 30 fps, so its step is 1/30 s, which is also the default. `track_dust` is at 10 fps, so its step is 0.1 s. Left at the default 1/30, its keys would still land (0.1 s is 3 × 1/30), but the editor would snap edits to 1/30 s points that are not dust frames, so a hand-edited key could fall between two frames. The read-back asserts step = 0.1 s.
-4. **The one authority.** `Dust.frame` is written only by `MotionAnim`; `Suspension.position` and `.scale` only by `FireAnim`; `hull` and `turret` only by `tank.gd`. The likeliest second writer is the per-tick position code in `tank.gd` `_physics_process()`: if it were pointed at `Suspension` instead of `hull`/`turret`, two writers would fight over one node and the one that runs last in the tick would win.
-5. **The two clocks.** Both AnimationPlayers advance on the physics tick (`ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`), and gameplay reads the active window on the physics tick (the shell spawns from a tick counter in `_physics_process()`). The largest disagreement I expect is one physics tick, 1/60 s ≈ 0.017 s, from which of them updates first on the press tick; I will measure it.
-6. **Seam rule for the cycle.** No cell repeats across the wrap, and the gap from the last key to `length` equals one key interval (0.1 s). A duplicated frame (0, 1, 2, 3, 0 with another 0 at the start) would show cell 0 for two intervals, so the dust would hitch once every 0.4 s.
-7. **Imported rig loop mode.** Not applicable: the rig is not imported. Its clip is baked from code into `animations/fire_clips.tres`, so there is no importer to overwrite it on reimport.
+Perception and transitions run on a **decision tick of 0.1 s**, accumulated from the physics `delta` in `_think()` (`acc += delta; while acc >= 0.1: acc -= 0.1; decide()`). Steering, aiming and firing run every physics tick, as today. So decisions happen at the same game times at 30, 60 and 144 fps, and an injected input is seen 1 tick later at 60/144 and 2 ticks later at 30 (CLAUDE.md, headless facts).
+
+### 4.3 Determinism
+
+- `enemy.gd` gets `var rng_seed := -1`. In `_ready()`, `-1` keeps `_rng.randomize()` (the game stays random for a player); any other value calls `_rng.seed = rng_seed`.
+- `main.gd` gets `var ai_seed := -1`. When it is not `-1`, enemy *i* gets `rng_seed = ai_seed + i` before it enters the tree. Tests set `ai_seed` before adding `main.tscn`.
+- Tests pin the frame rate with `--fixed-fps` and place YunqiZ at fixed positions before the first tick; after that YunqiZ moves only through `Input.parse_input_event`.
+
+### 4.4 Observable rules
+
+| Rule | Statement | Evidence |
+|---|---|---|
+| R1 | A patrolling tank switches to `CHASE` within one decision tick (0.1 s, plus the input delay) of YunqiZ entering 420 px with line of sight. | Headless, at 30/60/144 fps: drive YunqiZ in with input; record the tick of entry and the tick of the switch. |
+| R2 | A tank does **not** chase YunqiZ within 420 px when an intact wall blocks the ray. | Headless: YunqiZ parked behind a `stage 0` wall for 3 s; state stays `PATROL`. Then break the wall with 4 shells; `CHASE` follows within one decision tick. |
+| R3 | Within 300 px with line of sight the tank is in `ATTACK`, stops (`move_dir == 0`), and every shell it fires leaves while it can see YunqiZ. | Headless: count shells from the tank's `fired` signal; at each, line of sight was true. |
+| R4 | In `CHASE`, after 2.0 s without line of sight the tank returns to `PATROL`. | Headless: break line of sight with a wall; switch at 2.0 s ± one decision tick. |
+| R5 | At ≤ 40 % health the tank enters `TAKE_COVER` within one decision tick, and within 6 s stops within 16 px of the far side of the nearest standing wall: `(tank − cover) · (player − cover) < 0`. | Headless: damage the tank with `take_damage()` (game API, as a shell would); measure position and the dot product. |
+| R6 | When the wall it hides behind breaks, it picks the next standing wall within one decision tick; with none standing it goes to `ATTACK`/`CHASE`/`PATROL` by the table. | Headless: break walls one by one with shells. |
+| R7 | With YunqiZ dead, `target == null` or the level won, the tank stops and does not fire. | Headless: existing behaviour; `test_pins.gd` relies on `target = null`. |
+| R8 | Same `ai_seed`, same fps → the same state sequence and the same positions (to 0.01 px) after 600 ticks. | Headless: two runs in one process, compared. |
+| R9 | The AI writes only its own tank's `move_dir`, `aim_angle`, state and timers, and calls only `try_fire()`. It never writes YunqiZ, cover, `world` or health. | Code read by me + `git diff` limited to the files in 4.5. |
+| R10 | The tank "looks like it is thinking": no jitter at state boundaries, retreats look deliberate, cover choice looks sensible. | **Human**, in play, with the debug view on, in both scenarios. |
+
+### 4.5 Files
+
+Added: `scripts/ai/enemy_fsm.gd` (states and decision; `enemy.gd` `_think()` calls it), `scripts/ai/ai_debug_draw.gd` (presentation only), `scenes/ai_cover_yard.tscn` (second scenario), `tests/test_ai_*.gd`, `tests/cost_ai.gd`, `teach/`.
+Changed: `scripts/enemy.gd` (`_think()` body, `rng_seed`, a `state` read by the debug view), `scripts/main.gd` (`ai_seed`; the `debug_ai` action in `_setup_input()`; adds the debug draw node), `scripts/run-test.sh` (adds `GODOT_PROJECT`), `CLAUDE.md`.
+
+### 4.6 Debug visualization
+
+Input action `debug_ai`, key **F3**, added in `main.gd` `_setup_input()` with the existing `_add_keys()`. Off at start. When on, for each enemy: the state name above it, the 420 px sight circle (and 300 px attack circle), the line-of-sight ray (green = sees YunqiZ, red = blocked), and the chosen cover point as a cross. `ai_debug_draw.gd` reads enemy state; it never writes it.
+
+### 4.7 Scenarios
+
+- S1 `scenes/main.tscn` — the real level: three enemies, all cover.
+- S2 `scenes/ai_cover_yard.tscn` — one enemy, YunqiZ, three walls in a row: made to show `TAKE_COVER` and wall loss clearly. It instances the same `player.gd`, `enemy.gd`, `cover.gd`.
+
+## 5. Boundaries
+
+Unchanged: YunqiZ movement, input bindings that exist, collision layers and shapes, `tank.gd` (movement, `try_fire()`, health, `take_damage()`, `die()`, `reset_full()`, the A7 state machine and clips), `cover.gd`, `player.gd`, the game-state authority from Assignment 7 (presentation reads, never writes), the A5 shaders and hit flash, the A6 effects, HUD, audio, pause, the victory screen, `project.godot`, and every earlier test and its expected counts.
+The one intended gameplay change: enemy tank behaviour (section 4). Enemy fire timing will differ from today because enemies now fire only when not patrolling; any earlier test that depended on an enemy firing at random would show it, and I expect none (see *Predicted failure cases*, F6).
+Pin first: before `enemy.gd` changes, a pin test records today's enemy behaviour that must survive: `target = null` → no movement, no fire; the fire rule's four conditions. The change and the re-pin are separate commits.
+
+## 6. Budget
+
+Target 60 physics ticks per second. Design maximum: 3 enemies per level; I measure at **12** (4×) so the number has margin.
+Budget: **≤ 0.05 ms of CPU per enemy per physics tick** at 12 enemies (≤ 0.6 ms total, 3.6 % of a 16.7 ms frame), with the debug view off.
+Method (Assignment 6): `tests/cost_ai.gd`, empty-scene baseline, 60 warm-up ticks, 300 timed ticks, three repeats in three fresh processes, `--fixed-fps 60`, headless, machine and CPU named in TEST-REPORT.md.
+
+## 7. Exercise plan
+
+Every check is stored twice, with identical content: `teach/starter/tests/check_e1_can_see.gd` and `teach/solution/tests/check_e1_can_see.gd` (the same for E2 and E3). Run against the starter project it must FAIL; run against the solution project it must PASS. So each failure message is written for the starter run: it is what the learner sees while their function is still wrong.
+
+Paths below are inside each teaching project (`teach/starter/` and `teach/solution/`).
+
+| Exercise | Starter provides | Learner writes | Check asserts | Failure message for a typical wrong answer |
+|---|---|---|---|---|
+| E1 | `scenes/e1_can_see.tscn`: one enemy tank, YunqiZ and one intact wall; plus `scripts/enemy_teach.gd` containing `func can_see(target) -> bool: return false` and a commented-out skeleton of the ray query. | The body of `can_see()`: check distance against the given range first, then `intersect_ray` on mask `1 \| 2` with the tank's own RID in the exclude list, returning true only if the first hit is YunqiZ. | Open ground at 200 px → true; YunqiZ behind a `stage 0` wall at 200 px → false; open ground at 500 px → false. | "can_see returned false at 200 px in the open — the ray is most likely hitting the tank itself; check whether the exclude list contains `get_rid()`." |
+| E2 | `scripts/e2_choose_state.gd`, with the `Perception` dictionary already filled in (distance, can_see, health ratio, cover_available) and `func choose_state(p) -> State: return State.PATROL`. `State` is the same enum as in the game's `enemy_fsm.gd`; each teaching project carries its own copy, because both open standalone. | Return a `State` by priority: health ≤ `0.4 * max_health` and a standing cover exists → `State.TAKE_COVER`; can see and within 300 px → `State.ATTACK`; can see and within 420 px, or already in `State.CHASE` and seen within the last 2 s → `State.CHASE`; everything else → `State.PATROL`. | Hurt and seeing YunqiZ at 250 px → `State.TAKE_COVER`, never `State.ATTACK`; healthy and seeing at 250 px → `State.ATTACK`. Hysteresis is tested **within one run, not by parking YunqiZ on the boundary**: YunqiZ drives in from beyond 420 px, then in the same run stops at 425 px, then at 430 px; the recorded sequence must contain exactly one switch, `PATROL → CHASE` (CHASE was entered inside 420 px and is left only beyond 480 px, so the tank stays in it). The wrong version, which recomputes the raw distance every tick, flips `CHASE → PATROL → CHASE`, so the switch count is > 1. | "Expected TAKE_COVER, got " + `State.keys()[got]` + " — TAKE_COVER has to come before ATTACK in the priority order." |
+| E3 | `scripts/e3_cover_point.gd`, with a list of covers (`global_position`, `stage`) and `func cover_point(tank, player, covers) -> Vector2: return Vector2.ZERO`. | Pick the nearest cover with `stage < 2`, then return `cover.global_position + (cover.global_position - player.global_position).normalized() * 44`. | The returned point satisfies `(point - cover) · (player - cover) < 0`; if the nearest wall is at `stage == 2`, the next standing wall is returned, never the broken one. | "The cover point is on the player's side of the wall — the offset vector is reversed; it should be `cover - player`, not `player - cover`." |
+| Challenge (beyond the exercises) | A copy of the E1 scene with the decision tick exposed as a parameter. | Replace the 0.1 s accumulated tick with a per-frame decision, measure R1's switch tick at 30 and 144 fps, and write a short explanation of the difference. | not checked | — |
+
+Teaching-project checks run the real scene loop and look only at the tank's state or position; they never call the learner's function directly:
+
+```bash
+grep -nE "choose_state\(|cover_point\(|can_see\(|decide\(" teach/*/tests/*.gd
+```
+
+This command must print nothing. The game-side tests are covered separately by `grep -n "decide(" tests/` (see §9, F7).
+
+## 8. Predicted learner challenges
+
+1. **The ray hits the tank itself.** The distance check is right, but the exclude list is forgotten, so the first thing `intersect_ray` hits is the tank itself and `can_see` is false even in the open. This is the same fault as F1 and the most common first trap; E1's failure message names it directly.
+2. **Priority order reversed.** The learner puts "can see and within 300 px → ATTACK" before the health rule, so a tank at 20 % health keeps firing instead of running. In play it still looks believable (the tank does react), which is why E2's check uses the "hurt and can see" case, not a healthy one.
+3. **Cover offset sign reversed.** Writing `player - cover` instead of `cover - player` puts the "far side" point between the wall and YunqiZ, so the tank is effectively crouching in the open. E3's dot-product assertion catches it, but in play it just looks like "the tank walks up to the wall and stops".
+4. **The decision clock drifts with frame rate.** Writing `acc = 0` after each decision instead of `acc -= 0.1` throws away the leftover time, so decisions come late — by a different amount at 30, 60 and 144 fps. At one frame rate nothing looks wrong; only running R1 at all three exposes it.
+5. **Not understanding a headless failure.** A check fails and shows only a state name and a tick number, and the learner cannot tell whether the problem is the transition logic or input timing (an injected input is seen 1 tick late at 60/144 fps and 2 ticks late at 30). The tutorial should walk through one real failure log before the exercises.
+
+## 9. Predicted failure cases in the implementation
+
+| # | Failure | Check that catches it |
+|---|---|---|
+| F1 | The line-of-sight ray hits the tank's own body, a shell, or misses YunqiZ's layer, so tanks never chase. | R1 test (never switches) and R2 (wall broken → must switch). |
+| F2 | State flips every decision tick when YunqiZ sits on the 420 px boundary. | Boundary test: YunqiZ parked at 420 ± 2 px for 3 s → at most 1 transition. |
+| F3 | Cover point on the near side of the wall (sign error), so the tank "hides" in the open. | R5 dot-product assertion. |
+| F4 | Decisions tied to rendered frames or reset with `acc = 0`, so switch times differ between 30, 60 and 144 fps. | R1 run at 30/60/144 with the same tolerance. |
+| F5 | A broken wall (`stage == 2`) is still chosen as cover. | R6 test. |
+| F6 | An earlier test assumed enemies fire freely and now fails or changes count. | Baseline before/after, every earlier test, counts compared with `logs/a7-baseline.txt`. |
+| F7 | The agent's test calls `decide()` directly, so the clock and input path are not tested. | I read every test; `grep -nE "choose_state\(|cover_point\(|can_see\(|decide\(" teach/*/tests/*.gd` and `grep -n "decide(" tests/` must both show no call. |
+
+## 10. Short answers
+
+1. **Built into Godot?** No. Godot 4 has no state machine for game AI; `AnimationTree`'s state machine drives animation, not decisions. I write the FSM in GDScript. The line-of-sight ray uses Godot's `PhysicsDirectSpaceState2D.intersect_ray()`, and the tutorial shows what that query asks (origin, target, mask, exclude) and why the exclude list matters.
+2. **Clock and cost.** Decisions on a 0.1 s timer accumulated from physics `delta` (one raycast per enemy per decision); steering and aiming every physics tick. At 3 enemies that is 30 raycasts per second; the budget is checked at 12 enemies (section 6). A per-frame decision would cost 6× more raycasts at 60 fps and change behaviour with frame rate.
+3. **Deterministic enough to test.** Seeded `RandomNumberGenerator` per enemy (`ai_seed + i`), `--fixed-fps`, fixed start positions, YunqiZ moved only by injected input, decisions on game time not wall time.
+4. **Headless versus learner.** A headless check can verify that the learner's code produces the right state, position and shell timing (LO1–LO3). Only a real learner can show whether they understand *why* the priority order and the fixed decision tick matter (LO4), and whether the failure messages lead them to the mistake.
+
+---
 
 ## Revisions
 
-- **2026-11-21 — two clocks measured.** Shell on P+2; `FireAnim` first reaches the frame-1 key on P+3 (position 0.0000, 0.0000, 0.0167, 0.0333 on P+0..P+3). Largest disagreement 1 physics tick (0.0167 s), the same at `--fixed-fps` 30, 60 and 144 and over 5 runs each (`tests/test_anim_states.gd`, check C1). Within the prediction. The shell leaves one tick before the dip shows.
-- **2026-11-21 — shot captured on the press tick.** The muzzle position and aim are read on the press tick and the shell uses them on frame 1, so the shell goes where the tank aimed when "fire" was pressed. `fired` is now emitted on frame 1 with the shell, not on the press. Aiming during startup no longer changes the shot. Found by `test_hit_flash.gd` (the enemy AI re-aimed during startup) and `test_cover_hit_burst_state.gd` (`fired` arrived before its shell).
-- **2026-11-21 — FIRING guard.** `try_fire()` returns false while the weapon is `FIRING`, so a second "fire" in startup, active or recovery is ignored even with the reload at 0 (`test_anim_states.gd` G1 sets `reload_left = 0.0` each tick to reach it; the test writes state only there).
+(dated revisions are added below during this assignment)
