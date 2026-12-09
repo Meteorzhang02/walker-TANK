@@ -577,3 +577,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - The agent found a gap in my spec instead of guessing: §4.1 held `LOSE_TIME` only in `CHASE`, so a tank in `ATTACK` that lost sight for one decision tick fell straight to `PATROL`. It asked for a revision before changing it. I wrote R3 item 1 (ATTACK → CHASE).
 - Session 5 re-pinned the three assertions (measured: first enemy shot on physics tick 6, the first decision tick) and applied R3, committed separately. Two Bash calls with `echo "EXIT=$?"` were denied and the agent said so; I ran all exits myself (all 0).
 - Open: the agent pointed out that no test yet puts a tank in `ATTACK` and then blocks its sight, so R3 item 1 is unproven. The R4 test must cover it.
+
+### 2026-12-08 — sessions 6–7 (rule tests): my permission rule blocked every run
+
+- Session 6 wrote six rule tests but could not run any: my allow rule `Bash(bash scripts/run-test.sh test_ai_r:*)` did not match, so every run was denied (5 denials, including a control run of the pin test). The agent said plainly that nothing had run and did not work around the permission. My error, not the agent's.
+- I ran all six myself at 30, 60 and 144: 18 of 18 exit 0, 0 script errors (`prompts/a9/session-6-first-run.txt`). Session 7 got the 18 exact commands listed one by one.
+- Tests that pass the first time without ever having been run may test nothing. Next: mutation checks — break the FSM on purpose and confirm the matching test fails.
