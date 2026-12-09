@@ -70,8 +70,9 @@ GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e3_cover_point.gd 60
 - Headless does report shader parse errors: a deleted semicolon in `shaders/hit_flash.gdshader` printed `SHADER ERROR` and exited 1 (`logs/mutation1_semicolon_60fps.log`).
 - Headless `realtime` runs are paced at about 1/144 s, so frame time prices nothing; GPU render time reads 0 headless (`tests/price_measure.gd`). The A9 budget is CPU time (brief §6).
 - Headless window is 64×64, so mouse positions need `get_final_transform()` (`tests/test_cover_hit_burst_state.gd` line 136). `process_mode = DISABLED` removes a body from physics; set `disable_mode = DISABLE_MODE_KEEP_ACTIVE` first (same file, lines 188–192).
+- `--fixed-fps` pins the rendered frame rate only; physics stays at 60 ticks per second, delta 1/60 (`logs/game_test_anim_states_30fps.log`, `_144fps.log`: "physics ticks per second = 60"; brief R2 item 1).
 - `Input.parse_input_event` is buffered: the game sees an injected action 1 tick later at 60/144 and 2 ticks later at `--fixed-fps 30` (`tests/test_pins.gd` lines 15–16 and PIN-0 at line 150; `tests/test_anim_states.gd`).
-- The `fired` signal comes `_ticks_for_frame(1)` physics ticks after the `try_fire()` call (`tank.gd` lines 184–185, 211–216): round(fps / 30), so 1 tick at 30, 2 at 60, 5 at 144.
+- The `fired` signal comes `_ticks_for_frame(1)` physics ticks after the `try_fire()` call (`tank.gd` lines 184–185, 211–216): 2 physics ticks at every --fixed-fps (brief R2 item 1).
 - A broken wall's shape is disabled deferred (`cover.gd` line 45): a ray on the same tick may still hit it.
 - A headless run advances clips and reads their structure; key times are 32-bit floats (`0.033333335` in `animations/fire_clips.tres` line 12): compare with half a frame period, never `==`.
 
