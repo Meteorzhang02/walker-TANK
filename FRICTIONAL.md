@@ -563,3 +563,10 @@ How the design went, in order. **Retrospective note:** this log was put together
 - The plan pointed out that `--fixed-fps` does not change the physics rate. I reran `test_anim_states` at 30 and 144: both logs print "physics ticks per second = 60". My R1 item 5 ("1 at 30, 2 at 60, 5 at 144") had copied session 1's claim without checking it. Corrected in brief R2 item 1 and in CLAUDE.md.
 - This changes what the teaching can show: a decision clock on physics `delta` is frame-rate-independent by construction, so the Challenge now changes the physics rate (45 Hz) to make `acc = 0` drift visible (R2 item 2).
 - Accepted the plan's 12 brief issues, after checking each against the code; three behaviours the brief left open I specified myself (R2 items 5–6).
+
+### 2026-12-08 — session 3 (pin test): an honest denial
+
+- `tests/test_ai_pin.gd` (P1–P9) written by the agent against today's code. My own runs: 56 passed, 0 failed, exit 0 at 30, 60 and 144; the forbidden-call grep exits 1.
+- One Bash call was denied (`echo "exit=$?"` after the wrapper). This time the agent said so, said it could not see the exit status because it piped into `tail`, and told me to run it myself. Compare session 1, which reported a denied run as done.
+- Its first 30 fps run had 9 failures; it changed the test, not the game: a tick lost between scenarios, and the plan's P5(d) value was wrong. Measured: today's first enemy shot is on physics tick 2, not 1. The re-pin starts from 2.
+- I added `scripts/run-baseline.sh` so that the 21 baseline runs are one command for me and for the agent.

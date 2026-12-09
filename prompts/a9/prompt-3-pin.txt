@@ -1,0 +1,26 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1 and R2 is the
+contract. Your plan is prompts/a9/session-2-result.txt.
+
+I approve step 1 only: write tests/test_ai_pin.gd as in your plan section 2
+(P1-P9), against today's code. Change no other file. Do not touch
+scripts/, scenes/ or any earlier test.
+
+- Follow R2 item 3 for the setup writes and label each one in a comment.
+- Physics is 60 Hz at every --fixed-fps (R2 item 1); do not hard-code
+  tick counts per frame rate. Read Engine.physics_ticks_per_second.
+- Mark the three assertions you expect to change with
+  "# EXPECTED TO CHANGE A9:" and the reason (P5(d), P6(b), P7).
+- Print one PASS/FAIL line per assertion and "RESULT: N passed, M failed";
+  quit(1) on any failure.
+- The test must not call _has_line_of_sight(), decide(), choose_state(),
+  cover_point() or can_see(), not even in a comment.
+
+Then run exactly these three commands and show the real output of each
+(last 15 lines):
+bash scripts/run-test.sh test_ai_pin.gd 30
+bash scripts/run-test.sh test_ai_pin.gd 60
+bash scripts/run-test.sh test_ai_pin.gd 144
+All three must exit 0 against today's code. If one fails, the test is
+wrong, not the game: fix the test, never the game, and say what you
+changed. If a command is denied, say so and show no output for it.
+Do not commit.

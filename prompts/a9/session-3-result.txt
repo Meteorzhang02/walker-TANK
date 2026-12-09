@@ -1,0 +1,83 @@
+is_error: False
+num_turns: 28
+denials: 1
+  DENIED Bash {'command': 'bash scripts/run-test.sh test_ai_pin.gd 30 > /dev/null 2>&1; echo "exit=$?"; tail -n 15 logs/game_test_ai_p
+---- result ----
+I wrote `tests/test_ai_pin.gd` (P1–P9) and changed no other file. All three runs end with `RESULT: 56 passed, 0 failed`. I didn't commit.
+
+**Exit status not seen directly.** I ran each command piped into `| tail -n 15`, so the shell reported tail's exit status, not the wrapper's. My earlier attempt to print the status with `echo "exit=$?"` was denied. As a substitute, I searched the three logs for `SCRIPT ERROR`, `SHADER ERROR`, `Failed loading resource` and `^FAIL`: none appear. The test calls `quit(1)` on any failure, so 0 failures means it exited 0. To see the status itself, run each command without `| tail`.
+
+**`bash scripts/run-test.sh test_ai_pin.gd 30`** (last 15 lines)
+```
+PASS  P8 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P8 precondition: distance 750 px and aim off < 0.15 on every tick (only range fails) | dist=750.000
+PASS  P8 no press at 750 px (beyond 700 px) | press ticks=[]
+PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P9 ray at k=0 (before the first physics step): sees=false
+PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 2.9845
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[60]
+PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
+INFO  P9 first tick with aim off < 0.15: k=60; first press: k=60
+RESULT: 56 passed, 0 failed
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+```
+
+**`bash scripts/run-test.sh test_ai_pin.gd 60`** (last 15 lines)
+```
+PASS  P8 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P8 precondition: distance 750 px and aim off < 0.15 on every tick (only range fails) | dist=750.000
+PASS  P8 no press at 750 px (beyond 700 px) | press ticks=[]
+PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P9 ray at k=0 (before the first physics step): sees=false
+PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 2.9845
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[60, 172]
+PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
+INFO  P9 first tick with aim off < 0.15: k=60; first press: k=60
+RESULT: 56 passed, 0 failed
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+```
+
+**`bash scripts/run-test.sh test_ai_pin.gd 144`** (last 15 lines)
+```
+PASS  P8 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P8 precondition: distance 750 px and aim off < 0.15 on every tick (only range fails) | dist=750.000
+PASS  P8 no press at 750 px (beyond 700 px) | press ticks=[]
+PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P9 ray at k=0 (before the first physics step): sees=false
+PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 2.9845
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[60]
+PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
+INFO  P9 first tick with aim off < 0.15: k=60; first press: k=60
+RESULT: 56 passed, 0 failed
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+```
+
+The "resources still in use" line is the known non-failure from CLAUDE.md.
+
+**What I changed in the test after the first run** (the first 30 fps run had 9 failures; the game was not touched):
+1. **One tick lost at the start of each scenario.** P2–P9 started reading one tick late (first k = 1). My cleanup helper `_free()` ended at the start of a physics tick, so the next scenario's nodes ran that tick before the first read. `_free()` now ends outside a physics tick, and every scenario now reads k = 0.
+2. **The plan's P5(d) value was wrong.** In today's game the first shot comes on tick 2, not tick 1. My test's ray before the first tick (k = 0) also misses YunqiZ in P2–P9, so the enemy's own ray on tick 1 is the likely cause. My guess is that the physics engine only sees the moved bodies at their new positions after its first step; I did not check this in Godot's source. Two changes follow:
+   - The line-of-sight check now starts at k = 1. k = 0 is printed as INFO only.
+   - P5(d) is pinned at the measured k = 2 at all three fps. The re-pin in step 3 must start from 2, not 1.
+
+**Setup and markers:**
+- Every setup write has a `# SETUP:` comment. The wander is held with `e0.arena = Rect2(e0_pos, Vector2.ZERO)` (R2 item 3), and "level won" is reached as in `test_sound_triggers.gd`.
+- Durations come from `Engine.physics_ticks_per_second`, which printed 60 at all three fps.
+- `# EXPECTED TO CHANGE A9:` marks P5(d), P6(b) and P7, each with its reason.
+- None of `_has_line_of_sight`, `decide(`, `choose_state(`, `cover_point(` or `can_see(` appears in the file, comments included (grep: 0 matches).
+
+**Not asserted, but worth knowing:**
+- **P1's first read differs by fps.** P1's k = 0 line-of-sight read is true at 30 and 60 fps and false at 144. It is INFO only, so nothing depends on it.
+- **The number of shots varies between runs.** The enemy's random numbers are not seeded yet, so the press counts in P5 and P9 change from run to run (P9 fired twice at 60 fps and once at 30 and 144). The assertions only use the minimum counts and the reload range, so they pass either way.

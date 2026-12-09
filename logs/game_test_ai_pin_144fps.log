@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0
+PASS  P1 sampler: one sample per physics tick, k = 0..120 | first k=0 last k=120
+INFO  P1 ray at k=0 (before the first physics step): sees=false
+PASS  P1 precondition: test ray reaches YunqiZ on every tick k >= 1 | 120 ticks
+PASS  P1 target == null: position constant over 120 ticks | start=(500.0, 440.0) end=(500.0, 440.0)
+PASS  P1 target == null: move_dir == ZERO on every tick
+PASS  P1 target == null: no press (try_fire never succeeded) | press ticks=[]
+PASS  P1 target == null: no fired signal and no enemy_fire sound | fired=[] enemy_fire delta=0
+PASS  P1 target == null: aim_angle unchanged | start=0.000000 end=0.000000
+PASS  P2 precondition: YunqiZ is dead before the first tick
+PASS  P2 sampler: one sample per physics tick, k = 0..90 | first k=0 last k=90
+INFO  P2 ray at k=0 (before the first physics step): sees=false
+PASS  P2 precondition: test ray reaches YunqiZ on every tick k >= 1 | 90 ticks
+PASS  P2 YunqiZ dead: position constant over 90 ticks | start=(500.0, 440.0) end=(500.0, 440.0)
+PASS  P2 YunqiZ dead: move_dir == ZERO on every tick
+PASS  P2 YunqiZ dead: no press (try_fire never succeeded) | press ticks=[]
+PASS  P2 YunqiZ dead: no fired signal and no enemy_fire sound | fired=[] enemy_fire delta=0
+PASS  P2 YunqiZ dead: aim_angle unchanged | start=0.000000 end=0.000000
+PASS  P3 precondition: level_won before the first tick
+PASS  P3 sampler: one sample per physics tick, k = 0..120 | first k=0 last k=120
+INFO  P3 ray at k=0 (before the first physics step): sees=false
+PASS  P3 precondition: test ray reaches YunqiZ on every tick k >= 1 | 120 ticks
+PASS  P3 level won: position constant over 120 ticks | start=(500.0, 440.0) end=(500.0, 440.0)
+PASS  P3 level won: move_dir == ZERO on every tick
+PASS  P3 level won: no press (try_fire never succeeded) | press ticks=[]
+PASS  P3 level won: no fired signal and no enemy_fire sound | fired=[] enemy_fire delta=0
+PASS  P3 level won: aim_angle unchanged | start=0.000000 end=0.000000
+PASS  P4 precondition: world == null and target alive
+PASS  P4 sampler: one sample per physics tick, k = 0..120 | first k=0 last k=120
+INFO  P4 ray at k=0 (before the first physics step): sees=false
+PASS  P4 precondition: test ray reaches YunqiZ on every tick k >= 1 | 120 ticks
+PASS  P4 world == null: position constant over 120 ticks | start=(500.0, 440.0) end=(500.0, 440.0)
+PASS  P4 world == null: move_dir == ZERO on every tick
+PASS  P4 world == null: no press (try_fire never succeeded) | press ticks=[]
+PASS  P4 world == null: no fired signal and no enemy_fire sound | fired=[] enemy_fire delta=0
+PASS  P4 world == null: aim_angle unchanged | start=0.000000 end=0.000000
+PASS  P5 sampler: one sample per physics tick, k = 0..240 | first k=0 last k=240
+INFO  P5 ray at k=0 (before the first physics step): sees=false
+PASS  P5 precondition: test ray reaches YunqiZ on every tick k >= 1 | 240 ticks
+INFO  P5 press ticks=[2, 143] fired ticks=[4, 145]
+PASS  P5 at least 2 presses in 4 s (so (a) and (b) are not vacuous) | presses=2
+PASS  P5(a) every press: reloaded, < 700 px, aim off < 0.15 rad, line of sight
+PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.3358, 2.7025]
+PASS  P5(c) move_dir == ZERO on every tick
+PASS  P5(d) first press on tick k = 2 (the first tick e0's ray can see YunqiZ) | first press k=2
+PASS  P6 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+PASS  P6 precondition: the first ray hit is an intact (stage 0) cover on every tick
+PASS  P6 distance 200 px | dist=200.000
+PASS  P6(a) no press over 3 s behind the wall | press ticks=[]
+INFO  P6 aim off at k=0: 1.5708 rad, at the end: 0.000154 rad
+PASS  P6(b) turret turned toward YunqiZ through the wall: aim off < 0.15 at the end | off=0.000154
+PASS  P7 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P7 ray at k=0 (before the first physics step): sees=false
+PASS  P7 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P7 distance 650 px | dist=650.000
+PASS  P7 fires at 650 px with line of sight (at least 1 press in 3 s) | press ticks=[2, 160]
+PASS  P8 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P8 ray at k=0 (before the first physics step): sees=false
+PASS  P8 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P8 precondition: distance 750 px and aim off < 0.15 on every tick (only range fails) | dist=750.000
+PASS  P8 no press at 750 px (beyond 700 px) | press ticks=[]
+PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+INFO  P9 ray at k=0 (before the first physics step): sees=false
+PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
+PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 2.9845
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[60, 169]
+PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
+INFO  P9 first tick with aim off < 0.15: k=60; first press: k=60
+RESULT: 56 passed, 0 failed
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
