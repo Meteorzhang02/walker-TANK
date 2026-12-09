@@ -1,0 +1,43 @@
+Read CLAUDE.md first. The implementation specification in CHANGE-BRIEF.md,
+including revision R1, is the contract for this change.
+
+Inspect first and change nothing. You have Read, Glob and Grep only; you
+have no shell. Never say you ran a command or saw its output. If something
+can only be known by running it, say "unverified" and give me the command.
+
+1. Tell me, with file and line references, where the enemy behaviour my
+   FSM replaces lives now (enemy.gd _think, _has_line_of_sight, _ready),
+   what decides it today, and which tests cover it. Read every earlier test
+   in tests/ in full for anything that depends on enemy movement, enemy
+   firing, enemy RNG or enemy count, and list each dependency (brief F6).
+
+2. Propose the pin test that records today's enemy behaviour that must
+   survive the change (brief section 5, "Pin first"): what it asserts, how
+   it drives the game, and which of its assertions you expect to change
+   when the FSM lands and which must not.
+
+3. Propose the smallest plan, as numbered steps I approve one at a time:
+   - the nodes and scripts you would add (brief 4.5 and R1): enemy_fsm.gd
+     with an enum State, how enemy.gd calls it, the covers group in
+     main.gd, rng_seed / ai_seed;
+   - how the AI reads game state without writing it (brief R9);
+   - the debug visualization (ai_debug_draw.gd) and the debug_ai action,
+     F3, added through main.gd _add_keys();
+   - the second scenario, scenes/ai_cover_yard.tscn;
+   - one headless test per observable rule R1-R8, each driving the game
+     through the real loop: ai_seed set before main.tscn enters the tree,
+     the time step pinned with --fixed-fps, YunqiZ moved by
+     Input.parse_input_event after setup, walls broken with shells,
+     damage by take_damage(). Tests never call decide(), choose_state(),
+     cover_point() or can_see(). Say which rule each assertion covers,
+     at which frame rates it runs, and which rules only a human can check
+     (R9 code read, R10 and the debug view);
+   - tests/cost_ai.gd, following the brief section 6 method;
+   - in what order, and which step is the re-pin, kept apart from the
+     change.
+
+4. List anything in the brief that you think is wrong or impossible
+   against this code, with the line. Do not fix the brief; it is mine.
+
+Use Godot 4 API for the version in CLAUDE.md; if you are unsure something
+exists, say so instead of guessing. Do not edit any file. Do not commit.

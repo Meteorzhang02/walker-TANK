@@ -1,0 +1,204 @@
+is_error: False
+num_turns: 36
+denials: 0
+---- result ----
+# A9 inspection: enemy behaviour today, pin test, plan and brief issues
+
+I read the files and changed nothing. All the facts below come from reading code and logs that were already committed. I ran no command.
+
+**The most important finding:** the old logs from earlier runs say `--fixed-fps` changes the frame rate but not the physics rate. Physics stays at 60 Hz at 30, 60 and 144:
+- `logs/test_anim_states_30fps.log` line 3: "physics ticks per second = 60".
+- `logs/test_anim_states_144fps.log` line 3 says the same.
+- So does `logs/test_anim_edges_{30,144}fps.log` line 3.
+
+That undercuts several parts of the brief and of CLAUDE.md (item 1 in section 4). To confirm it yourself:
+
+```bash
+bash scripts/run-test.sh test_anim_states.gd 30 && grep -n "physics ticks per second" logs/game_test_anim_states_30fps.log
+```
+
+---
+
+## 1. Where the enemy behaviour lives today
+
+**`scripts/enemy.gd`**
+- **`_ready()` (lines 12–15):** calls `super._ready()`, then `_rng.randomize()` (line 14), then sets `reload_left = randf_range(1.5, 3.0)` (line 15). Because the RNG is randomized, no run can be repeated.
+- **`_think(delta)` (lines 18–33)** runs every physics tick. It is called from `tank.gd` line 169, after the `is_dead` return (lines 166–168).
+  - **Guard (lines 19–21):** if `target == null`, `target.is_dead`, `world == null` or `world.level_won`, it sets `move_dir = 0` and returns. It returns before the aim and fire code, so `aim_angle` is frozen too.
+  - **Wander (lines 22–27):** picks a new random waypoint inside `arena` (line 6, `Rect2(90, 90, 1100, 540)`) when the 2–4 s timer runs out or when the tank is within 12 px of the waypoint. It stops within 12 px.
+  - **Aim (line 29):** `lerp_angle` toward YunqiZ every tick at rate `delta * 3`, through walls.
+  - **Fire (lines 30–33):** fires when `reload_left <= 0`, distance < 700, aim off < 0.15 rad, and `_has_line_of_sight()`. On success it writes `reload_left = reload_time + randf(0, 1)`.
+- **`_has_line_of_sight()` (lines 36–39):** one ray on mask `1 | 2`, excluding `[get_rid()]`. It returns true only if the first collider is `target`.
+
+**`scripts/main.gd`** makes the three enemies (lines 80–93): `max_health 75`, `speed 70`, `reload_time 1.8`, `aim_angle PI`, `target = player`. Covers are local variables (lines 66–70).
+
+**Which tests cover it:** none. No test exercises wander, aim, the fire rule or line of sight. Every earlier test switches the AI off, either with `target = null` or with `PROCESS_MODE_DISABLED`.
+
+### F6: what each earlier test depends on
+
+| Test | Enemy dependency | Risk under the FSM |
+|---|---|---|
+| `test_pins.gd` | Sets `target = null` (line 73) after one frame of live AI (lines 63–64). PIN-5 (line 170): every shell is the player's. PIN-6 (lines 171–175): enemies did not move, measured from positions taken after `target = null` (line 74). | The guard must stay first: no move, no fire. |
+| `test_hit_flash.gd` | Enemies are DISABLED after one frame (lines 204–205). `enemies[0].shell_damage` = 25 sets the expected health values (lines 92, 248). `e0` is moved, gets `target = null`, `reload_left = 0`, then a direct `e0.try_fire()` (lines 235–247). Rule 7: enemies have no material. | Guard only. |
+| `test_sound_triggers.gd` | **The AI is never frozen.** All three enemies run live with `target = player` for the whole test, about 20–30 ticks. The test relies on no enemy shell reaching YunqiZ before the health check at lines 67–72. Today two things guarantee that: the first reload of 1.5–3.0 s (line 15) and the enemies being 700–1080 px away. Enemy fire counts under `"enemy_fire"` (`enemy.gd` line 43), so the `"fire"` counts are unaffected. Section 7 uses `enemies[0]` with 75 HP (lines 92–99). Sections 5 and 6 kill YunqiZ and set `level_won`, which hits the guard. | Safe if line 15 is kept: all spawns are more than 480 px from SPAWN, so the enemies stay in `PATROL`. |
+| `test_cover_hit_burst_state.gd` | Enemies run one tick, then are DISABLED with KEEP_ACTIVE (lines 186–192). Shell 5's path-clear check (lines 262–264) needs enemy 1 to stay near (1090, 580). `e0` is moved in P2 (line 282). `enemies[1]` is a `spawn_shell` shooter (line 308). | One tick of PATROL moves about 1.2 px, the same as today. |
+| `test_damage_smoke_state.gd` | Enemies are DISABLED before any physics tick (lines 161, 172–174). `e0` gets `target = null` and INHERIT, and is shot down to 50 → 25 → 0 (lines 204–221). Assumes 3 enemies at 75 HP (lines 164, 303). The gallery enemy has `world == null` and `target == null` (`gallery.gd` lines 28, 43–49). The gallery has 13 tanks (line 324). | **The guard must run before TAKE_COVER.** At 25/75 HP, `e0` is below 40 %. If priority 1 ran before the guard, `e0` would drive out of the line of fire and S1 would fail. Also, `enemy.gd` `_ready()` must not need `world` or the covers group. |
+| `test_anim_states.gd` | `target = null` after one frame (lines 57–58). S1 checks that each enemy has its nodes and is IDLE/READY (lines 170–191). | Guard only. |
+| `test_anim_edges.gd` | `target = null` (lines 71–72). `enemies[0].shell_damage` (line 208). | Guard only. |
+| `cost_particles.gd` (not in the baseline) | `target = null` (lines 132–134). Counts 4 tanks (line 218). | Guard only. |
+| `price_measure.gd` | Loads `previews/price_scene.tscn`, whose script sets `target = null` (`price_scene.gd` lines 27–30). | Guard only. |
+| `test_materials`, `check_tools_parse`, `check_a3_assets`, `probe_particle_props`, `test_clip_readback`, both `*_config` tests | No `main.tscn` and no enemy. `test_clip_readback` instances bare `tank.gd`. | None. |
+
+Outside `tests/`: `tools/capture_hit_flash.gd` line 73 relies on "first shot 1.5–3 s after spawn". Keeping `enemy.gd` line 15 keeps that true.
+
+---
+
+## 2. The pin test: `tests/test_ai_pin.gd`, run at 30, 60 and 144
+
+**How it drives the game:**
+- One fresh `main.tscn` per scenario.
+- Positions are set right after `root.add_child(main)`, before the first tick.
+- `e0` is the tank under test. To keep wander out of the picture, the setup sets `e0.arena = Rect2(E, Vector2.ZERO)`. That makes the waypoint the tank's own position, so `move_dir = 0`. This is a labelled test-setup write.
+- The setup also writes `e0.reload_left = 0.0` (as `test_hit_flash.gd` line 238 does) and sets `aim_angle`.
+- `e1` and `e2` get `target = null`, so they are bodies only.
+- YunqiZ gets no input, so it stands still.
+- Every tick the test records `e0`'s position, `move_dir`, `aim_angle`, `_weapon`, `reload_left`, the `fired` count and `audio.count("enemy_fire")`. It also casts its own ray with the same query as line 37, used as a precondition and as the per-tick line-of-sight record. It never calls `_has_line_of_sight()`.
+- A press tick is the first tick of `_weapon == FIRING`, as in `test_anim_states.gd`.
+
+| # | Scenario | Asserts | When the FSM lands |
+|---|---|---|---|
+| P1 | `target = null`, YunqiZ at 200 px in the open, aimed, reloaded | 120 ticks: position constant, `move_dir == 0`, no press, no `fired`, `aim_angle` unchanged | **must not change** |
+| P2 | YunqiZ killed with `take_damage(100000)` before tick 1 | 100 ticks (under the 2 s respawn): same as P1 | **must not change** |
+| P3 | Level won via `main.remaining = 1; main._on_enemy_destroyed(null)` (precedent: `test_sound_triggers.gd` lines 84–87) | same as P1 | **must not change** |
+| P4 | Standalone `enemy.gd` with `world == null` and a target tank | no move, no press | **must not change** |
+| P5 | Open ground, 200 px, aimed, reloaded | (a) Invariant: on every press tick all four conditions held. (b) Reload right after each press is in [1.8, 2.8]. (c) `move_dir == 0` throughout. (d) Exact first-press tick = the first tick `e0` runs. | (a)–(c) **must not change**. (d) **expected to change**: it will come after the first decision tick, within ≤ 0.1 s plus 1 tick. |
+| P6 | Intact wall between, 200 px | (a) No press over 180 ticks. (b) The turret turns toward YunqiZ through the wall: aim off < 0.15 by the end. | (a) **must not change**. (b) **expected to change**: PATROL doesn't track. |
+| P7 | Open row at y = 100, line of sight checked, 650 px | Fires | **expected to change**: 650 px is beyond 480, so the tank stays in PATROL and never fires. |
+| P8 | Same row, 750 px | No press | **must not change** |
+| P9 | 200 px, `aim_angle` set π away | Invariant: no press while aim off ≥ 0.15. First press tick printed as INFO only. | Invariant **must not change**. |
+
+The re-pin touches only P5(d), P6(b) and P7. Each gets a `[RE-PINNED A9]` comment, as in `test_pins.gd` lines 19–21.
+
+---
+
+## 3. Plan, one step per approval
+
+**Step 1 — pin.** Write `tests/test_ai_pin.gd` against today's code and run it at 30, 60 and 144. It must exit 0. You commit it.
+
+**Step 2 — the change.** Only `scripts/ai/enemy_fsm.gd` (new), `scripts/enemy.gd` and `scripts/main.gd` change.
+
+- **`scripts/ai/enemy_fsm.gd`** is a RefCounted loaded with `preload` (no `class_name`). It holds:
+  - `enum State { PATROL, CHASE, ATTACK, TAKE_COVER }`;
+  - the constants from §4.1 and `DECISION_TICK := 0.1`;
+  - its own data: `state`, `_acc`, `_time`, `_last_seen_time`, `last_seen_pos`, the waypoint timers, and two values for the debug view, `sees` and `cover_point`.
+- **`tick(delta)`** does `_acc += delta; _time += delta`, then `while _acc >= DECISION_TICK - 1e-9: _acc -= DECISION_TICK; decide()`, then `_act(delta)`.
+  - The epsilon is there because whether six additions of 1/60 reach 0.1 in a double is unverified.
+  - `decide()` handles perception (distance, plus one ray through `tank._has_line_of_sight()`), the §4.1 priority table with hysteresis and R1 items 6–7, and the cover pick.
+  - `_act()` does each state's steering, aim and today's fire rule.
+- **`enemy.gd`:**
+  - Add `var rng_seed := -1`.
+  - In `_ready()`, `-1` keeps `randomize()`, anything else sets `_rng.seed`. Line 15 stays.
+  - `var fsm` is created in `_ready()`, and `state` is a read-only getter forwarding to `fsm.state`.
+  - In `_think()`, the guard at lines 19–21 stays word for word and first, running every physics tick (so P1–P4 and `test_damage_smoke_state.gd` hold). Then it calls `fsm.tick(delta)`.
+  - `arena` and `_rng` stay on `enemy.gd`. The old wander/aim/fire lines move into the FSM.
+- **`main.gd`:**
+  - `var ai_seed := -1`.
+  - In the enemy loop, `e.rng_seed = ai_seed + i` before `add_child` (line 91).
+  - `c.add_to_group("covers")` in lines 66–70.
+- **Reading without writing (R9):**
+  - The FSM reads `target.global_position` and `target.is_dead`, `tank.world.level_won`, `health` / `max_health`, and each cover's `global_position` and `stage`.
+  - It runs ray queries only.
+  - It writes only `tank.move_dir`, `tank.aim_angle`, `tank.reload_left` (see section 4, item 8) and its own fields, and it calls only `try_fire()`.
+  - This command must print nothing; give it to the human:
+
+    ```bash
+    grep -nE "\.(health|is_dead|stage|hits|level_won|global_position|position|target)\s*=[^=]" scripts/ai/*.gd
+    ```
+- **Verification:** run all 21 baseline runs, where the counts must equal `logs/a9-baseline.txt`, and run the pin. The pin must fail exactly P5(d), P6(b) and P7, on their assertions. You commit.
+
+**Step 3 — re-pin (separate commit).** Change only those three expected values.
+
+**Step 4 — rule tests on `main.tscn`.** In every test:
+- `ai_seed` is set before `add_child`;
+- YunqiZ is placed before tick 1 and moved afterwards only by `Input.parse_input_event`;
+- walls are broken by `main.spawn_shell(player, …)` (precedent: `test_cover_hit_burst_state.gd` line 308);
+- damage is dealt with `take_damage()`;
+- the test casts its own ray each tick for line of sight.
+
+Tolerance is one decision tick (6 physics ticks) plus 1, and the input delay is measured, never assumed.
+
+| File | Rule | fps |
+|---|---|---|
+| `test_ai_r1_notice.gd` | Entry tick (distance ≤ 420 and ray clear, from positions) → switch to CHASE/ATTACK within the tolerance | 30, 60, 144 |
+| `test_ai_r2_wall.gd` | 3 s behind a stage-0 wall stays PATROL, with the "shadow" precondition checked every tick. After 4 shells, CHASE within the tolerance, counted from the tick after the 4th hit (R1 item 4). | 30, 60, 144 |
+| `test_ai_r3_attack.gd` | In ATTACK `move_dir == 0`. Every press tick had line of sight. At least 2 presses (so the check isn't vacuous). A segment behind a wall has no presses. | 30, 60, 144 |
+| `test_ai_r4_lose.gd` | Last seen → PATROL at 2.0 s ± 0.1 s. Case A: YunqiZ drives beyond 480 px (he's faster, 110 vs 70). Case B: behind a wall, with the precondition checked every tick. | 30, 60, 144 |
+| `test_ai_r7_stop.gd` | From CHASE/ATTACK, three cases: YunqiZ dead, `target = null`, level won (same setup as P3). After that, no **press** and position constant. A `fired` from a press made before the guard may still come, because of `tank.gd` line 165. | 30, 60, 144 |
+| `test_ai_r8_determinism.gd` | Two runs, same seed and the same scripted input, 600 ticks. State sequences equal, positions within 0.01 px. A third run with a different seed must differ. The first `main` is freed and all input released before the next run. | 30, 60, 144 |
+
+**Step 5 — `scenes/ai_cover_yard.tscn`.** This needs a decision from you (section 4, item 4). My proposal: `main.gd` gets `@export var cover_layout: Array[Vector2]` and `@export var enemy_layout: Array[Vector2]`. Empty means today's `COVERS` / `ENEMY_SPAWNS`, so `main.tscn` is unchanged. The yard is a `Node2D` with `main.gd` and three walls in a row.
+
+**Step 6 — R5 and R6 tests in the yard (R5 also in `main.tscn`), at 60.**
+- **R5:** two `take_damage(25)` with the 0.3 s invulnerability waited out → TAKE_COVER within the tolerance. Within 6 s: `move_dir == 0`, distance to the cover point ≤ 16 px, and the dot product < 0.
+- **R6:** break the hiding wall, and a new cover is picked within the tolerance. Break all walls, and the state follows the table.
+- R6 needs to read the chosen cover. Reading `e.fsm.cover_point` (read-only, the same value the debug view reads) is outside CLAUDE.md's list of what tests may read. Please approve it, or I infer the choice from the tank's final position instead.
+
+**Step 7 — debug view.**
+- `main.gd`: `_add_keys("debug_ai", [KEY_F3])` in `_setup_input()`, and it adds `scripts/ai/ai_debug_draw.gd`, a `Node2D` under World with `z_index` 30, `visible = false` and `process_mode` ALWAYS.
+- The node's own `_unhandled_input` toggles `visible`, so `main._unhandled_input` doesn't change.
+- `_process` calls `queue_redraw()` when visible.
+- `_draw` reads `main.enemies`, `e.state`, `e.fsm.sees` and `e.fsm.cover_point`. It draws the state name, the 420 and 300 px circles, a green/red line to YunqiZ, and a cross at the cover point. It casts no ray of its own.
+- Optional `test_ai_debug.gd`: hidden at start, an injected `debug_ai` toggles it, and the state sequence is the same with it on and off.
+
+**Step 8 — `tests/cost_ai.gd`.**
+- Conditions:
+  - (a) an empty `Node2D`;
+  - (b) 12 enemies with the AI on;
+  - (c) the same 12 with `target = null`, which is the tank cost without the AI.
+- The 12 come from `enemy_layout` (step 5), or from 9 extra enemies added the way `main.gd` lines 81–91 add them.
+- 60 warm-up ticks, then 300 ticks reading `Performance.TIME_PHYSICS_PROCESS` after each `physics_frame`.
+- It prints mean, sd and max, (b−a)/12 and (b−c)/12, compared against 0.05 ms, and always exits 0.
+- It runs three times in fresh processes. The wrapper overwrites the log each time (`run-test.sh` line 18), so copy it between runs:
+
+  ```bash
+  for r in 1 2 3; do bash scripts/run-test.sh cost_ai.gd 60 300; cp logs/game_cost_ai_60fps.log logs/cost_ai_run$r.log; done
+  ```
+
+**Human only:**
+- R9: code read, the grep above, and `git diff --stat a7..HEAD` against §4.5.
+- R10.
+- How the debug view looks and how F3 behaves in play.
+- `teach/` is not in this plan.
+
+For F7, test comments must not contain `decide(`, `can_see(`, `choose_state(` or `cover_point(` either, because the grep matches comments too.
+
+---
+
+## 4. Things in the brief I think are wrong or impossible
+
+1. **`--fixed-fps` doesn't change the physics rate.** The physics delta is 1/60 at 30, 60 and 144 (the logs above). Consequences:
+   - The claims in line 64 ("same game times at 30, 60 and 144"), LO4 (line 30), §8.4 (line 139), F4 (line 149) and the Challenge can't be shown that way. Accumulating `delta` gives the same decisions at all three by construction.
+   - `acc = 0` and `acc -= 0.1` probably can't be told apart at 1/60, because 6 × 1/60 ≈ 0.1. This is unverified and depends on float rounding.
+   - Only "decisions tied to rendered frames" (decisions in `_process`) would differ.
+   - R1 item 5 (line 175, "1 at 30, 2 at 60, 5 at 144") and CLAUDE.md's headless fact are wrong. `_ticks_for_frame(1)` is 2 at all three, which is why `test_anim_states` W3 passes at 30 and 144 with `SHELL_REL := 2` hard-coded.
+   - Varying the physics rate would need the test to set `Engine.physics_ticks_per_second`. Whether that works in the middle of a run is unverified.
+2. **R2 and R4 (lines 77, 79) depend on a seeded random patrol staying in the wall's shadow for 3 s.** Nothing guarantees it. The brief doesn't say how to hold the tank. I propose a labelled `e0.arena` write plus a precondition check every tick.
+3. **R7 "the level won" (line 82) can't happen with a live enemy.** `level_won` is set only when `remaining == 0` (`main.gd` lines 289–290). The test needs a setup write.
+4. **§4.7 (line 99) and §4.5.** `enemy.gd`, `tank.gd` and `cover.gd` need `main.gd`'s world API:
+   - `enemy.gd` line 43;
+   - `tank.gd` lines 213–215 and 277–279;
+   - `cover.gd` lines 39–40.
+
+   `main.gd` builds its layout from constants (lines 13–15, 66–93). So the yard needs either a `main.gd` change that isn't in the §4.5 list, or a script that isn't in the file list. Step 5 is my proposal.
+5. **TAKE_COVER "drive to the cover point" (line 57) has no path.** A tank on YunqiZ's side of a wall steering straight at the far-side point will hit the wall face-on, and `move_and_slide` gives it almost no slide. R5's 6 s can fail.
+   - Also, along the wall's long axis the 44 px offset is less than half the wall's width plus the tank's radius (36.3 + 16.6 = 52.9). The point is inside the footprint. It is still within 16 px of where the tank can stop, so that part is OK.
+6. **Behaviours the brief doesn't specify:**
+   - PATROL's turret when `move_dir == 0`, and its turn rate (snapping would jitter, see R10);
+   - what CHASE does on reaching the last seen position;
+   - TAKE_COVER's turret when YunqiZ isn't seen.
+7. **Priority 0 sits in the decision-tick table,** but today's guard runs every physics tick. I keep it every tick and first. `test_damage_smoke_state.gd` depends on that (section 1).
+8. **R9 (line 84) and CLAUDE.md "one writer".** Today's kept fire rule writes `reload_left` (`enemy.gd` line 33), which `try_fire()` also writes (`tank.gd` line 231). That's two writers already, and R9 doesn't list it.
+9. **F1 (line 146), "a shell" in the ray:** this can't happen. Shells are `Area2D` on layer 0 (`shell.gd` line 17), and as far as I know `PhysicsRayQueryParameters2D.collide_with_areas` defaults to false. I'm fairly sure of that default but haven't checked it.
+10. **F6 (line 151) compares counts with `logs/a7-baseline.txt`,** but CLAUDE.md and the current baseline use `logs/a9-baseline.txt`, taken at `feff1be`. Both files exist. I'd use a9.
+11. **§10.2 "one raycast per enemy per decision".** Today's fire rule, which the brief keeps, also casts a ray on every tick that the tank is reloaded, aimed and within 700 px.
+12. **R8 "to 0.01 px" across two `main` instances in one process** assumes Godot 2D physics is deterministic when the bodies are re-created. Unverified.
