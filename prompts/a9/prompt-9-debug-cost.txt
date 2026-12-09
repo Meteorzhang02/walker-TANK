@@ -1,0 +1,32 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1, R2 and R3 is the
+contract. Your plan is prompts/a9/session-2-result.txt (steps 7 and 8).
+Everything up to the cover tests is committed.
+
+Two jobs. I will commit them separately.
+
+A. Debug view (brief 4.6, plan step 7).
+ 1. New scripts/ai/ai_debug_draw.gd: a Node2D that only reads enemy state
+    (e.state, e.fsm.sees, e.fsm.cover_point) and draws, per enemy: the
+    state name above it, the 420 px and 300 px circles, a line to YunqiZ
+    (green = seen, red = not), and a cross at the cover point in
+    TAKE_COVER. It casts no ray of its own and writes nothing. Hidden at
+    start; it toggles its own visible on the "debug_ai" action.
+ 2. scripts/main.gd: _add_keys("debug_ai", [KEY_F3]) in _setup_input(),
+    and add the debug node. Nothing else changes in main.gd.
+ 3. New tests/test_ai_debug.gd: hidden at start; an injected debug_ai
+    press shows it and a second hides it; with a fixed ai_seed and the
+    same scripted input, the state sequence and positions are identical
+    with the view on and off (it changes nothing).
+
+B. Cost (brief 6, plan step 8). New tests/cost_ai.gd: (a) empty Node2D,
+   (b) 12 enemies with the AI on (via enemy_layout), (c) the same 12 with
+   target = null; debug view off; 60 warm-up ticks, then 300 ticks reading
+   Performance.TIME_PHYSICS_PROCESS after each physics frame. Print the
+   machine (OS.get_name(), OS.get_processor_name(), Engine version), mean,
+   sd and max per condition, (b-a)/12 and (b-c)/12 in ms, and the budget
+   line "budget 0.05 ms per enemy per tick: PASS/OVER". Always exit 0.
+   Run it once to show it works; I run the three fresh-process repeats.
+
+Same test rules as before. Run each allowed command exactly as listed,
+nothing before or after it. If a command is denied, say so and show no
+output for it. List what still needs a human at a screen. Do not commit.

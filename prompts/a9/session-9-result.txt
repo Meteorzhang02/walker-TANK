@@ -1,0 +1,44 @@
+is_error: False
+subtype: success
+num_turns: 34
+denials: 1
+  DENIED Bash {'command': "cat prompts/a9/session-2-result.txt | sed -n '/[Ss]tep 7/,/[Ss]tep 9/p' | head -80; ls scripts/ai tests | h
+---- result ----
+Both jobs are done and nothing is committed. The debug view passes 15/15 at 30, 60 and 144. The cost test runs, but the monitor you asked me to read gave no data: every sample was 0.0000. So job B has no budget verdict yet, and you'll need to choose a method before your three repeats.
+
+## A. Debug view
+- **`scripts/ai/ai_debug_draw.gd`** (new): for each living enemy it draws the state name, the 420 and 300 px circles, a line to YunqiZ (green if he was seen on the last decision tick, red if not), and a cross at the cover point in `TAKE_COVER`. It casts no ray and writes no game state. The only fields it writes are its own `visible` and a `draw_count` counter, which the test uses to prove `_draw()` really ran. It starts hidden, toggles on `debug_ai`, and keeps working while paused. When the guard is stopping the tank, the label adds " (stopped)".
+- **`scripts/main.gd`**: two changes only. `_add_keys("debug_ai", [KEY_F3])`, and the `World/AIDebug` node is added after the enemies.
+- **`tests/test_ai_debug.gd`**:
+  - **Hiding and showing:** the view is hidden at start. Three injected presses show it, hide it and show it again. It reacts 2 ticks after a press at 30 fps and 1 tick after at 60 and 144, the same as the input delay. `_draw()` runs while shown and never while hidden.
+  - **Changes nothing:** with the same seed and the same movement input, the view on and off gave 0 state mismatches over 600 ticks and 0.000000 px position difference.
+
+| Command | Result |
+|---|---|
+| `bash scripts/run-test.sh test_ai_debug.gd 60` | 15 passed, 0 failed |
+| `bash scripts/run-test.sh test_ai_debug.gd 30` | 15 passed, 0 failed |
+| `bash scripts/run-test.sh test_ai_debug.gd 144` | 15 passed, 0 failed |
+| `grep -rn "decide(" tests/` | printed nothing (the tool didn't show the exit status) |
+
+The "N ObjectDB instances leaked" warning also appears in the A7 logs, so it is not new.
+
+## B. Cost
+I ran `bash scripts/run-test.sh cost_ai.gd 60 300` twice, not once. The first run printed `budget … PASS` with every condition at 0.0000 ms. That PASS was empty, so I changed the test and ran it again:
+
+- **Why the monitor reads 0:** each condition's 300 ticks took only 0.001–0.070 s of wall time, and `Engine fps` read 1. My understanding of the engine, which I have not checked in its source: `TIME_PHYSICS_PROCESS` holds the largest physics step of the last ~1 s and is updated once per wall second. So it is not a per-tick value, and a headless `--fixed-fps` run, which isn't paced, finishes before it is ever updated. If that's right, the A6 physics numbers were per-second maxima too.
+- **What I added:** the budget line now says `NO DATA` when the monitor read 0 on every tick of a condition. A separate `WALL` measure records the wall time between `physics_frame` signals.
+- **Second run**, on Windows, i7-12700H, Godot 4.7.2:
+  - Monitor: `budget 0.05 ms per enemy per tick: NO DATA`
+  - Wall time per tick: a 0.0039 ms, b 0.2338 ms (sd 0.0853, max 0.809), c 0.1399 ms
+  - Per enemy: (b−a)/12 = 0.0192 ms, (b−c)/12 = 0.0078 ms, within 0.05
+- **YunqiZ died during (b):** the AI ran on only 208 of the 300 measured ticks, with on average 9 enemies patrolling and 3 attacking. The (b) figure is therefore lower than full AI load. More of my 12 spawn points should start in sight of him if you want a heavier case.
+
+**Your decision:** keep the monitor and run long enough, in realtime mode, for it to update; or accept the wall-time measure; or change the method. Whichever you pick is a change to §6, so it belongs under Revisions. I have not touched the brief.
+
+**Not run:** the 21 baseline tests and the other AI tests. `main.gd` changed, so they need re-running. No existing test counts `World`'s children, so I expect no change.
+
+## Still needs a human at a screen
+1. **R10:** the whole look of the debug view in both scenes: colours, label height (the 52 px rise is a guess), whether the circles and the green/red line are readable, and no jitter at state boundaries.
+2. **Cover cross:** no test reached `TAKE_COVER` with the view on (the runs only visited `PATROL`, `CHASE` and `ATTACK`). Check it by eye in `ai_cover_yard.tscn` with a hurt tank, including what happens when its wall breaks.
+3. **Real F3 key:** the test injects the action, not the key. Check that F3 toggles the view, also while paused (Esc).
+session 9 done: Wed Dec  9 10:13:39     2026

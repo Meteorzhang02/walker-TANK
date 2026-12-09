@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0
+INFO  run off: k = 0..600, states visited ["PATROL", "CHASE", "ATTACK"], draw_count 0, YunqiZ dead=false, final [(851.9987, 367.6531), (612.9667, 380.1342), (415.5085, 453.1113), (259.9997, 500.001)]
+INFO  run on: k = 0..600, states visited ["PATROL", "CHASE", "ATTACK"], draw_count 1081, YunqiZ dead=false, final [(851.9987, 367.6531), (612.9667, 380.1342), (415.5085, 453.1113), (259.9997, 500.001)]
+PASS  node: World/AIDebug exists in both runs
+PASS  node: its script is res://scripts/ai/ai_debug_draw.gd | got 'res://scripts/ai/ai_debug_draw.gd' / 'res://scripts/ai/ai_debug_draw.gd'
+PASS  sampler: one sample per physics tick, k = 0..600, in both runs
+PASS  hidden at start (visible == false right after main enters the tree) | off false, on false
+PASS  run off: hidden on all 601 samples
+PASS  run off: _draw() never ran while hidden | draw_count 0
+PASS  press 1 at sample 0 shows the view within 3 samples | visible from sample 1
+PASS  press 2 at sample 300 hides it within 3 samples | hidden from sample 301
+PASS  shown on every sample between the two presses (one press = one toggle, the release does nothing)
+PASS  press 3 at sample 450 shows it again within 3 samples | hidden 301..450, visible again from sample 451
+INFO  toggle lag in samples: show 1, hide 1, show 1
+PASS  run on: _draw() ran while shown | 717 draws over samples 1..300
+PASS  run on: _draw() did not run while hidden | 0 draws over samples 303..450
+PASS  view on vs off: state sequences of all 3 enemies equal on every tick | expected 0 mismatched ticks, got 0 (first at sample -1)
+PASS  view on vs off: positions of all enemies and YunqiZ within 0.01 px on every tick | expected max deviation <= 0.01, got 0.000000 px
+PASS  view on vs off: positions within 0.01 px at tick 600 | expected <= 0.01, got 0.000000 px
+RESULT: 15 passed, 0 failed
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

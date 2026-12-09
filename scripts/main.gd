@@ -107,6 +107,10 @@ func _ready() -> void:
 		actors.add_child(e)
 		e.destroyed.connect(_on_enemy_destroyed)
 		enemies.append(e)
+	var ai_debug = preload("res://scripts/ai/ai_debug_draw.gd").new()  # A9: debug view, F3, off at start (brief §4.6)
+	ai_debug.name = "AIDebug"
+	ai_debug.main = self
+	world.add_child(ai_debug)
 	remaining = enemies.size()
 	_build_ui()
 	_update_hud()
@@ -127,6 +131,7 @@ func _setup_input() -> void:
 	_add_keys("mute_music", [KEY_M])
 	_add_keys("mute_sfx", [KEY_N])
 	_add_keys("restart", [KEY_R])
+	_add_keys("debug_ai", [KEY_F3])  # A9: toggles World/AIDebug (brief §4.6)
 
 
 func _add_keys(action: String, keys: Array) -> void:
