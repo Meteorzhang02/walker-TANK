@@ -570,3 +570,10 @@ How the design went, in order. **Retrospective note:** this log was put together
 - One Bash call was denied (`echo "exit=$?"` after the wrapper). This time the agent said so, said it could not see the exit status because it piped into `tail`, and told me to run it myself. Compare session 1, which reported a denied run as done.
 - Its first 30 fps run had 9 failures; it changed the test, not the game: a tick lost between scenarios, and the plan's P5(d) value was wrong. Measured: today's first enemy shot is on physics tick 2, not 1. The re-pin starts from 2.
 - I added `scripts/run-baseline.sh` so that the 21 baseline runs are one command for me and for the agent.
+
+### 2026-12-08 — sessions 4–5 (the FSM, the re-pin, R3)
+
+- Session 4 built the FSM in the three files I named. My own runs: baseline 0 of 21 differ; the pin failed exactly P5(d), P6(b) and P7 at 30, 60 and 144, the three I had marked as expected to change; the R9 writer grep exited 1.
+- The agent found a gap in my spec instead of guessing: §4.1 held `LOSE_TIME` only in `CHASE`, so a tank in `ATTACK` that lost sight for one decision tick fell straight to `PATROL`. It asked for a revision before changing it. I wrote R3 item 1 (ATTACK → CHASE).
+- Session 5 re-pinned the three assertions (measured: first enemy shot on physics tick 6, the first decision tick) and applied R3, committed separately. Two Bash calls with `echo "EXIT=$?"` were denied and the agent said so; I ran all exits myself (all 0).
+- Open: the agent pointed out that no test yet puts a tank in `ATTACK` and then blocks its sight, so R3 item 1 is unproven. The R4 test must cover it.
