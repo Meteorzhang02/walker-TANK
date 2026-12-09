@@ -196,3 +196,8 @@ I checked the agent's main finding myself: `logs/game_test_anim_states_30fps.log
 
 1. **ATTACK that loses sight.** §4.1 gives the `LOSE_TIME` hold only "in `CHASE`", so a tank in `ATTACK` whose ray is blocked for one decision tick dropped straight to `PATROL` (session 4 report, item 2). In `ATTACK`, when YunqiZ stops being seen, the tank now goes to `CHASE` toward his last seen position, with `LOSE_TIME` running from the last tick he was seen; R4 then applies.
 2. **Measured pin changes, as predicted in §5:** the first enemy shot moved from physics tick 2 to tick 6 (the first decision tick), the turret no longer tracks YunqiZ through a wall in `PATROL`, and a tank does not fire at 650 px (beyond the 480 px seen range). These three pin assertions are re-pinned; no other pin or earlier test changed.
+
+### R4 — 2026-12-09, after the first cost run (session 9)
+
+1. **Method.** `Performance.TIME_PHYSICS_PROCESS` read 0 on every tick: the monitors update about once per second, and an unpaced headless run did 300 ticks in 0.07 s ("Engine fps 1" in `logs/cost_ai_run2.log`). The cost is therefore the wall time between consecutive `physics_frame` signals (`Time.get_ticks_usec()`), unpaced, which is the whole tick's CPU time.
+2. **Worst case.** The first run measured a mixed case: 9 of 12 enemies in `PATROL` (no ray) and YunqiZ dead after 208 ticks, so the AI ran on only 208 of 300. The budget is checked on the worst case: all 12 enemies in the open within 420 px of YunqiZ so each is in `CHASE` or `ATTACK` and casting rays, YunqiZ kept alive by a labelled setup write. The mixed case is reported beside it. 3000 measured ticks per condition instead of 300, because 300 ticks take under 0.1 s and the per-enemy difference is near the noise.
