@@ -557,3 +557,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - **What I checked:** I read the result event's `permission_denials` (`prompts/a9/session-1.jsonl`), then ran both greps myself: `grep -n "decide(" tests/` → "Is a directory", exit 2; `grep -rn "decide(" tests/` → exit 1, no match.
 - **Outcome:** the agent's finding was right (my brief's F7 grep had no `-r`; my error), but its claim to have run it was not. I accepted the finding, fixed the brief in R1 item 1, and replaced the agent's "run 2026-12-08" sentence in CLAUDE.md with my own run. Lesson: read the denials before trusting any "I ran it" in a summary.
 - **Also accepted from the draft, each checked against the code:** no covers list (`main.gd` 66–70), nested `teach/` projects, the R3 and R2 timing, the CHASE exit wording → brief R1 items 2–6.
+
+### 2026-12-08 — session 2 (read-only plan): physics rate, and my own unverified claim
+
+- The plan pointed out that `--fixed-fps` does not change the physics rate. I reran `test_anim_states` at 30 and 144: both logs print "physics ticks per second = 60". My R1 item 5 ("1 at 30, 2 at 60, 5 at 144") had copied session 1's claim without checking it. Corrected in brief R2 item 1 and in CLAUDE.md.
+- This changes what the teaching can show: a decision clock on physics `delta` is frame-rate-independent by construction, so the Challenge now changes the physics rate (45 Hz) to make `acc = 0` drift visible (R2 item 2).
+- Accepted the plan's 12 brief issues, after checking each against the code; three behaviours the brief left open I specified myself (R2 items 5–6).
