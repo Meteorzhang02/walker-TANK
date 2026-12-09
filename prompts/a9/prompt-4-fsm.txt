@@ -1,0 +1,35 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1 and R2 is the
+contract. Your plan is prompts/a9/session-2-result.txt; the pin test
+tests/test_ai_pin.gd is committed.
+
+I approve plan step 2 only: the change. Touch exactly these files:
+scripts/ai/enemy_fsm.gd (new), scripts/enemy.gd, scripts/main.gd.
+No debug view, no yard, no layouts, no new tests yet. Do not edit any test.
+
+- enemy_fsm.gd: RefCounted, preloaded, no class_name; enum State
+  { PATROL, CHASE, ATTACK, TAKE_COVER }; constants from brief 4.1;
+  DECISION_TICK := 0.1 with `while _acc >= DECISION_TICK - 1e-9`
+  (R2 item 2); the priority table with hysteresis, "seen" as R1 item 6;
+  cover from get_tree().get_nodes_in_group("covers") with stage < 2
+  (R1 item 2); the path to cover (R2 item 5); state behaviours (4.1 and
+  R2 item 6); today's fire rule kept exactly; expose read-only `state`,
+  `sees` and `cover_point` for the debug view and tests (R2 item 8).
+- enemy.gd: rng_seed (4.3); _ready keeps line 15; the guard at lines
+  19-21 stays word for word, first, every physics tick (R2 item 7), then
+  fsm.tick(delta). Keep _has_line_of_sight() unchanged.
+- main.gd: ai_seed (4.3), e.rng_seed = ai_seed + i before add_child;
+  add_to_group("covers") on each cover. Nothing else.
+- The AI writes only its tank's move_dir, aim_angle, reload_left and its
+  own fields, and calls only try_fire() (R9 + R2 item 8).
+
+Then run, and show the real output:
+  bash scripts/run-baseline.sh
+  bash scripts/run-test.sh test_ai_pin.gd 30
+  bash scripts/run-test.sh test_ai_pin.gd 60
+  bash scripts/run-test.sh test_ai_pin.gd 144
+Expected: BASELINE: 0 of 21 runs differ; the pin fails exactly P5(d),
+P6(b) and P7, on their assertions, and nothing else. If an earlier test
+differs or another pin assertion fails, the game change is wrong: fix the
+game code, never a test, and say what you changed. If a command is
+denied, say so and show no output for it. List what still needs a human
+at a screen. Do not commit.

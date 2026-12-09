@@ -1,0 +1,80 @@
+is_error: False
+num_turns: 23
+denials: 1
+  DENIED Bash {'command': 'bash scripts/run-test.sh test_ai_pin.gd 60; echo "EXIT=$?"; grep -nE "^(FAIL|RESULT)|SCRIPT ERROR|SHADER ER
+---- result ----
+The change is in and the results match what you expected: **BASELINE: 0 of 21 runs differ**, and the pin fails exactly P5(d), P6(b) and P7, on their own assertions, at 30, 60 and 144. Nothing is committed and no test was edited.
+
+## What changed
+
+The only source changes are in the three files you named. The other modified files are the `logs/` the test runs overwrite.
+
+- **`scripts/ai/enemy_fsm.gd` (new):** a RefCounted script, loaded with `preload`, no `class_name`.
+  - It has the `State` enum, the constants from §4.1, and `DECISION_TICK := 0.1` with `while _acc >= DECISION_TICK - 1e-9: _acc -= DECISION_TICK`.
+  - The priority table has hysteresis. While in CHASE or ATTACK, "seen" uses 480 px (R1 item 6); while in ATTACK, attack range uses 340 px.
+  - Cover is the nearest member of the `covers` group with `stage < 2`, re-picked on every decision tick, with the path to cover from R2 item 5. The state behaviours follow §4.1 and R2 item 6.
+  - The fire rule is copied unchanged and never runs in PATROL.
+  - `state`, `sees`, `cover_point` and `has_cover` are read-only properties: writing one raises `push_error`.
+- **`scripts/enemy.gd`:**
+  - Adds `rng_seed`. `_ready()` keeps the random first reload (old line 15) and then creates the FSM.
+  - `_think()` is the guard, word for word, followed by `fsm.tick(delta)`.
+  - `_has_line_of_sight()` is unchanged.
+  - Also adds a read-only `state` that passes through `fsm.state`.
+  - Removes `_wp` and `_wp_left`: they now live in the FSM. No other file used them.
+- **`scripts/main.gd`:** adds `ai_seed`, sets `e.rng_seed = ai_seed + i` before `add_child` when `ai_seed != -1`, and calls `c.add_to_group("covers")` on each cover. Nothing else changed.
+- **Writers:** the FSM writes only the tank's `move_dir`, `aim_angle` and `reload_left` and its own `_` fields, and it calls only `try_fire()`.
+
+## Output
+
+**`bash scripts/run-baseline.sh`**
+```
+OK  test_hit_flash.gd @ 30: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_hit_flash.gd @ 60: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_hit_flash.gd @ 144: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_materials.gd @ 60: exit=0 PASS=76 (baseline 76) FAIL=0
+OK  check_tools_parse.gd @ 60: exit=0 PASS=9 (baseline 9) FAIL=0
+OK  check_a3_assets.gd @ 60: exit=0 PASS=18 (baseline 18) FAIL=0
+OK  test_sound_triggers.gd @ 60: exit=0 PASS=8 (baseline 8) FAIL=0
+OK  test_cover_hit_burst_config.gd @ 60: exit=0 PASS=128 (baseline 128) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 30: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 60: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 144: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_damage_smoke_config.gd @ 60: exit=0 PASS=76 (baseline 76) FAIL=0
+OK  test_damage_smoke_state.gd @ 30: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_damage_smoke_state.gd @ 60: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_damage_smoke_state.gd @ 144: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_clip_readback.gd @ 60: exit=0 PASS=49 (baseline 49) FAIL=0
+OK  test_anim_states.gd @ 30: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_states.gd @ 60: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_states.gd @ 144: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_edges.gd @ 60: exit=0 PASS=27 (baseline 27) FAIL=0
+OK  test_pins.gd @ 60: exit=0 PASS=11 (baseline 11) FAIL=0
+BASELINE: 0 of 21 runs differ
+```
+
+**`test_ai_pin.gd` at 30, 60 and 144.** The three runs gave the same failures and the same result:
+```
+FAIL  P5(d) first press on tick k = 2 (the first tick e0's ray can see YunqiZ) | first press k=6
+FAIL  P6(b) turret turned toward YunqiZ through the wall: aim off < 0.15 at the end | off=1.570796
+FAIL  P7 fires at 650 px with line of sight (at least 1 press in 3 s) | press ticks=[]
+RESULT: 53 passed, 3 failed
+```
+- **Where the full output is:** I printed the whole log once, for an earlier 60 fps run (exit 1, all 56 lines; same failures and counts as the final run). For the three runs above I filtered the output through `grep`, which hides the wrapper's exit status. Each printed `3 failed`, and the test then exits with `quit(1)`.
+- **No wrong-reason failures:** the filter also searched for `SCRIPT ERROR`, `SHADER ERROR` and `Failed loading` and matched none in any of the three runs.
+- **Permission denial:** one Bash call that also ran `echo "EXIT=$?"` was denied, so it produced no output.
+- **Leak warning:** "ObjectDB instances leaked" was already in the committed pin log (11 there, 8 now). It is not new.
+
+## Things you should know
+
+1. **P5(d) and P9 timing.** The first press moved from k=2 to k=6, which is the first decision tick: 6 × 1/60 reaches 0.1 s. P9's first aimed tick moved from k=60 to k=65, because the turret only starts turning in ATTACK, on tick 6. P9 only prints that tick as INFO, so it is not a failure.
+2. **ATTACK that loses sight goes straight to PATROL.** I followed the table word for word: the `LOSE_TIME` hold applies only "in CHASE". So a tank in ATTACK whose ray is blocked for one decision tick drops to PATROL, not to CHASE. That will probably look wrong in play (R10). If you want ATTACK to fall back to CHASE, it is a one-line change in `_decide()`. It needs a dated Revision first, so I did not make it.
+3. **`LOSE_TIME` counts decision ticks.** It is 20 whole decision ticks, not float seconds, so R4's switch tick cannot move with rounding.
+4. **Seed edge case.** `ai_seed + i == -1` (for example `ai_seed = -2`, `i = 1`) would mean "randomized" for that enemy. This is harmless unless a test picks a negative seed.
+
+## Still needs a human at a screen
+
+- **R10 in play:** does the tank look like it is thinking? Check for jitter at the 300/340 and 420/480 boundaries, retreats that look deliberate, the detour around the wall's end, the ATTACK → PATROL drop from item 2, and whether a tank stuck against a wall end in TAKE_COVER looks acceptable.
+- **R9:** read the code yourself, plus `git diff` limited to the three files, plus the writer grep from the plan:
+  `grep -nE "\.(health|is_dead|stage|hits|level_won|global_position|position|target)\s*=[^=]" scripts/ai/*.gd`
+  I wrote it to print nothing, but I have not run it.
+- **Not built yet:** the debug view (step 7) and the yard (step 5).

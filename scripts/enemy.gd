@@ -1,36 +1,38 @@
 extends "res://scripts/tank.gd"
-## Enemy tank: wanders between random waypoints, turns its turret toward YunqiZ and fires when it
-## has a clear line of sight. Uses the YunqiZ sprites tinted grey (code, not a separate asset).
+## Enemy tank. A9: a finite state machine (scripts/ai/enemy_fsm.gd) decides what it does: patrol,
+## chase, attack or take cover (CHANGE-BRIEF.md §4). Uses the YunqiZ sprites tinted grey (code, not a
+## separate asset).
+
+const EnemyFSM := preload("res://scripts/ai/enemy_fsm.gd")
 
 var target = null
 var arena := Rect2(90, 90, 1100, 540)
-var _wp := Vector2.ZERO
-var _wp_left := 0.0
+var rng_seed := -1                   # -1: randomized (the game); any other value: seeded (tests), brief §4.3
+var fsm: EnemyFSM = null
+## The FSM state, read-only (for the debug view and tests, brief R2 item 8).
+var state: int:
+	get:
+		return fsm.state if fsm != null else EnemyFSM.State.PATROL
+	set(_v):
+		push_error("enemy.state is read-only")
 var _rng := RandomNumberGenerator.new()
 
 
 func _ready() -> void:
 	super._ready()
-	_rng.randomize()
+	if rng_seed == -1:
+		_rng.randomize()
+	else:
+		_rng.seed = rng_seed
 	reload_left = _rng.randf_range(1.5, 3.0)
+	fsm = EnemyFSM.new(self)
 
 
 func _think(delta: float) -> void:
 	if target == null or target.is_dead or world == null or world.level_won:
 		move_dir = Vector2.ZERO
 		return
-	_wp_left -= delta
-	if _wp_left <= 0.0 or global_position.distance_to(_wp) < 12.0:
-		_wp = Vector2(_rng.randf_range(arena.position.x, arena.end.x), _rng.randf_range(arena.position.y, arena.end.y))
-		_wp_left = _rng.randf_range(2.0, 4.0)
-	var to_wp := _wp - global_position
-	move_dir = to_wp.normalized() if to_wp.length() > 12.0 else Vector2.ZERO
-	var to_target: Vector2 = target.global_position - global_position
-	aim_angle = lerp_angle(aim_angle, to_target.angle(), clampf(delta * 3.0, 0.0, 1.0))
-	var off := absf(wrapf(aim_angle - to_target.angle(), -PI, PI))
-	if reload_left <= 0.0 and to_target.length() < 700.0 and off < 0.15 and _has_line_of_sight():
-		if try_fire():
-			reload_left = reload_time + _rng.randf_range(0.0, 1.0)
+	fsm.tick(delta)
 
 
 func _has_line_of_sight() -> bool:

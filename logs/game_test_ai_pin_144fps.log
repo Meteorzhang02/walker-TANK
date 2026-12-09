@@ -39,23 +39,23 @@ PASS  P4 world == null: aim_angle unchanged | start=0.000000 end=0.000000
 PASS  P5 sampler: one sample per physics tick, k = 0..240 | first k=0 last k=240
 INFO  P5 ray at k=0 (before the first physics step): sees=false
 PASS  P5 precondition: test ray reaches YunqiZ on every tick k >= 1 | 240 ticks
-INFO  P5 press ticks=[2, 143] fired ticks=[4, 145]
+INFO  P5 press ticks=[6, 174] fired ticks=[8, 176]
 PASS  P5 at least 2 presses in 4 s (so (a) and (b) are not vacuous) | presses=2
 PASS  P5(a) every press: reloaded, < 700 px, aim off < 0.15 rad, line of sight
-PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.3358, 2.7025]
+PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.7846, 2.2229]
 PASS  P5(c) move_dir == ZERO on every tick
-PASS  P5(d) first press on tick k = 2 (the first tick e0's ray can see YunqiZ) | first press k=2
+FAIL  P5(d) first press on tick k = 2 (the first tick e0's ray can see YunqiZ) | first press k=6
 PASS  P6 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 PASS  P6 precondition: the first ray hit is an intact (stage 0) cover on every tick
 PASS  P6 distance 200 px | dist=200.000
 PASS  P6(a) no press over 3 s behind the wall | press ticks=[]
-INFO  P6 aim off at k=0: 1.5708 rad, at the end: 0.000154 rad
-PASS  P6(b) turret turned toward YunqiZ through the wall: aim off < 0.15 at the end | off=0.000154
+INFO  P6 aim off at k=0: 1.5708 rad, at the end: 1.570796 rad
+FAIL  P6(b) turret turned toward YunqiZ through the wall: aim off < 0.15 at the end | off=1.570796
 PASS  P7 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 INFO  P7 ray at k=0 (before the first physics step): sees=false
 PASS  P7 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
 PASS  P7 distance 650 px | dist=650.000
-PASS  P7 fires at 650 px with line of sight (at least 1 press in 3 s) | press ticks=[2, 160]
+FAIL  P7 fires at 650 px with line of sight (at least 1 press in 3 s) | press ticks=[]
 PASS  P8 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 INFO  P8 ray at k=0 (before the first physics step): sees=false
 PASS  P8 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
@@ -64,12 +64,12 @@ PASS  P8 no press at 750 px (beyond 700 px) | press ticks=[]
 PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 INFO  P9 ray at k=0 (before the first physics step): sees=false
 PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
-PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 2.9845
-PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[60, 169]
+PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 3.1416
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[65]
 PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
-INFO  P9 first tick with aim off < 0.15: k=60; first press: k=60
-RESULT: 56 passed, 0 failed
-WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+INFO  P9 first tick with aim off < 0.15: k=65; first press: k=65
+RESULT: 53 passed, 3 failed
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

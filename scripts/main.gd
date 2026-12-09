@@ -24,6 +24,7 @@ var player
 var enemies := []
 var remaining := 0
 var level_won := false
+var ai_seed := -1                    # A9: -1 = random enemies; tests set it before adding main (brief §4.3)
 var paused := false
 var _shake := 0.0
 var _elapsed := 0.0
@@ -67,6 +68,7 @@ func _ready() -> void:
 		var c = CoverScript.new()
 		c.world = self
 		c.position = p
+		c.add_to_group("covers")  # A9: the enemy AI finds cover through this group (brief R1 item 2)
 		actors.add_child(c)
 	player = PlayerScript.new()
 	player.world = self
@@ -77,8 +79,11 @@ func _ready() -> void:
 	player.destroyed.connect(_on_player_destroyed)
 	player.damaged.connect(_on_player_damaged)
 	preload("res://scripts/hit_flash_driver.gd").new().attach(player)  # A5: hit flash on YunqiZ only
-	for p in ENEMY_SPAWNS:
+	for i in ENEMY_SPAWNS.size():
+		var p: Vector2 = ENEMY_SPAWNS[i]
 		var e = EnemyScript.new()
+		if ai_seed != -1:
+			e.rng_seed = ai_seed + i  # A9: seeded before the enemy enters the tree (brief §4.3)
 		e.world = self
 		e.team = "enemy"
 		e.tint = ENEMY_TINT
