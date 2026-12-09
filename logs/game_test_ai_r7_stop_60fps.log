@@ -59,7 +59,7 @@ PASS  R7 won from ATTACK: no fired signal from a press after k_c | expected fire
 PASS  R7 won from ATTACK: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
 INFO  R7 won from ATTACK: k_c=95, ticks after with the other fire conditions met: 88, fired []
 RESULT: 51 passed, 0 failed
-WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 3 resources still in use at exit (run with --verbose for details).
+ERROR: 1 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

@@ -39,10 +39,10 @@ PASS  P4 world == null: aim_angle unchanged | start=0.000000 end=0.000000
 PASS  P5 sampler: one sample per physics tick, k = 0..240 | first k=0 last k=240
 INFO  P5 ray at k=0 (before the first physics step): sees=false
 PASS  P5 precondition: test ray reaches YunqiZ on every tick k >= 1 | 240 ticks
-INFO  P5 press ticks=[6, 117] fired ticks=[8, 119]
+INFO  P5 press ticks=[6, 168] fired ticks=[8, 170]
 PASS  P5 at least 2 presses in 4 s (so (a) and (b) are not vacuous) | presses=2
 PASS  P5(a) every press: reloaded, < 700 px, aim off < 0.15 rad, line of sight
-PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[1.8437, 2.0781]
+PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.6936, 2.7822]
 PASS  P5(c) move_dir == ZERO on every tick
 PASS  P5(d) first press on the first decision tick k = 6 | first press k=6
 PASS  P6 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
@@ -65,11 +65,11 @@ PASS  P9 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 INFO  P9 ray at k=0 (before the first physics step): sees=false
 PASS  P9 precondition: test ray reaches YunqiZ on every tick k >= 1 | 180 ticks
 PASS  P9 precondition: aim off >= 0.15 after tick 1 | off at k=1: 3.1416
-PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[65, 174]
+PASS  P9 invariant: no press on any tick with aim off >= 0.15 | press ticks=[65]
 PASS  P9 at least 1 press once aimed (so the invariant is not vacuous)
 INFO  P9 first tick with aim off < 0.15: k=65; first press: k=65
 RESULT: 56 passed, 0 failed
-WARNING: 11 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

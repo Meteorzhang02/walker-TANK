@@ -31,7 +31,3 @@ PASS  R4 case C (ATTACK, then wall): PATROL 2.0 s after YunqiZ was last seen, +-
 PASS  R4 case C (ATTACK, then wall): ATTACK that loses sight goes to CHASE, not PATROL (brief R3 item 1) | expected CHASE, got CHASE at k=24
 PASS  R4 case C (ATTACK, then wall): ATTACK -> CHASE within one decision tick + input delay of losing sight (k=21) | expected k in [21, 28], got 24
 RESULT: 25 passed, 1 failed
-WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 2 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

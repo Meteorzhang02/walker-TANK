@@ -590,3 +590,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - 6 of 7 caught: sight 420→200 (R1), undoing R3 (R4 case C), LOSE_TIME 2 s→1 s (R4), seed ignored (R8), attack 300→150 (R3), no sight hysteresis (R4).
 - **Missed: M6, no attack hysteresis (340 exit → 300).** No test parks YunqiZ between 300 and 340 px after the tank is in ATTACK. This is predicted failure F2, and session 7 had already called R3(i) close to vacuous. Next: a hysteresis test that must turn M6 red.
 - Also seen: R3's failure text said "within 150 px", so R3 reads the range constant from the code it tests; a mutated constant moves the expectation with it. To fix: assert the brief's 300 px.
+
+### 2026-12-09 — session 8 (hysteresis, stronger R3, yard, cover tests) and mutation rerun
+
+- New: `test_ai_f2_hysteresis.gd`, `test_ai_r5_cover.gd`, `test_ai_r6_wall_loss.gd`, `scenes/ai_cover_yard.tscn` (through `main.gd` layout exports; empty = today). `test_ai_r3_attack.gd` now asserts the brief's literal numbers and makes R3(i) non-vacuous. My runs: all exit 0 at 30, 60 and 144; baseline 0 of 21 differ.
+- Mutation rerun: **9 of 9 caught**. M6 (no attack hysteresis), missed yesterday, is now caught by F2-A(b): "expected 1, got 3: k=54 CHASE>ATTACK at 292.0 px …". Two new cover mutations caught: the far-side sign flipped (R5(d)) and the stage < 2 filter removed (R6(b)).
+- I checked that M6 and M5 fail on the rule's own assertion, not only on a precondition: M5 now fails R3(a) "within 300 px", which yesterday read the mutated constant and said 150.

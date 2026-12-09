@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
+PASS  R5 yard: scene: one enemy and three walls at [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)] | expected 1 enemy and walls [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)], got 1 enemies, walls [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)]
+PASS  R5 yard: setup: the wall at (600.0, 250.0) exists and is intact | expected a stage-0 cover, got stage 0
+PASS  R5 yard: sampler: one sample per physics tick, k = 0..474 | first k=0 last k=474
+PASS  R5 yard: precondition: health 50/75 after the first hit (> 40 %), 25/75 after the second (<= 40 %) | expected 50 and 25 of 75, got 50 and 25 of 75
+PASS  R5 yard: precondition: YunqiZ alive and at (620.0, 660.0) on every tick | expected alive and still, got []
+INFO  R5 yard: ticks the test ray reached YunqiZ: 373; e0 presses: [243, 367]
+PASS  R5 yard: R5(a) no TAKE_COVER at 50/75 health (ticks 0..24) | expected not TAKE_COVER, got []
+INFO  R5 yard: second hit after sample h=24; TAKE_COVER first at k=30
+PASS  R5 yard: R5(b) TAKE_COVER at h < k <= h + 6 (one decision tick of 0.1 s) | expected switch in [25, 30], got k=30
+PASS  R5 yard: R5(c) TAKE_COVER on every tick after the switch | expected TAKE_COVER, got []
+FAIL  R5 yard: R5(d) cover point = wall + (wall - YunqiZ).normalized() * 44 = (597.8562, 206.0523) on every TAKE_COVER tick (0.5 px) | expected (597.8562, 206.0523), got ["k=30 cp=(602.1438, 293.9478)", "k=31 cp=(602.1438, 293.9478)", "k=32 cp=(602.1438, 293.9478)", "k=33 cp=(602.1438, 293.9478)", "k=34 cp=(602.1438, 293.9478)"]
+FAIL  R5 yard: R5(e) within 6 s of the switch, move_dir == 0 and within 16 px of the far-side point | expected a stop by k=390, got none; at k=474 e0 at (616.7549, 287.6225), 83.7 px from (597.8562, 206.0523), move (0.0, 0.0)
+PASS  R5 main: setup: the wall at (560.0, 370.0) exists and is intact | expected a stage-0 cover, got stage 0
+PASS  R5 main: sampler: one sample per physics tick, k = 0..474 | first k=0 last k=474
+PASS  R5 main: precondition: health 50/75 after the first hit (> 40 %), 25/75 after the second (<= 40 %) | expected 50 and 25 of 75, got 50 and 25 of 75
+PASS  R5 main: precondition: YunqiZ alive and at (600.0, 560.0) on every tick | expected alive and still, got []
+INFO  R5 main: ticks the test ray reached YunqiZ: 381; e0 presses: [137, 261, 375]
+PASS  R5 main: R5(a) no TAKE_COVER at 50/75 health (ticks 0..24) | expected not TAKE_COVER, got []
+INFO  R5 main: second hit after sample h=24; TAKE_COVER first at k=30
+PASS  R5 main: R5(b) TAKE_COVER at h < k <= h + 6 (one decision tick of 0.1 s) | expected switch in [25, 30], got k=30
+PASS  R5 main: R5(c) TAKE_COVER on every tick after the switch | expected TAKE_COVER, got []
+FAIL  R5 main: R5(d) cover point = wall + (wall - YunqiZ).normalized() * 44 = (550.9355, 326.9438) on every TAKE_COVER tick (0.5 px) | expected (550.9355, 326.9438), got ["k=30 cp=(569.0645, 413.0562)", "k=31 cp=(569.0645, 413.0562)", "k=32 cp=(569.0645, 413.0562)", "k=33 cp=(569.0645, 413.0562)", "k=34 cp=(569.0645, 413.0562)"]
+FAIL  R5 main: R5(e) within 6 s of the switch, move_dir == 0 and within 16 px of the far-side point | expected a stop by k=390, got none; at k=474 e0 at (582.511, 406.4102), 85.5 px from (550.9355, 326.9438), move (0.0, 0.0)
+RESULT: 15 passed, 4 failed
+WARNING: 13 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
