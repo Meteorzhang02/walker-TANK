@@ -15,6 +15,11 @@ const COVERS := [Vector2(320, 480), Vector2(300, 250), Vector2(560, 370), Vector
 	Vector2(860, 500), Vector2(620, 610), Vector2(1040, 370)]
 const ENEMY_TINT := Color(0.58, 0.6, 0.66)
 
+## A9 (brief R2 item 4): layout overrides for a second scenario (scenes/ai_cover_yard.tscn).
+## Empty means today's COVERS / ENEMY_SPAWNS, so scenes/main.tscn is unchanged.
+@export var cover_layout: Array[Vector2] = []
+@export var enemy_layout: Array[Vector2] = []
+
 var audio
 var world: Node2D
 var actors: Node2D
@@ -64,7 +69,13 @@ func _ready() -> void:
 	world.add_child(camera)
 	camera.make_current()
 	_build_bounds()
-	for p in COVERS:
+	var cover_ps: Array = COVERS
+	if not cover_layout.is_empty():
+		cover_ps = cover_layout
+	var enemy_ps: Array = ENEMY_SPAWNS
+	if not enemy_layout.is_empty():
+		enemy_ps = enemy_layout
+	for p in cover_ps:
 		var c = CoverScript.new()
 		c.world = self
 		c.position = p
@@ -79,8 +90,8 @@ func _ready() -> void:
 	player.destroyed.connect(_on_player_destroyed)
 	player.damaged.connect(_on_player_damaged)
 	preload("res://scripts/hit_flash_driver.gd").new().attach(player)  # A5: hit flash on YunqiZ only
-	for i in ENEMY_SPAWNS.size():
-		var p: Vector2 = ENEMY_SPAWNS[i]
+	for i in enemy_ps.size():
+		var p: Vector2 = enemy_ps[i]
 		var e = EnemyScript.new()
 		if ai_seed != -1:
 			e.rng_seed = ai_seed + i  # A9: seeded before the enemy enters the tree (brief §4.3)

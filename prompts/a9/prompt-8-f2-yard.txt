@@ -1,0 +1,51 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1, R2 and R3 is the
+contract. Your plan is prompts/a9/session-2-result.txt (steps 5 and 6).
+The FSM, the pin test and the rule tests R1-R4, R7, R8 are committed.
+Mutation results: logs/mutations/summary.txt. Session 7's notes on weak
+tests: prompts/a9/session-7-result.txt.
+
+Two jobs. I will commit them separately.
+
+A. Tests only.
+ 1. New tests/test_ai_f2_hysteresis.gd (brief F2 and R1 item 7): YunqiZ
+    drives in to 290 px so the tank enters ATTACK, then parks at 305 px
+    and at 320 px for 1 s each; assert exactly one switch into ATTACK and
+    none after it. A second case for the sight boundary: CHASE entered
+    inside 420 px, YunqiZ parked at 450 px with line of sight for 3 s;
+    assert the tank stays in CHASE. With ATTACK_RANGE_EXIT replaced by
+    ATTACK_RANGE (mutation M6) this test must fail; say which assertion.
+ 2. tests/test_ai_r3_attack.gd: assert the brief's numbers (300 px etc.)
+    as literals, not constants read from the FSM, so a mutated constant
+    cannot move the expectation. Make R3(i) non-vacuous: the tank must
+    enter the hidden phase reloaded, aimed and within 700 px, and the
+    test asserts that those three held on at least 30 ticks of it.
+ 3. scripts/mutate_ai.sh: point M6 at test_ai_f2_hysteresis.gd, and add
+    mutations for the cover rules that test_ai_r5_cover.gd and
+    test_ai_r6_wall_loss.gd (job B) must catch: the far-side offset sign
+    flipped (cover - player -> player - cover), and the stage < 2 filter
+    removed. Use exact one-line text from enemy_fsm.gd. Do not run the
+    script; I run it, because it uses git checkout.
+
+B. Second scenario and cover tests.
+ 1. scripts/main.gd: @export var cover_layout: Array[Vector2] and
+    @export var enemy_layout: Array[Vector2]; empty means today's
+    constants (R2 item 4). Nothing else changes in main.gd.
+ 2. scenes/ai_cover_yard.tscn: a Node2D with main.gd, one enemy and three
+    walls in a row, set through those exports.
+ 3. tests/test_ai_r5_cover.gd (R5, in the yard and in main.tscn) and
+    tests/test_ai_r6_wall_loss.gd (R6, in the yard), as your plan step 6
+    says. Read e.state and e.fsm.cover_point only. Assert positions and
+    the dot product with the brief's literal numbers.
+
+Same rules as before: real loop, ai_seed before add_child, YunqiZ moved
+only by Input.parse_input_event after setup, "# SETUP:" labels, no calls
+to decide(), choose_state(), cover_point(), can_see() or
+_has_line_of_sight(), not even in comments. If the game breaks a rule as
+the brief states it, do not change enemy_fsm.gd and do not weaken the
+assertion: leave it failing and report rule, expected, measured, tick,
+and your reading of the cause. Run each allowed command exactly as listed,
+with nothing before or after it. If a command is denied, say so and show
+no output for it. Do not commit.
+
+Finish with a table of every run you made with its RESULT line, then
+BASELINE, then what changed in job A and in job B.

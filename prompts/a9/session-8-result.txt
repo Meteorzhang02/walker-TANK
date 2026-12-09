@@ -1,0 +1,66 @@
+is_error: False
+subtype: success
+num_turns: 81
+denials: 3
+  DENIED Bash {'command': 'cat ~/.claude/settings.json', 'description': 'Show user-level Claude settings for allowed commands'}
+  DENIED PowerShell {'command': "$f = 'tests/test_ai_r6_wall_loss.gd'; $t = [IO.File]::ReadAllText($f); $t = $t -replace 'var (at\\d) := awa
+  DENIED Bash {'command': "sed -i -E 's/var (at[0-9]) := await/var \\1: Dictionary = await/; s/var (h[0-9]) := await/var \\1: int = aw
+---- result ----
+Both jobs are done and nothing is committed. All 12 runs of the new and changed tests pass at 30, 60 and 144, and the baseline is unchanged. No game rule failed, and I did not touch `enemy_fsm.gd`. I did not run `mutate_ai.sh`, so whether M6, M8 and M9 are caught is my prediction, not a measurement.
+
+## Runs
+
+| # | Command | RESULT |
+|---|---|---|
+| 1 | `test_ai_f2_hysteresis.gd 60` | 19 passed, 0 failed |
+| 2 | `test_ai_r3_attack.gd 60` (before a wording fix) | 14 passed, 0 failed |
+| 3 | `test_ai_r5_cover.gd 60` (before a wording fix) | 25 passed, 0 failed |
+| 4 | `test_ai_r6_wall_loss.gd 60` | **15 passed, 2 failed** (my test's mistake, see job B) |
+| 5 | `test_ai_r6_wall_loss.gd 60` | 17 passed, 0 failed |
+| 6–7 | `test_ai_f2_hysteresis.gd 30` / `144` | 19 passed, 0 failed (both) |
+| 8–10 | `test_ai_r3_attack.gd 30` / `60` / `144` | 14 passed, 0 failed (all three) |
+| 11–13 | `test_ai_r5_cover.gd 30` / `60` / `144` | 25 passed, 0 failed (all three) |
+| 14–15 | `test_ai_r6_wall_loss.gd 30` / `144` | 17 passed, 0 failed (both) |
+| 17–22 | the six committed AI tests at 60, re-run because `main.gd` changed: `pin`, `r1`, `r2`, `r4`, `r7`, `r8` | 56, 48, 9, 26, 51, 7 passed, 0 failed (same counts as before) |
+
+No allowed command was denied. Four helper commands outside the allowed list were blocked: reading `~/.claude/settings.json`, a `sed` and a PowerShell edit on the R6 test, and nothing else. I made those R6 edits with the Edit tool instead. Searching `tests/` for `decide(`, `choose_state(`, `cover_point(`, `can_see(` and `_has_line_of_sight` finds nothing.
+
+## BASELINE
+
+Run 16, `bash scripts/run-baseline.sh`: **BASELINE: 0 of 21 runs differ.**
+
+## Job A (tests only)
+
+**1. New `tests/test_ai_f2_hysteresis.gd`**, with the brief's numbers written as literals.
+- **Case A (attack boundary):** YunqiZ drives from 440 px in to 290 px, so the tank goes PATROL → CHASE → ATTACK (entered at 292 px). He then parks at 305 px for 1 s and at 320 px for 1 s, and the test checks both parks stay below 340 px.
+  - Assertions: (a) ATTACK is entered within 300 px; (b) exactly one switch into ATTACK; (c) no switch after it; (d) ATTACK on every park tick.
+- **Case B (sight boundary):** CHASE is entered at 418 px, then YunqiZ parks between 450 and 480 px with line of sight for 3 s. It asserts exactly one switch and CHASE on every tick after it.
+- **Under M6, F2-A(c) will fail.** With the mutation the tank leaves ATTACK on the first decision tick beyond 300 px, while YunqiZ is backing out to 305 px. The message is "Left ATTACK at … px – once in ATTACK, the tank should stay until YunqiZ is beyond 340 px". I expect (b), (d) and the 305 px park check to fail as well, because in CHASE the tank drives back in.
+- **This needs your approval:** case B adds a setup write that is not in the brief, `e0.speed = 0.0`, labelled `# SETUP:`. CHASE drives the tank toward YunqiZ, so without it there can be no park at 450 px. The write holds only the tank's body still. State, `move_dir` and aim are still the AI's, and the test checks that the tank never moved. Case A does not use it.
+
+**2. `tests/test_ai_r3_attack.gd`**
+- 300 px, 700 px, 0.15 rad and 0.1 s are now literals. The only thing still read from the FSM is the `State` enum.
+- New layout: YunqiZ parks at (640, 470), 291 px away and just outside the wall's shadow. Phase B starts when the tank's reload has 0.35 s left. YunqiZ then moves 30 px left into the shadow and is hidden about 14 ticks later, before the reload ends.
+- New **R3(j)**: on at least 30 tank-engaged ticks behind the wall, the tank was reloaded, within 700 px and aimed within 0.15 rad. Measured: 111, 102 and 102 ticks at 30/60/144.
+- **One part of your request cannot be done literally.** The tank cannot *enter* the hidden phase already reloaded. If it is reloaded, aimed, within 700 px and can see YunqiZ, the fire rule fires on that tick. So the reload ends about 7 ticks after the wall starts blocking (0.12–0.13 s left on the first hidden tick). The header explains this.
+
+**3. `scripts/mutate_ai.sh`**
+- M6 now runs against `test_ai_f2_hysteresis.gd`.
+- Added M8 (cover sign flipped, `(cp - tp)` → `(tp - cp)`) against `test_ai_r5_cover.gd`. R5(d), "cover point = wall + (wall − YunqiZ).normalized() × 44", should fail on every TAKE_COVER tick.
+- Added M9 (`or c.stage >= 2` removed) against `test_ai_r6_wall_loss.gd`. R6(b) should fail, because the cover point stays on the broken wall.
+- Both use the exact single-line text from `enemy_fsm.gd`.
+
+## Job B (second scenario and cover tests)
+
+**1. `scripts/main.gd`:** added the two exports `cover_layout` and `enemy_layout`; the two spawn loops read them, falling back to `COVERS` and `ENEMY_SPAWNS` when empty. Nothing else changed, and `main.tscn` is untouched.
+
+**2. `scenes/ai_cover_yard.tscn`:** one enemy at (600, 80) and walls at (400, 250), (600, 250) and (840, 250). The spacing is uneven on purpose, so the next-nearest wall after the middle one breaks is never a near tie. YunqiZ's spawn point is unchanged at (150, 610). How the yard looks in play is still your check.
+
+**3. R5 and R6 tests.** Both read only `e.state` and `e.fsm.cover_point`. YunqiZ stands still for the whole run. In the yard he is always beyond 420 px; in `main.tscn` he is hidden behind the wall. So the tank never fires, and the tests check cover rather than combat.
+
+- **`test_ai_r5_cover.gd`**, one yard case and one `main.tscn` case. Measured: TAKE_COVER 6 ticks after the second hit (allowed window was 1–6). The tank stopped 1.58 s and 1.73 s after the switch, 15.2 px and 15.9 px from the far-side point. Dot products were −24302 and −11518. It stayed still for 1 s.
+- **`test_ai_r6_wall_loss.gd`**: the walls are picked W2 → W1 → W3. Each new pick came at h+1, h+5 and h+4, inside the h to h+7 window. With no wall standing, the tank goes to PATROL.
+- **About run 4's two failures:** I had counted "the ray reaches YunqiZ" as "seen". The brief defines "can see" as within range **and** the ray reaches him, and he was 470–503 px away, so he was out of range. I fixed the test's definition; the check itself is no weaker.
+
+The runs also overwrote the per-test logs in `logs/` for all ten AI tests run this session (the four new or changed ones and the six re-run ones).
+session 8 done: Wed Dec  9 09:45:16     2026
