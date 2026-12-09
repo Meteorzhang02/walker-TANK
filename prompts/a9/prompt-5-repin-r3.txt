@@ -1,0 +1,26 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1, R2 and R3 is the
+contract. The FSM is committed (session 4).
+
+Two separate jobs. I will commit them separately, so keep each in its own
+file:
+
+A. Re-pin, tests/test_ai_pin.gd only. Change exactly the three assertions
+   marked "# EXPECTED TO CHANGE A9:" (P5(d), P6(b), P7) to the measured
+   new behaviour in R3 item 2, and replace each marker with
+   "# [RE-PINNED A9]" and the old value. P5(d): the first press is on the
+   first decision tick, computed from DECISION_TICK and
+   Engine.physics_ticks_per_second, not hard-coded. P6(b): the turret
+   does not track YunqiZ through the wall (aim off stays >= 0.15).
+   P7: no press at 650 px in 3 s. Change nothing else in the test.
+
+B. R3 item 1, scripts/ai/enemy_fsm.gd only: in ATTACK, losing sight goes
+   to CHASE with LOSE_TIME running from the last seen tick. Nothing else.
+
+Then run and show the real output:
+  bash scripts/run-test.sh test_ai_pin.gd 30
+  bash scripts/run-test.sh test_ai_pin.gd 60
+  bash scripts/run-test.sh test_ai_pin.gd 144
+  bash scripts/run-baseline.sh
+Expected: pin 56 passed, 0 failed at all three; BASELINE: 0 of 21 runs
+differ. If a command is denied, say so and show no output for it.
+Do not commit.

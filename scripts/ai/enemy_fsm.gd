@@ -110,7 +110,9 @@ func _decide() -> void:
 		next = State.TAKE_COVER
 	elif _sees and dist <= attack_range:
 		next = State.ATTACK
-	elif _sees or (_state == State.CHASE and _decisions - _last_seen_decision < LOSE_DECISIONS):
+	# Brief R3 item 1: ATTACK that loses sight goes to CHASE (not PATROL), LOSE_TIME running from the
+	# last decision tick YunqiZ was seen on, the same hold as CHASE.
+	elif _sees or (engaged and _decisions - _last_seen_decision < LOSE_DECISIONS):
 		next = State.CHASE
 	else:
 		next = State.PATROL

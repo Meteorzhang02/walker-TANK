@@ -1,0 +1,30 @@
+is_error: False
+num_turns: 15
+denials: 2
+  DENIED Bash {'command': 'for f in 30 60 144; do bash scripts/run-test.sh test_ai_pin.gd $f; echo "EXIT=$?"; grep -E "FAIL|RESULT|SCR
+  DENIED Bash {'command': 'bash scripts/run-test.sh test_ai_pin.gd 30; echo "EXIT=$?"', 'timeout': 300000, 'description': 'Run pin tes
+---- result ----
+Both jobs are done and nothing is committed. The pin test passed 56 of 56 at 30, 60 and 144 fps, and the baseline printed `BASELINE: 0 of 21 runs differ`, which is what you expected.
+
+**A. `tests/test_ai_pin.gd`**: only the three marked assertions changed. Each marker is now `# [RE-PINNED A9] old value: …`, followed by the new behaviour with its R3 item 2 reference.
+- **P5(d):** the first press must be on `first_decision = ceili((EnemyScript.EnemyFSM.DECISION_TICK - 1e-9) * rate)`, with `rate` read from `Engine.physics_ticks_per_second`. That is k = 6 at 60 Hz. It reads `DECISION_TICK` through the existing `EnemyScript` preload, so I added no new constant to the file. The `1e-9` matches the FSM's own `DECISION_EPS`.
+- **P6(b):** at the end of the 3 s, aim off must be `>= 0.15`.
+- **P7:** no press at 650 px in 3 s.
+
+**B. `scripts/ai/enemy_fsm.gd`**: I changed one condition in `_decide()` and added a two-line comment above it. The CHASE rule's LOSE_TIME hold used to apply only to a tank already in `CHASE`. It now uses the existing `engaged` flag (`CHASE` or `ATTACK`, read before this tick's switch). A tank in `ATTACK` that loses sight now goes to `CHASE`, with `LOSE_DECISIONS` counted from the last decision tick YunqiZ was seen on.
+
+```gdscript
+elif _sees or (engaged and _decisions - _last_seen_decision < LOSE_DECISIONS):
+```
+
+**Output from the runs:**
+- **`test_ai_pin.gd` at 30, 60 and 144:** each printed `RESULT: 56 passed, 0 failed`. The re-pinned lines read:
+  - `PASS  P5(d) first press on the first decision tick k = 6 | first press k=6` (press ticks were [6, 135] at 30, [6, 133] at 60, [6, 148] at 144)
+  - `PASS  P6(b) turret does not track YunqiZ through the wall: aim off >= 0.15 at the end | off=1.570796`
+  - `PASS  P7 no press at 650 px in 3 s (beyond the sight range, PATROL never fires) | press ticks=[]`
+- Each pin log also has the "resources still in use at exit" and "ObjectDB instances were leaked" lines, which CLAUDE.md says are not failures. There is no `SCRIPT ERROR` in any of them.
+- **`run-baseline.sh`:** all 21 runs `OK`, every exit 0 with the baseline counts.
+
+**Things to know:**
+- **Exit status:** I didn't print it for the three pin runs. My first attempts, which looped over the frame rates and ran `echo "EXIT=$?"`, were denied. So the 0 exits come from the 0-failure results and the tool reporting no error, not from a printed status. `run-baseline.sh` does print `exit=0` for each of its runs.
+- **Job B has no test yet.** None of these runs puts a tank in `ATTACK` and then blocks its line of sight. They show the change broke nothing, not that the new behaviour works. An R4 test that enters through `ATTACK` would cover it.
