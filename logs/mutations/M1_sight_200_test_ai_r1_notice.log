@@ -1,0 +1,68 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
+PASS  R1 case 0: sampler: one sample per physics tick from k = 0 | first k=0 last k=162 n=163
+INFO  R1 case 0: YunqiZ start 480.00 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 0: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 0: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 0: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 0: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 0: entry k=154 (dist 199.50), switch k=156 to ATTACK, switch - entry = 2 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 0: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=156
+PASS  R1 case 0: entry <= switch <= entry + 7 | expected switch in [154, 161], got k=156
+PASS  R1 case 0: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=156
+PASS  R1 case 1: sampler: one sample per physics tick from k = 0 | first k=0 last k=162 n=163
+INFO  R1 case 1: YunqiZ start 481.83 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 1: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 1: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 1: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 1: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 1: entry k=155 (dist 199.50), switch k=156 to ATTACK, switch - entry = 1 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 1: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=156
+PASS  R1 case 1: entry <= switch <= entry + 7 | expected switch in [155, 162], got k=156
+PASS  R1 case 1: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=156
+PASS  R1 case 2: sampler: one sample per physics tick from k = 0 | first k=0 last k=162 n=163
+INFO  R1 case 2: YunqiZ start 483.67 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 2: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 2: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 2: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 2: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 2: entry k=156 (dist 199.50), switch k=156 to ATTACK, switch - entry = 0 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 2: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=156
+PASS  R1 case 2: entry <= switch <= entry + 7 | expected switch in [156, 163], got k=156
+PASS  R1 case 2: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=156
+PASS  R1 case 3: sampler: one sample per physics tick from k = 0 | first k=0 last k=168 n=169
+INFO  R1 case 3: YunqiZ start 485.50 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 3: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 3: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 3: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 3: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 3: entry k=157 (dist 199.50), switch k=162 to ATTACK, switch - entry = 5 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 3: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=162
+PASS  R1 case 3: entry <= switch <= entry + 7 | expected switch in [157, 164], got k=162
+PASS  R1 case 3: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=162
+PASS  R1 case 4: sampler: one sample per physics tick from k = 0 | first k=0 last k=168 n=169
+INFO  R1 case 4: YunqiZ start 487.33 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 4: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 4: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 4: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 4: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 4: entry k=158 (dist 199.50), switch k=162 to ATTACK, switch - entry = 4 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 4: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=162
+PASS  R1 case 4: entry <= switch <= entry + 7 | expected switch in [158, 165], got k=162
+PASS  R1 case 4: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=162
+PASS  R1 case 5: sampler: one sample per physics tick from k = 0 | first k=0 last k=168 n=169
+INFO  R1 case 5: YunqiZ start 489.17 px from e0; input injected at sample k=0; first move on tick 2
+PASS  R1 case 5: input delay measured (YunqiZ moved after the injected move_left) | expected YunqiZ to move within 4 s, measured delay=1
+PASS  R1 case 5: entry found (distance <= 200 px with line of sight) | expected an entry tick within 4 s, none found
+PASS  R1 case 5: precondition: test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
+PASS  R1 case 5: PATROL on every tick before entry | expected PATROL, got []
+INFO  R1 case 5: entry k=159 (dist 199.50), switch k=162 to ATTACK, switch - entry = 3 ticks, tolerance 7 (decision 6 + input delay 1)
+FAIL  R1 case 5: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=162
+PASS  R1 case 5: entry <= switch <= entry + 7 | expected switch in [159, 166], got k=162
+PASS  R1 case 5: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=162
+RESULT: 42 passed, 6 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

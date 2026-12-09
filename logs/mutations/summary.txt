@@ -1,0 +1,7 @@
+M1_sight_200 CAUGHT  test_ai_r1_notice.gd: exit=1 RESULT: 42 passed, 6 failed | first FAIL: FAIL  R1 case 0: switch out of PATROL is CHASE | expected CHASE, got ATTACK at k=156
+M2_undo_R3 CAUGHT  test_ai_r4_lose.gd: exit=1 RESULT: 23 passed, 3 failed | first FAIL: FAIL  R4 case C (ATTACK, then wall): state sequence is PATROL > ATTACK > CHASE > PATROL | 
+M3_lose_1s CAUGHT  test_ai_r4_lose.gd: exit=1 RESULT: 23 passed, 3 failed | first FAIL: FAIL  R4 case A (range): PATROL 2.0 s after YunqiZ was last seen, +- 7 ticks | expected ga
+M4_seed_ignored CAUGHT  test_ai_r8_determinism.gd: exit=1 RESULT: 5 passed, 2 failed | first FAIL: FAIL  R8(b) same seed: positions of all enemies and YunqiZ within 0.01 px on every tick | 
+M5_attack_300 CAUGHT  test_ai_r3_attack.gd: exit=1 RESULT: 11 passed, 1 failed | first FAIL: FAIL  R3(a) phase A, k >= 6: in the open within 150 px, state ATTACK and move_dir == 0 on 
+M6_no_hyst_attack MISSED  test_ai_r3_attack.gd: exit=0 RESULT: 12 passed, 0 failed | first FAIL: 
+M7_no_hyst_sight CAUGHT  test_ai_r4_lose.gd: exit=1 RESULT: 25 passed, 1 failed | first FAIL: FAIL  R4 case A (range): PATROL 2.0 s after YunqiZ was last seen, +- 7 ticks | expected ga

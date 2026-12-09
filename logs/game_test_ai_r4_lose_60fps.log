@@ -1,15 +1,15 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
-PASS  R4 case A (range): sampler: one sample per physics tick, k = 0..276 | first k=0 last k=276
+PASS  R4 case A (range): sampler: one sample per physics tick, k = 0..186 | first k=0 last k=186
 PASS  R4 case A (range): input delay measured | expected YunqiZ to move after the injected move_right, delay=1
 PASS  R4 case A (range): precondition: YunqiZ alive on every tick
-PASS  R4 case A (range): state sequence is PATROL > CHASE > PATROL | expected PATROL > CHASE > PATROL, got PATROL > CHASE > PATROL (changes [[0, 0], [6, 1], [246, 0]])
+PASS  R4 case A (range): state sequence is PATROL > CHASE > PATROL | expected PATROL > CHASE > PATROL, got PATROL > CHASE > PATROL (changes [[0, 0], [6, 1], [156, 0]])
 PASS  R4 case A (range): YunqiZ was seen before the return to PATROL | expected a seen tick, none
 PASS  R4 case A (range): precondition: from last_seen + 1 to the switch the ray is clear and distance > 480 | expected clear and out of range, got []
-PASS  R4 case A (range): no PATROL tick between the first engagement (k=6) and the return (k=246) | expected engaged, PATROL at k=[]
-INFO  R4 case A (range): last seen k=129 (dist 480.0), PATROL k=246, gap 117 ticks (1.950 s), expected 120 +- 7 (decision 6 + input delay 1)
-PASS  R4 case A (range): PATROL 2.0 s after YunqiZ was last seen, +- 7 ticks | expected gap in [113, 127] ticks, got 117
+PASS  R4 case A (range): no PATROL tick between the first engagement (k=6) and the return (k=156) | expected engaged, PATROL at k=[]
+INFO  R4 case A (range): last seen k=129 (dist 480.0), PATROL k=156, gap 27 ticks (0.450 s), expected 120 +- 7 (decision 6 + input delay 1)
+FAIL  R4 case A (range): PATROL 2.0 s after YunqiZ was last seen, +- 7 ticks | expected gap in [113, 127] ticks, got 27
 PASS  R4 case B (wall): sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
 PASS  R4 case B (wall): input delay measured | expected YunqiZ to move after the injected move_left, delay=1
 PASS  R4 case B (wall): precondition: YunqiZ alive on every tick
@@ -30,4 +30,8 @@ INFO  R4 case C (ATTACK, then wall): last seen k=20 (dist 283.6), PATROL k=138, 
 PASS  R4 case C (ATTACK, then wall): PATROL 2.0 s after YunqiZ was last seen, +- 7 ticks | expected gap in [113, 127] ticks, got 118
 PASS  R4 case C (ATTACK, then wall): ATTACK that loses sight goes to CHASE, not PATROL (brief R3 item 1) | expected CHASE, got CHASE at k=24
 PASS  R4 case C (ATTACK, then wall): ATTACK -> CHASE within one decision tick + input delay of losing sight (k=21) | expected k in [21, 28], got 24
-RESULT: 26 passed, 0 failed
+RESULT: 25 passed, 1 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

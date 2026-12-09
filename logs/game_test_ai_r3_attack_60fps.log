@@ -7,17 +7,17 @@ INFO  phase B input delay = 1 ticks; YunqiZ parked at (557.0016, 472.3343) (leg 
 PASS  R3 precondition: YunqiZ alive on every tick | expected alive, dead at k=[]
 PASS  R3 precondition: YunqiZ reached the hiding spot below the wall in phase B | expected leg 2 (parked), got leg 2, YunqiZ at (557.0016, 472.3343)
 PASS  R3(a) phase A, k >= 6: in the open within 300 px, state ATTACK and move_dir == 0 on every tick | expected ATTACK, stopped, seen, <= 300 px; got []
-PASS  R3(b) every tick in ATTACK has move_dir == 0 (402 ATTACK ticks) | expected ZERO, got []
+PASS  R3(b) every tick in ATTACK has move_dir == 0 (390 ATTACK ticks) | expected ZERO, got []
 INFO  press ticks [140, 263, 387], fired ticks [142, 265, 389]
 PASS  R3(c) at least 2 presses (so the line-of-sight check is not vacuous) | expected >= 2, got 3
 PASS  R3(d) at least 2 fired signals | expected >= 2, got 3
 PASS  R3(e) every fired signal comes 2 ticks after a press | expected a press at fired - 2, got []
 PASS  R3(f) every fired shell: the test ray reached YunqiZ on its press tick | expected line of sight, got []
 PASS  R3(g) every press tick: line of sight and state not PATROL | expected seen and engaged, got []
-PASS  R3(h) phase B has >= 60 ticks (1 s) engaged (CHASE/ATTACK) with a wall blocking the ray | expected >= 60, got 118
+PASS  R3(h) phase B has >= 60 ticks (1 s) engaged (CHASE/ATTACK) with a wall blocking the ray | expected >= 60, got 117
 PASS  R3(i) no press on any engaged tick behind the wall | expected none, got k=[]
 INFO  phase B engaged-and-blocked ticks where the other three fire conditions held (reloaded, < 700 px, aimed): 0
-INFO  state sequence: PATROL > ATTACK > CHASE > PATROL
+INFO  state sequence: PATROL > ATTACK > CHASE > ATTACK > CHASE > PATROL
 RESULT: 12 passed, 0 failed
 WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)

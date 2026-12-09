@@ -583,3 +583,10 @@ How the design went, in order. **Retrospective note:** this log was put together
 - Session 6 wrote six rule tests but could not run any: my allow rule `Bash(bash scripts/run-test.sh test_ai_r:*)` did not match, so every run was denied (5 denials, including a control run of the pin test). The agent said plainly that nothing had run and did not work around the permission. My error, not the agent's.
 - I ran all six myself at 30, 60 and 144: 18 of 18 exit 0, 0 script errors (`prompts/a9/session-6-first-run.txt`). Session 7 got the 18 exact commands listed one by one.
 - Tests that pass the first time without ever having been run may test nothing. Next: mutation checks — break the FSM on purpose and confirm the matching test fails.
+
+### 2026-12-08 — mutation checks on the rule tests
+
+- The six rule tests passed the first time they ran, so I broke the FSM on purpose, one change at a time (`scripts/mutate_ai.sh`, logs in `logs/mutations/`), and restored each file with `git checkout`.
+- 6 of 7 caught: sight 420→200 (R1), undoing R3 (R4 case C), LOSE_TIME 2 s→1 s (R4), seed ignored (R8), attack 300→150 (R3), no sight hysteresis (R4).
+- **Missed: M6, no attack hysteresis (340 exit → 300).** No test parks YunqiZ between 300 and 340 px after the tank is in ATTACK. This is predicted failure F2, and session 7 had already called R3(i) close to vacuous. Next: a hysteresis test that must turn M6 red.
+- Also seen: R3's failure text said "within 150 px", so R3 reads the range constant from the code it tests; a mutated constant moves the expectation with it. To fix: assert the brief's 300 px.
