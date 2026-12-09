@@ -1,0 +1,32 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1, R2 and R3 is the
+contract. In session 6 you wrote tests/test_ai_r1_notice.gd,
+test_ai_r2_wall.gd, test_ai_r3_attack.gd, test_ai_r4_lose.gd,
+test_ai_r7_stop.gd and test_ai_r8_determinism.gd, but could not run them:
+my permission rule was wrong, not your commands. Your session 6 report is
+prompts/a9/session-6-result.txt; my first run of them is
+prompts/a9/session-6-first-run.txt. I am not watching: work alone.
+
+Allowed now: each test at 30, 60 and 144 as exactly
+  bash scripts/run-test.sh test_ai_<name>.gd <fps>
+with nothing before or after it (no pipes, no echo, no grep), and
+  bash scripts/run-baseline.sh
+Read the logs in logs/game_test_ai_<name>_<fps>fps.log with Read or Grep.
+You may edit only those six test files.
+
+Run every test at 30, 60 and 144. For each failure, decide from the log:
+- The test is wrong (script error, wrong route, wrong setup, wrong tick
+  arithmetic, a precondition that the setup never meets): fix the test,
+  keep every assertion's meaning, and record what you changed and why.
+- The game breaks a rule as the brief and its revisions state it: do NOT
+  change the game and do NOT weaken or delete the assertion. Leave it
+  failing and record the rule, expected value, measured value, the tick,
+  and your best reading of the cause in the game code (file and line).
+Keep all the session 6 rules: real loop, ai_seed before add_child, YunqiZ
+moved only by Input.parse_input_event after setup, "# SETUP:" labels, no
+calls to decide(), choose_state(), cover_point(), can_see() or
+_has_line_of_sight(), not even in comments.
+
+Finish with: bash scripts/run-baseline.sh, then a table of every test at
+every fps with its RESULT line, then the list of game-side failures, then
+the list of test changes. If a command is denied, say so and show no
+output for it. Do not commit.

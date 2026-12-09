@@ -1,0 +1,38 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1, R2 and R3 is the
+contract. Your plan is prompts/a9/session-2-result.txt, section 3 step 4.
+The FSM and the re-pinned pin test are committed. I am not watching: work
+alone, and stop rather than guess.
+
+I approve plan step 4: write the rule tests on main.tscn, one file each:
+tests/test_ai_r1_notice.gd, test_ai_r2_wall.gd, test_ai_r3_attack.gd,
+test_ai_r4_lose.gd, test_ai_r7_stop.gd, test_ai_r8_determinism.gd.
+Create only these six files. Do not edit any game script, scene, earlier
+test or the pin test.
+
+- Drive the real loop as CLAUDE.md "AI tests" says: ai_seed set before
+  main.tscn enters the tree; YunqiZ placed before tick 1 and afterwards
+  moved only by Input.parse_input_event; walls broken by
+  main.spawn_shell(player, ...); damage by take_damage(); setup writes as
+  R2 item 3, each labelled "# SETUP:". Read e.state and e.fsm.cover_point
+  only (R2 item 8). Never call decide(), choose_state(), cover_point(),
+  can_see() or _has_line_of_sight(), not even in a comment.
+- Physics is 60 Hz at every --fixed-fps (R2 item 1); compute tick counts
+  from Engine.physics_ticks_per_second and DECISION_TICK. Tolerance: one
+  decision tick plus the measured input delay.
+- R4 must include a case that enters through ATTACK and then loses sight:
+  the tank must go to CHASE, not PATROL, then to PATROL after LOSE_TIME
+  (R3 item 1). R3 must require at least 2 presses so it is not vacuous.
+- One PASS/FAIL line per assertion, "RESULT: N passed, M failed",
+  quit(1) on any failure; each FAIL line says what was expected and what
+  happened.
+
+Run each test at 30, 60 and 144 (R8 at 60 is enough if two runs at 60
+already take long), then bash scripts/run-baseline.sh. Show the RESULT
+line of every run.
+
+If a test fails because the game does something the brief does not say,
+do NOT change the game and do NOT weaken the assertion: leave the test
+failing, and write down the rule, the expected value, the measured value
+and your best reading of why. If a test fails because the test is wrong,
+fix the test and say what you changed. If a command is denied, say so
+and show no output for it. Do not commit.

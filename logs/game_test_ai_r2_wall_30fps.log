@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
+PASS  setup: the cover at (560, 370) exists and is intact | expected a stage-0 cover at (560.0, 370.0), got stage 0
+PASS  R2 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180
+PASS  R2 precondition: every tick k >= 1, the first ray hit is the stage-0 wall and distance <= 420 px | expected the wall first within range, got []
+INFO  R2 distance e0 -> YunqiZ = 360.000 px
+PASS  R2(a) state PATROL on every tick of 3 s behind the intact wall | expected PATROL throughout, got []
+PASS  R2 setup: 4 shells from main.spawn_shell landed on the wall (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2
+PASS  R2(b) state PATROL on every tick up to the fourth hit (k <= h) | expected PATROL, got [] (h=192)
+INFO  R2 h (first sample with stage 2) = 192; first sample the test ray reaches YunqiZ after h = 193; switch k = 198 to CHASE
+PASS  R2(c) e0 leaves PATROL after the wall breaks | expected a switch within 2 s of h=192, none
+PASS  R2(d) the state after the wall breaks is CHASE (360 px: beyond ATTACK_RANGE, within SIGHT_RANGE) | expected CHASE, got CHASE at k=198
+PASS  R2(e) h < switch <= h + 1 + 6 (one decision tick from the tick after the fourth hit) | expected switch in [193, 199], got k=198
+RESULT: 9 passed, 0 failed
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0
+INFO  run 1 seed 9108: k = 0..600, enemy shots 3, YunqiZ health 100 dead=false, states visited ["PATROL", "CHASE", "ATTACK"], final [(851.9987, 367.6531), (612.9667, 380.1342), (415.9853, 427.4438), (259.9997, 500.001)]
+INFO  run 2 seed 9108: k = 0..600, enemy shots 3, YunqiZ health 100 dead=false, states visited ["PATROL", "CHASE", "ATTACK"], final [(851.9987, 367.6531), (612.9667, 380.1342), (415.9853, 427.4438), (259.9997, 500.001)]
+INFO  run 3 seed 9208: k = 0..600, enemy shots 2, YunqiZ health 75 dead=false, states visited ["PATROL", "CHASE", "ATTACK"], final [(553.5657, 269.485), (782.0007, 278.9041), (428.6125, 485.9846), (259.9997, 500.001)]
+PASS  R8 run 1 sampler: one sample per physics tick, k = 0..600 | first k=0 last k=600 n=601
+PASS  R8 run 2 sampler: one sample per physics tick, k = 0..600 | first k=0 last k=600 n=601
+PASS  R8 run 3 sampler: one sample per physics tick, k = 0..600 | first k=0 last k=600 n=601
+INFO  R8 YunqiZ alive at tick 600: run 1 true, run 2 true, run 3 true
+PASS  R8(a) same seed: state sequences of all 3 enemies equal on every tick | expected 0 mismatched ticks, got 0 (first at sample -1)
+PASS  R8(b) same seed: positions of all enemies and YunqiZ within 0.01 px on every tick | expected max deviation <= 0.01, got 0.000000 px
+PASS  R8(c) same seed: positions within 0.01 px at tick 600 | expected <= 0.01, got 0.000000 px
+INFO  R8 seed 9108 vs 9208: 253 mismatched state ticks, max deviation 314.851 px, final 314.164 px
+PASS  R8(d) different seed: the runs differ (a state mismatch or a final position > 0.01 px apart) | expected a difference, got 253 mismatches and final deviation 314.164337 px
+RESULT: 7 passed, 0 failed

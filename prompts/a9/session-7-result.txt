@@ -1,0 +1,33 @@
+is_error: False
+subtype: success
+num_turns: 24
+denials: 0
+---- result ----
+I ran all six AI rule tests at 30, 60 and 144 fps, and all 18 runs passed. None needed fixing, so I made no edits, and nothing is committed. No command was denied.
+
+**Baseline** (`bash scripts/run-baseline.sh`): **BASELINE: 0 of 21 runs differ.** Every earlier test exited 0 with its expected count.
+
+**Every test at every fps**
+
+| Test | 30 fps | 60 fps | 144 fps |
+|---|---|---|---|
+| `test_ai_r1_notice.gd` | RESULT: 48 passed, 0 failed | RESULT: 48 passed, 0 failed | RESULT: 48 passed, 0 failed |
+| `test_ai_r2_wall.gd` | RESULT: 9 passed, 0 failed | RESULT: 9 passed, 0 failed | RESULT: 9 passed, 0 failed |
+| `test_ai_r3_attack.gd` | RESULT: 12 passed, 0 failed | RESULT: 12 passed, 0 failed | RESULT: 12 passed, 0 failed |
+| `test_ai_r4_lose.gd` | RESULT: 26 passed, 0 failed | RESULT: 26 passed, 0 failed | RESULT: 26 passed, 0 failed |
+| `test_ai_r7_stop.gd` | RESULT: 51 passed, 0 failed | RESULT: 51 passed, 0 failed | RESULT: 51 passed, 0 failed |
+| `test_ai_r8_determinism.gd` | RESULT: 7 passed, 0 failed | RESULT: 7 passed, 0 failed | RESULT: 7 passed, 0 failed |
+
+These match your first run in `prompts/a9/session-6-first-run.txt`. I searched the 18 logs for `SCRIPT ERROR`, `SHADER ERROR`, `Failed loading resource` and lines starting with `FAIL`, and found none. The "resources still in use at exit" lines are the known harmless ones. Searching `tests/` for `decide(`, `choose_state(`, `cover_point(`, `can_see(` and `_has_line_of_sight` finds nothing.
+
+**Game-side failures:** none.
+
+**Test changes:** none.
+
+**Weak spots in the tests, none of which caused a failure:**
+1. **R3(i) is close to vacuous.** It asserts that the tank never fires while hidden behind the wall, but the log shows 0 ticks in phase B where the other three fire conditions held (reloaded, < 700 px, aimed). So the tank never had a chance to fire there, and the assertion doesn't test the line-of-sight condition. Phase A does test it: 3 shots, each with line of sight on its press tick. A stronger setup would bring the tank into phase B reloaded and aimed.
+2. **R2 checks only one point on the decision clock.** The wall broke at tick h = 192 and the switch came at 198, within the allowed window of 193–199. Session 6 worried the window might be off by one tick, but this one run can't confirm or rule that out for other points on the clock.
+3. **Measured input delays don't fully agree with CLAUDE.md at 30 fps.** R1, R4 and the R7/R8 runs measured 2 ticks at 30 fps, as CLAUDE.md says. R3 phase B measured 1 tick at 30. The tests measure the delay rather than assume it, so nothing failed, but the 30 fps figure isn't always 2.
+4. **R8 runs differ between 30 fps and 60/144 fps** (3 enemy shots against 2, and enemy 2 ends in a different place). R8 only compares runs at the same fps, so this doesn't break it. The likely cause is the 2-tick input delay at 30 fps shifting YunqiZ's scripted path.
+5. **Some passing lines read like failures.** The test prints the same detail text whether a check passes or fails, so some passing lines say things like "none found". Only the wording is off, not the result.
+session 7 done: Tue Dec  8 22:20:06     2026

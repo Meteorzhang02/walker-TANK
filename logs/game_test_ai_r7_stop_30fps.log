@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 ticks, fired 2 ticks after the press
+PASS  R7 dead from CHASE: precondition: e0 in CHASE with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state CHASE, reload 0.046)
+PASS  R7 dead from CHASE: precondition: e0 moving at k_c | expected move_dir != 0, got (1.0, 0.0)
+PASS  R7 dead from CHASE: condition holds before tick k_c + 1 = 96
+PASS  R7 dead from CHASE: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 dead from CHASE: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 dead from CHASE: position constant at its k_c value (205.0003, 440.0) on every tick after k_c | expected (205.0003, 440.0), got []
+PASS  R7 dead from CHASE: no press after k_c | expected none, got k=[]
+PASS  R7 dead from CHASE: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 dead from CHASE: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 dead from CHASE: k_c=95, ticks after with the other fire conditions met: 88, fired []
+PASS  R7 null from CHASE: precondition: e0 in CHASE with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state CHASE, reload 0.046)
+PASS  R7 null from CHASE: precondition: e0 moving at k_c | expected move_dir != 0, got (1.0, 0.0)
+PASS  R7 null from CHASE: condition holds before tick k_c + 1 = 96
+PASS  R7 null from CHASE: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 null from CHASE: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 null from CHASE: position constant at its k_c value (205.0003, 440.0) on every tick after k_c | expected (205.0003, 440.0), got []
+PASS  R7 null from CHASE: no press after k_c | expected none, got k=[]
+PASS  R7 null from CHASE: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 null from CHASE: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 null from CHASE: k_c=95, ticks after with the other fire conditions met: 88, fired []
+PASS  R7 won from CHASE: precondition: e0 in CHASE with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state CHASE, reload 0.046)
+PASS  R7 won from CHASE: precondition: e0 moving at k_c | expected move_dir != 0, got (1.0, 0.0)
+PASS  R7 won from CHASE: condition holds before tick k_c + 1 = 96
+PASS  R7 won from CHASE: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 won from CHASE: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 won from CHASE: position constant at its k_c value (205.0003, 440.0) on every tick after k_c | expected (205.0003, 440.0), got []
+PASS  R7 won from CHASE: no press after k_c | expected none, got k=[]
+PASS  R7 won from CHASE: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 won from CHASE: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 won from CHASE: k_c=95, ticks after with the other fire conditions met: 88, fired []
+PASS  R7 dead from ATTACK: precondition: e0 in ATTACK with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state ATTACK, reload 0.046)
+PASS  R7 dead from ATTACK: condition holds before tick k_c + 1 = 96
+PASS  R7 dead from ATTACK: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 dead from ATTACK: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 dead from ATTACK: position constant at its k_c value (500.0, 440.0) on every tick after k_c | expected (500.0, 440.0), got []
+PASS  R7 dead from ATTACK: no press after k_c | expected none, got k=[]
+PASS  R7 dead from ATTACK: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 dead from ATTACK: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 dead from ATTACK: k_c=95, ticks after with the other fire conditions met: 88, fired []
+PASS  R7 null from ATTACK: precondition: e0 in ATTACK with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state ATTACK, reload 0.046)
+PASS  R7 null from ATTACK: condition holds before tick k_c + 1 = 96
+PASS  R7 null from ATTACK: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 null from ATTACK: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 null from ATTACK: position constant at its k_c value (500.0, 440.0) on every tick after k_c | expected (500.0, 440.0), got []
+PASS  R7 null from ATTACK: no press after k_c | expected none, got k=[]
+PASS  R7 null from ATTACK: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 null from ATTACK: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 null from ATTACK: k_c=95, ticks after with the other fire conditions met: 88, fired []
+PASS  R7 won from ATTACK: precondition: e0 in ATTACK with 0 < reload_left <= 3 ticks at some k >= 30 | expected such a tick within 8 s, none (last state ATTACK, reload 0.046)
+PASS  R7 won from ATTACK: condition holds before tick k_c + 1 = 96
+PASS  R7 won from ATTACK: sampler: one sample per physics tick, k = 0..185 | first k=0 last k=185
+PASS  R7 won from ATTACK: move_dir == 0 on every tick after k_c (90 ticks) | expected ZERO, got []
+PASS  R7 won from ATTACK: position constant at its k_c value (500.0, 440.0) on every tick after k_c | expected (500.0, 440.0), got []
+PASS  R7 won from ATTACK: no press after k_c | expected none, got k=[]
+PASS  R7 won from ATTACK: no fired signal from a press after k_c | expected fired only from presses <= k_c=95, got fired k=[] (all fired [])
+PASS  R7 won from ATTACK: not vacuous: after k_c there are ticks where only the guard stops a shot (reloaded, < 700 px, aimed, seen) | expected > 0 such ticks, got 88
+INFO  R7 won from ATTACK: k_c=95, ticks after with the other fire conditions met: 88, fired []
+RESULT: 51 passed, 0 failed
