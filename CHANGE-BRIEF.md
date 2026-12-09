@@ -191,3 +191,8 @@ I checked the agent's main finding myself: `logs/game_test_anim_states_30fps.log
 9. **F1.** "A shell" is removed: shells are `Area2D` on layer 0 and the ray does not collide with areas by default. **F6** compares with `logs/a9-baseline.txt`, not `a7`.
 10. **R8 fallback.** If two `main` instances in one process are not identical, R8 runs as two fresh processes with the same seed and compares their printed state sequences and positions.
 11. **§10.2.** The kept fire rule also casts a ray on every tick the tank is reloaded, aimed and within 700 px; `tests/cost_ai.gd` measures it all.
+
+### R3 — 2026-12-08, after the first FSM run (session 4)
+
+1. **ATTACK that loses sight.** §4.1 gives the `LOSE_TIME` hold only "in `CHASE`", so a tank in `ATTACK` whose ray is blocked for one decision tick dropped straight to `PATROL` (session 4 report, item 2). In `ATTACK`, when YunqiZ stops being seen, the tank now goes to `CHASE` toward his last seen position, with `LOSE_TIME` running from the last tick he was seen; R4 then applies.
+2. **Measured pin changes, as predicted in §5:** the first enemy shot moved from physics tick 2 to tick 6 (the first decision tick), the turret no longer tracks YunqiZ through a wall in `PATROL`, and a tank does not fire at 650 px (beyond the 480 px seen range). These three pin assertions are re-pinned; no other pin or earlier test changed.
