@@ -11,23 +11,38 @@ extends SceneTree
 ## reload_left, aim_angle, positions and the A7 weapon state (press tick = _weapon FIRING with
 ## _fire_ticks == 0, as test_ai_pin.gd); it never calls an AI function.
 ##
-## Phase A: YunqiZ parked in the open, 178 px from e0, until e0 has fired twice (at most 8 s).
-## Phase B: YunqiZ drives down, then left behind the cover at (560, 370), and parks there; 5 s.
-## So the run has a segment where e0 is engaged (CHASE or ATTACK) and the wall blocks the ray.
+## Phase A: YunqiZ parked in the open at (640, 470), 291 px from e0, just right of the shadow of the
+## cover at (560, 370), until e0 has fired twice (at most 8 s), then still parked until e0's reload has
+## 0.35 s left (at most 4 s).
+## Phase B: YunqiZ drives left to x <= 610 and parks there, 30 px into the wall's shadow; 5 s from the
+## input. He is hidden about 14 ticks after the input, before the reload ends (21 ticks), so e0 cannot
+## fire on the way. The move is small and far from e0, so e0's turret, now aimed at his last seen
+## position, stays within 0.15 rad of him while he is hidden: e0 becomes reloaded, aimed and within
+## 700 px behind the wall, and R3(i) has fire chances to refuse.
+##   (e0 cannot enter the hidden phase already reloaded: reloaded + aimed + line of sight + < 700 px
+##   makes the kept fire rule fire on that tick, so the reload has to end after the wall blocks.)
 ##
 ## Assertions: at least 2 presses and 2 fired (so the invariants are not vacuous); every fired has a
 ## press FIRE_DELAY ticks earlier; on every press tick the test ray reached YunqiZ and e0 was not in
 ## PATROL; every ATTACK tick has move_dir == 0; in phase A, ATTACK from the first decision tick on;
-## the blocked-and-engaged segment exists (>= 1 s) and has no press.
+## the blocked-and-engaged segment exists (>= 1 s) and has no press; on >= 30 of its ticks the other
+## three fire conditions held (reloaded, < 700 px, aimed within 0.15 rad), so "no press" is a refusal.
+## The brief's numbers (300 px, 700 px, 0.15 rad, 0.1 s decision tick) are literals, never read from
+## enemy_fsm.gd, so a mutated constant cannot move the expectation.
 
 const FSM := preload("res://scripts/ai/enemy_fsm.gd")
 const TankScript := preload("res://scripts/tank.gd")
 
 const SEED := 9103
 const E0_POS := Vector2(560, 190)
-const P_POS := Vector2(700, 300)      # 178 px from E0_POS; ray clear of every cover box
-const HIDE_Y := 470.0                 # phase B: drive down to this y ...
-const HIDE_X := 560.0                 # ... then left to this x, straight below the cover at (560, 370)
+const P_POS := Vector2(640, 470)      # 291.2 px from E0_POS; the ray passes 12 px right of the cover box
+const HIDE_X := 610.0                 # phase B: drive left to this x, inside the shadow of the cover at (560, 370)
+const HIDE_RELOAD := 0.35             # phase B starts when e0's reload has this much left (s)
+const ATTACK_RANGE := 300.0           # brief §4.1
+const FIRE_RANGE := 700.0             # brief §4.1, today's fire rule
+const AIM_TOL := 0.15                 # brief §4.1, today's fire rule
+const DECISION_TICK := 0.1            # brief §4.2
+const READY_MIN := 30                 # R3(j): ticks behind the wall with a fire chance
 
 var passed := 0
 var failed := 0
@@ -102,7 +117,7 @@ func _sample(main: Node, e: Node, phase: String) -> Dictionary:
 
 func _run() -> void:
 	rate = Engine.physics_ticks_per_second
-	dperiod = roundi(FSM.DECISION_TICK * rate)
+	dperiod = roundi(DECISION_TICK * rate)
 	fire_delay = roundi(TankScript.SHOOT_ACTIVE_FRAME * rate / TankScript.SHOOT_FPS)  # = tank.gd _ticks_for_frame(1)
 	_info("physics ticks per second = %d, max_fps = %d, decision tick = %d ticks, fired comes %d ticks after the press" % [
 		rate, Engine.max_fps, dperiod, fire_delay])
@@ -126,12 +141,20 @@ func _run() -> void:
 		s.append(_sample(main, e0, "A"))
 		if fired.size() >= 2:
 			break
+	# Still parked in the open until the reload has HIDE_RELOAD s left (4 s at most).
+	var waited := 0
+	while fired.size() >= 2 and s[-1].reload > HIDE_RELOAD and waited < _ticks(4.0):
+		await physics_frame
+		s.append(_sample(main, e0, "A"))
+		waited += 1
 	var a_end: int = s[-1].k
-	_info("phase A: k = 0..%d, fired ticks so far %s" % [a_end, str(fired)])
+	var reload_at_b: float = s[-1].reload
+	var fired_at_b: int = fired.size()
+	_info("phase A: k = 0..%d, fired ticks so far %s; reload left at the phase B input %.3f s" % [a_end, str(fired), reload_at_b])
 
-	# ---- Phase B: drive down, then left behind the wall, park; 5 s ----
-	_inject("move_down", true)
-	var leg := 0                                # 0 = going down, 1 = going left, 2 = parked
+	# ---- Phase B: drive left into the wall's shadow, park; 5 s ----
+	_inject("move_left", true)
+	var leg := 1                                # 1 = going left, 2 = parked
 	var inj_k: int = a_end
 	var delay := -1
 	for i in _ticks(5.0):
@@ -140,11 +163,7 @@ func _run() -> void:
 		s.append(x)
 		if delay < 0 and x.ppos != s[-2].ppos:
 			delay = x.k - (inj_k + 1)
-		if leg == 0 and x.ppos.y >= HIDE_Y:
-			_inject("move_down", false)
-			_inject("move_left", true)
-			leg = 1
-		elif leg == 1 and x.ppos.x <= HIDE_X:
+		if leg == 1 and x.ppos.x <= HIDE_X:
 			_inject("move_left", false)
 			leg = 2
 	_release_all()
@@ -162,15 +181,18 @@ func _run() -> void:
 			dead_k.append(x.k)
 	_check("R3 precondition: YunqiZ alive on every tick", dead_k.is_empty(),
 		"expected alive, dead at k=%s" % str(dead_k.slice(0, 3)))
-	_check("R3 precondition: YunqiZ reached the hiding spot below the wall in phase B", leg == 2,
+	_check("R3 precondition: YunqiZ reached the hiding spot in the wall's shadow in phase B", leg == 2,
 		"expected leg 2 (parked), got leg %d, YunqiZ at %s" % [leg, str(s[-1].ppos)])
+	_check("R3 precondition: phase B started after 2 fired, with 0 < reload left <= %.2f s" % HIDE_RELOAD,
+		fired_at_b >= 2 and reload_at_b > 0.0 and reload_at_b <= HIDE_RELOAD,
+		"expected 2 fired and reload in (0, %.2f], got %d fired, reload %.3f" % [HIDE_RELOAD, fired_at_b, reload_at_b])
 
 	# Phase A: ATTACK and stopped from the first decision tick on.
 	var a_bad := []
 	for x in s:
-		if x.phase == "A" and x.k >= dperiod and (x.state != FSM.State.ATTACK or x.move != Vector2.ZERO or not x.sees or x.dist > FSM.ATTACK_RANGE):
+		if x.phase == "A" and x.k >= dperiod and (x.state != FSM.State.ATTACK or x.move != Vector2.ZERO or not x.sees or x.dist > ATTACK_RANGE):
 			a_bad.append("k=%d %s move=%s sees=%s dist=%.1f" % [x.k, _sname(x.state), str(x.move), str(x.sees), x.dist])
-	_check("R3(a) phase A, k >= %d: in the open within %.0f px, state ATTACK and move_dir == 0 on every tick" % [dperiod, FSM.ATTACK_RANGE],
+	_check("R3(a) phase A, k >= %d: in the open within %.0f px, state ATTACK and move_dir == 0 on every tick" % [dperiod, ATTACK_RANGE],
 		a_bad.is_empty(), "expected ATTACK, stopped, seen, <= 300 px; got %s" % str(a_bad.slice(0, 5)))
 
 	# Every ATTACK tick, both phases: stopped.
@@ -218,18 +240,26 @@ func _run() -> void:
 	var blocked := 0
 	var blocked_press := []
 	var blocked_ready := 0
+	var first_blocked := {}
 	for x in s:
 		if x.phase == "B" and x.cover_first and not x.sees and (x.state == FSM.State.CHASE or x.state == FSM.State.ATTACK):
 			blocked += 1
+			if first_blocked.is_empty():
+				first_blocked = x
 			if x.press:
 				blocked_press.append(x.k)
-			if x.reload <= 0.0 and x.dist < FSM.FIRE_RANGE and x.off < FSM.AIM_TOLERANCE:
+			if x.reload <= 0.0 and x.dist < FIRE_RANGE and x.off < AIM_TOL:
 				blocked_ready += 1
+	if not first_blocked.is_empty():
+		_info("phase B first engaged-and-blocked tick k=%d: %s, reload %.3f s, dist %.1f px, aim off %.3f rad" % [
+			first_blocked.k, _sname(first_blocked.state), first_blocked.reload, first_blocked.dist, first_blocked.off])
 	_check("R3(h) phase B has >= %d ticks (1 s) engaged (CHASE/ATTACK) with a wall blocking the ray" % _ticks(1.0),
 		blocked >= _ticks(1.0), "expected >= %d, got %d" % [_ticks(1.0), blocked])
 	_check("R3(i) no press on any engaged tick behind the wall", blocked_press.is_empty(),
 		"expected none, got k=%s" % str(blocked_press))
-	_info("phase B engaged-and-blocked ticks where the other three fire conditions held (reloaded, < 700 px, aimed): %d" % blocked_ready)
+	_check("R3(j) R3(i) is not vacuous: on >= %d engaged ticks behind the wall e0 was reloaded, within %.0f px and aimed within %.2f rad" % [
+		READY_MIN, FIRE_RANGE, AIM_TOL], blocked_ready >= READY_MIN,
+		"expected >= %d such ticks, got %d" % [READY_MIN, blocked_ready])
 	var states := []
 	for x in s:
 		if states.is_empty() or states[-1] != _sname(x.state):

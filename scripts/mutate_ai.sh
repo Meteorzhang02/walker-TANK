@@ -22,6 +22,8 @@ mutate M2_undo_R3        scripts/ai/enemy_fsm.gd "elif _sees or (engaged and" "e
 mutate M3_lose_1s        scripts/ai/enemy_fsm.gd "const LOSE_DECISIONS := 20" "const LOSE_DECISIONS := 10" test_ai_r4_lose.gd
 mutate M4_seed_ignored   scripts/enemy.gd        "if rng_seed == -1:" "if true:" test_ai_r8_determinism.gd
 mutate M5_attack_300     scripts/ai/enemy_fsm.gd "const ATTACK_RANGE := 300.0" "const ATTACK_RANGE := 150.0" test_ai_r3_attack.gd
-mutate M6_no_hyst_attack scripts/ai/enemy_fsm.gd "ATTACK_RANGE_EXIT if _state == State.ATTACK else ATTACK_RANGE" "ATTACK_RANGE" test_ai_r3_attack.gd
+mutate M6_no_hyst_attack scripts/ai/enemy_fsm.gd "ATTACK_RANGE_EXIT if _state == State.ATTACK else ATTACK_RANGE" "ATTACK_RANGE" test_ai_f2_hysteresis.gd
 mutate M7_no_hyst_sight  scripts/ai/enemy_fsm.gd "SIGHT_RANGE_EXIT if engaged else SIGHT_RANGE" "SIGHT_RANGE" test_ai_r4_lose.gd
+mutate M8_cover_sign     scripts/ai/enemy_fsm.gd "_cover_point = cp + (cp - tp).normalized() * COVER_OFFSET" "_cover_point = cp + (tp - cp).normalized() * COVER_OFFSET" test_ai_r5_cover.gd
+mutate M9_no_stage_filter scripts/ai/enemy_fsm.gd "if not is_instance_valid(c) or c.stage >= 2:" "if not is_instance_valid(c):" test_ai_r6_wall_loss.gd
 echo "---- restored? (should print nothing)"; git status --short scripts/

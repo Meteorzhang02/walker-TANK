@@ -1,25 +1,27 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 ticks, fired comes 2 ticks after the press
-INFO  phase A: k = 0..265, fired ticks so far [142, 265]
-PASS  R3 sampler: one sample per physics tick, k = 0..565 | first k=0 last k=565
-INFO  phase B input delay = 1 ticks; YunqiZ parked at (557.0016, 472.3343) (leg 2)
-PASS  R3 precondition: YunqiZ alive on every tick | expected alive, dead at k=[]
-PASS  R3 precondition: YunqiZ reached the hiding spot below the wall in phase B | expected leg 2 (parked), got leg 2, YunqiZ at (557.0016, 472.3343)
-PASS  R3(a) phase A, k >= 6: in the open within 300 px, state ATTACK and move_dir == 0 on every tick | expected ATTACK, stopped, seen, <= 300 px; got []
-PASS  R3(b) every tick in ATTACK has move_dir == 0 (390 ATTACK ticks) | expected ZERO, got []
-INFO  press ticks [140, 263, 387], fired ticks [142, 265, 389]
-PASS  R3(c) at least 2 presses (so the line-of-sight check is not vacuous) | expected >= 2, got 3
-PASS  R3(d) at least 2 fired signals | expected >= 2, got 3
+INFO  phase A: k = 0..366, fired ticks so far [142, 265]; reload left at the phase B input 0.334 s
+PASS  R3 sampler: one sample per physics tick, k = 0..666 | first k=0 last k=666
+INFO  phase B input delay = 1 ticks; YunqiZ parked at (150.0, 610.0) (leg 2)
+FAIL  R3 precondition: YunqiZ alive on every tick | expected alive, dead at k=[536, 537, 538]
+PASS  R3 precondition: YunqiZ reached the hiding spot in the wall's shadow in phase B | expected leg 2 (parked), got leg 2, YunqiZ at (150.0, 610.0)
+PASS  R3 precondition: phase B started after 2 fired, with 0 < reload left <= 0.35 s | expected 2 fired and reload in (0, 0.35], got 2 fired, reload 0.334
+FAIL  R3(a) phase A, k >= 6: in the open within 300 px, state ATTACK and move_dir == 0 on every tick | expected ATTACK, stopped, seen, <= 300 px; got ["k=6 CHASE move=(0.274721, 0.961524) sees=true dist=290.0", "k=7 CHASE move=(0.274721, 0.961524) sees=true dist=288.9", "k=8 CHASE move=(0.274721, 0.961524) sees=true dist=287.7", "k=9 CHASE move=(0.274721, 0.961524) sees=true dist=286.5", "k=10 CHASE move=(0.274721, 0.961524) sees=true dist=285.4"]
+PASS  R3(b) every tick in ATTACK has move_dir == 0 (529 ATTACK ticks) | expected ZERO, got []
+INFO  press ticks [140, 263, 387, 522], fired ticks [142, 265, 389, 524]
+PASS  R3(c) at least 2 presses (so the line-of-sight check is not vacuous) | expected >= 2, got 4
+PASS  R3(d) at least 2 fired signals | expected >= 2, got 4
 PASS  R3(e) every fired signal comes 2 ticks after a press | expected a press at fired - 2, got []
 PASS  R3(f) every fired shell: the test ray reached YunqiZ on its press tick | expected line of sight, got []
 PASS  R3(g) every press tick: line of sight and state not PATROL | expected seen and engaged, got []
-PASS  R3(h) phase B has >= 60 ticks (1 s) engaged (CHASE/ATTACK) with a wall blocking the ray | expected >= 60, got 117
+INFO  phase B first engaged-and-blocked tick k=657: ATTACK, reload 0.491 s, dist 529.6 px, aim off 1.064 rad
+FAIL  R3(h) phase B has >= 60 ticks (1 s) engaged (CHASE/ATTACK) with a wall blocking the ray | expected >= 60, got 10
 PASS  R3(i) no press on any engaged tick behind the wall | expected none, got k=[]
-INFO  phase B engaged-and-blocked ticks where the other three fire conditions held (reloaded, < 700 px, aimed): 0
-INFO  state sequence: PATROL > ATTACK > CHASE > ATTACK > CHASE > PATROL
-RESULT: 12 passed, 0 failed
-WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+FAIL  R3(j) R3(i) is not vacuous: on >= 30 engaged ticks behind the wall e0 was reloaded, within 700 px and aimed within 0.15 rad | expected >= 30 such ticks, got 0
+INFO  state sequence: PATROL > CHASE > ATTACK > CHASE
+RESULT: 10 passed, 4 failed
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
+ERROR: 5 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
