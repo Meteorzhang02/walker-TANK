@@ -191,19 +191,3 @@ I checked the agent's main finding myself: `logs/game_test_anim_states_30fps.log
 9. **F1.** "A shell" is removed: shells are `Area2D` on layer 0 and the ray does not collide with areas by default. **F6** compares with `logs/a9-baseline.txt`, not `a7`.
 10. **R8 fallback.** If two `main` instances in one process are not identical, R8 runs as two fresh processes with the same seed and compares their printed state sequences and positions.
 11. **§10.2.** The kept fire rule also casts a ray on every tick the tank is reloaded, aimed and within 700 px; `tests/cost_ai.gd` measures it all.
-
-### R2 — 2026-12-08, after reviewing the agent's plan (session 2)
-
-I checked the agent's main finding myself: `logs/game_test_anim_states_30fps.log` and `_144fps.log` both print "physics ticks per second = 60".
-
-1. **Physics rate.** `--fixed-fps` pins the rendered frame rate; physics stays at 60 ticks per second, delta 1/60, at 30, 60 and 144. R1 item 5 was wrong: `_ticks_for_frame(1)` is 2 at all three. Running R1/R4 at 30, 60 and 144 therefore checks that decisions do not depend on the rendered frame rate.
-2. **The frame-rate mistake, restated (§4.2, F4, §8 item 4, Challenge).** The mistake a test can catch is deciding in `_process` or counting rendered frames: at 30 and 144 fps its switch times differ, while a decision clock on physics `delta` gives the same times by construction. `acc = 0` versus `acc -= 0.1` only differs when the physics delta does not divide 0.1, so the Challenge sets the teaching project's physics to 45 ticks per second (delta 0.0222 s): `acc = 0` then decides every 5 ticks (0.111 s), `acc -= 0.1` averages 0.1 s. The decision loop uses `while acc >= DECISION_TICK - 1e-9`.
-3. **Test-setup writes (R2, R4, R7).** To hold a patrolling tank still, a test may set `e0.arena = Rect2(e0.global_position, Vector2.ZERO)`, labelled as setup, and checks the line-of-sight precondition every tick. "Level won" in R7 is reached as in `test_sound_triggers.gd` lines 84–87 (`main.remaining = 1; main._on_enemy_destroyed(null)`).
-4. **Second scenario.** `main.gd` gets `@export var cover_layout: Array[Vector2]` and `@export var enemy_layout: Array[Vector2]`; empty means today's constants, so `main.tscn` is unchanged. `scenes/ai_cover_yard.tscn` is a `Node2D` with `main.gd`, one enemy and three walls in a row. Added to §4.5.
-5. **Path to cover.** If a ray from the tank to the cover point hits the chosen wall, the tank first steers to the nearer end of that wall, 56 px past the end along its long axis, then to the cover point.
-6. **Unspecified behaviours.** `PATROL`: the turret turns toward the movement direction at today's rate and keeps its angle while stopped. `CHASE`: on reaching the last seen position it stops and holds aim there until `LOSE_TIME` runs out. `TAKE_COVER`: while YunqiZ is not seen, the turret aims at the last seen position.
-7. **Guard.** Priority 0 runs on every physics tick and first, as today (`test_damage_smoke_state.gd` depends on it), not only on decision ticks.
-8. **Writers (R9).** The kept fire rule writes `reload_left` (`enemy.gd` line 33) as `try_fire()` does; R9's list adds `reload_left`. Tests may read `e.state` and `e.fsm.cover_point`, read-only, the same values the debug view reads.
-9. **F1.** "A shell" is removed: shells are `Area2D` on layer 0 and the ray does not collide with areas by default. **F6** compares with `logs/a9-baseline.txt`, not `a7`.
-10. **R8 fallback.** If two `main` instances in one process are not identical, R8 runs as two fresh processes with the same seed and compares their printed state sequences and positions.
-11. **§10.2.** The kept fire rule also casts a ray on every tick the tank is reloaded, aimed and within 700 px; `tests/cost_ai.gd` measures it all.
