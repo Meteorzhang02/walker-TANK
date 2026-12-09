@@ -1,0 +1,21 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1-R4 is the
+contract; R4 changes the cost method. Your first version is
+tests/cost_ai.gd and its output logs/cost_ai_run2.log.
+
+Change only tests/cost_ai.gd:
+- The budget line is now judged on wall time between physics_frame
+  signals (R4 item 1). Keep the TIME_PHYSICS_PROCESS lines but label them
+  "monitor, updates once per second, not used for the budget".
+- Conditions: (a) empty Node2D; (b) worst case: 12 enemies in the open,
+  each between 200 and 400 px from YunqiZ with a clear ray, so every one
+  is in CHASE or ATTACK; YunqiZ kept alive with a labelled "# SETUP:"
+  write; print per tick that all 12 are engaged and fail loudly
+  ("WORST CASE NOT REACHED") if fewer than 12 are engaged on more than
+  5 % of measured ticks; (c) the same 12 with target = null;
+  (d) the mixed case you measured before.
+- 60 warm-up ticks, then 3000 measured ticks per condition.
+- Print the machine, mean / sd / max per condition, (b-a)/12 and (b-c)/12
+  in ms, and "budget 0.05 ms per enemy per tick (worst case, wall):
+  PASS" or "OVER". Always exit 0.
+Run it once to show it works. Run the allowed command exactly as listed.
+If it is denied, say so and show no output. Do not commit.

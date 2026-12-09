@@ -596,3 +596,11 @@ How the design went, in order. **Retrospective note:** this log was put together
 - New: `test_ai_f2_hysteresis.gd`, `test_ai_r5_cover.gd`, `test_ai_r6_wall_loss.gd`, `scenes/ai_cover_yard.tscn` (through `main.gd` layout exports; empty = today). `test_ai_r3_attack.gd` now asserts the brief's literal numbers and makes R3(i) non-vacuous. My runs: all exit 0 at 30, 60 and 144; baseline 0 of 21 differ.
 - Mutation rerun: **9 of 9 caught**. M6 (no attack hysteresis), missed yesterday, is now caught by F2-A(b): "expected 1, got 3: k=54 CHASE>ATTACK at 292.0 px …". Two new cover mutations caught: the far-side sign flipped (R5(d)) and the stage < 2 filter removed (R6(b)).
 - I checked that M6 and M5 fail on the rule's own assertion, not only on a precondition: M5 now fails R3(a) "within 300 px", which yesterday read the mutated constant and said 150.
+
+### 2026-12-09 — sessions 9–10 (debug view, cost)
+
+- Debug view (session 9): `scripts/ai/ai_debug_draw.gd`, F3. My runs of `test_ai_debug.gd`: 15/15 at 30, 60, 144; the view changes nothing in the state sequence.
+- Cost, first try (session 9): `Performance.TIME_PHYSICS_PROCESS` read 0 on every tick. The log showed "Engine fps 1" and 300 ticks in 0.07 s: the monitor updates about once a second, so it never updated. The agent printed NO DATA instead of a fake PASS. Its fallback wall-time numbers also measured the wrong case: 9 of 12 enemies patrolling and YunqiZ dead after 208 ticks.
+- I wrote R4: cost by wall time between physics frames, judged on a worst case (all 12 engaged, YunqiZ kept alive), 3000 ticks. Session 10 rewrote `tests/cost_ai.gd`.
+- My three fresh-process runs (i7-12700H, Godot 4.7.2, game and editor closed): (b−a)/12 = 0.0143, 0.0145, 0.0143 ms per enemy per tick; AI alone (b−c)/12 = 0.0083–0.0087 ms. Budget 0.05 ms: PASS all three, worst case reached on every tick.
+- Surprise the agent pointed out: the mixed case costs more per tick than the "worst case" (0.216–0.256 vs 0.175–0.178 ms), because moving tanks and YunqiZ's death and respawn cost more than standing tanks casting rays. So (b) is the worst case for the AI's own work, not for the whole tick. The mixed case is also within budget ((d−a)/12 = 0.0177–0.0210 ms).

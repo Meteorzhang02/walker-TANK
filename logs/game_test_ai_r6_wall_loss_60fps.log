@@ -1,29 +1,29 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
-PASS  setup: the yard has one enemy and three intact walls at [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)] | got 1 enemies, walls [@StaticBody2D@15:<StaticBody2D#33051117089>, @StaticBody2D@18:<StaticBody2D#33772537387>, @StaticBody2D@21:<StaticBody2D#33889977903>]
+PASS  setup: the yard has one enemy and three intact walls at [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)] | got 1 enemies, walls [@StaticBody2D@15:<StaticBody2D#33554433571>, @StaticBody2D@18:<StaticBody2D#34275853869>, @StaticBody2D@21:<StaticBody2D#34393294385>]
 INFO  expected far-side points: W1 (379.196, 211.2289), W2 (597.8562, 206.0523), W3 (860.804, 211.2289)
 PASS  setup: e0 health 25/75 (<= 40 %) after two take_damage(25) | expected 25 of 75, got 25 of 75
 PASS  R6 setup: e0 takes cover behind W2, the nearest wall (stopped within 16 px of its far side within 6 s) | expected a stop near (597.8562, 206.0523), got e0 at (598.1155, 190.8176), cover point (597.8562, 206.0523)
 PASS  R6 W2: setup: 4 shells from main.spawn_shell broke W2 (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2 h=137
-INFO  R6 W2 broken at h=137; first sample not on W2's point: none; the test's nearest standing wall then: W1
+INFO  R6 W2 broken at h=137; first sample not on W2's point: k=138 TAKE_COVER on W1 at (596.9539, 190.9259) (469.6 px from YunqiZ, ray reaches him=true); the test's nearest standing wall then: W1
 PASS  R6(a) W2 broken: the nearest standing wall to e0 is W1 (test's own pick) | expected W1, got W1
-FAIL  R6(b) W2 broken: e0 switches to W1's far-side point at h <= k <= h + 7, still TAKE_COVER | expected W1 / TAKE_COVER in [137, 144], got none
-FAIL  R6(c) e0 takes cover behind W1 (stopped within 16 px of its far side) | expected a stop near (379.196, 211.2289), got e0 at (598.1155, 190.8176), cover point (597.8562, 206.0523)
-PASS  R6 W1: setup: 4 shells from main.spawn_shell broke W1 (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2 h=762
-INFO  R6 W1 broken at h=762; first sample not on W1's point: k=762 TAKE_COVER on W2 at (598.1155, 190.8176) (469.7 px from YunqiZ, ray reaches him=true)
-FAIL  R6(d) W1 broken: e0 switches to W3's far-side point (the only standing wall) at h <= k <= h + 7, still TAKE_COVER | expected W3 / TAKE_COVER in [762, 769], got k=762 TAKE_COVER on W2 at (598.1155, 190.8176) (469.7 px from YunqiZ, ray reaches him=true)
-FAIL  R6(e) e0 takes cover behind W3 (stopped within 16 px of its far side) | expected a stop near (860.804, 211.2289), got e0 at (598.1155, 190.8176), cover point (597.8562, 206.0523)
-PASS  R6 W3: setup: 4 shells from main.spawn_shell broke W3 (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2 h=1387
-INFO  R6 W3 broken at h=1387; first sample out of TAKE_COVER: none
-FAIL  R6(f) no wall standing: e0 leaves TAKE_COVER at h <= k <= h + 7 | expected a switch in [1387, 1394], got none
-FAIL  R6(g) by the table: YunqiZ beyond 420 px (so not seen) -> PATROL | expected PATROL at > 420 px, got none
-PASS  R6 sampler: one sample per physics tick, k = 0..1400 | first k=0 last k=1400
+PASS  R6(b) W2 broken: e0 switches to W1's far-side point at h <= k <= h + 7, still TAKE_COVER | expected W1 / TAKE_COVER in [137, 144], got k=138 TAKE_COVER on W1 at (596.9539, 190.9259) (469.6 px from YunqiZ, ray reaches him=true)
+PASS  R6(c) e0 takes cover behind W1 (stopped within 16 px of its far side) | expected a stop near (379.196, 211.2289), got e0 at (394.8318, 209.7712), cover point (379.196, 211.2289)
+PASS  R6 W1: setup: 4 shells from main.spawn_shell broke W1 (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2 h=325
+INFO  R6 W1 broken at h=325; first sample not on W1's point: k=330 TAKE_COVER on W3 at (395.9985, 209.7749) (502.9 px from YunqiZ, ray reaches him=true)
+PASS  R6(d) W1 broken: e0 switches to W3's far-side point (the only standing wall) at h <= k <= h + 7, still TAKE_COVER | expected W3 / TAKE_COVER in [325, 332], got k=330 TAKE_COVER on W3 at (395.9985, 209.7749) (502.9 px from YunqiZ, ray reaches him=true)
+PASS  R6(e) e0 takes cover behind W3 (stopped within 16 px of its far side) | expected a stop near (860.804, 211.2289), got e0 at (845.17, 211.18), cover point (860.804, 211.2289)
+PASS  R6 W3: setup: 4 shells from main.spawn_shell broke W3 (hits == 4, stage == 2) | expected hits=4 stage=2, got hits=4 stage=2 h=728
+INFO  R6 W3 broken at h=728; first sample out of TAKE_COVER: k=732 PATROL on W3 at (844.1413, 210.6296) (502.2 px from YunqiZ, ray reaches him=true)
+PASS  R6(f) no wall standing: e0 leaves TAKE_COVER at h <= k <= h + 7 | expected a switch in [728, 735], got k=732 PATROL on W3 at (844.1413, 210.6296) (502.2 px from YunqiZ, ray reaches him=true)
+PASS  R6(g) by the table: YunqiZ beyond 420 px (so not seen) -> PATROL | expected PATROL at > 420 px, got k=732 PATROL on W3 at (844.1413, 210.6296) (502.2 px from YunqiZ, ray reaches him=true)
+PASS  R6 sampler: one sample per physics tick, k = 0..741 | first k=0 last k=741
 PASS  R6 precondition: YunqiZ alive and at (620.0, 660.0) on every tick | expected alive and still, got []
 PASS  R6 precondition: YunqiZ beyond 420 px on every tick, so never seen; and e0 never pressed fire | expected none, got [], presses []
-FAIL  R6(h) never a broken wall: after each break + one decision tick, no TAKE_COVER tick uses that wall's point | expected none, got ["k=145 on W2", "k=146 on W2", "k=147 on W2", "k=148 on W2", "k=149 on W2"]
-INFO  cover picks in order: W2
-RESULT: 10 passed, 7 failed
+PASS  R6(h) never a broken wall: after each break + one decision tick, no TAKE_COVER tick uses that wall's point | expected none, got []
+INFO  cover picks in order: W2 > W1 > W3
+RESULT: 17 passed, 0 failed
 WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).

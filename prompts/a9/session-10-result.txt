@@ -1,0 +1,30 @@
+is_error: False
+num_turns: 22
+denials: 1
+---- result ----
+I rewrote `tests/cost_ai.gd`, ran it once, and it reports **PASS** on the worst case: 0.0143 ms per enemy per tick, against the 0.05 ms budget. The Godot run was allowed. The run was `bash scripts/run-test.sh cost_ai.gd 60 300`, the command written in the test's header; it exited 0 with no `SCRIPT ERROR`, and the log is `logs/game_cost_ai_60fps.log`. I committed nothing and changed no other file.
+
+**How the worst case is set up**
+- YunqiZ is moved to open ground at (700, 370) before the first tick. This is a `# SETUP:` write.
+- The 12 enemies sit on a ring around him: 11 at 250 px and one at 200 px. I picked the angles by hand so every ray to YunqiZ misses every wall. Neighbouring enemies are at least 20° apart, so no tank sits on another's ray. Shells don't hurt other enemies, because there is no friendly fire.
+- YunqiZ's health is reset to full after every physics tick. This is also a `# SETUP:` write.
+- The engaged count is recorded every tick and printed after the timed loop (3000 `ENGAGED b tick N: x/12` lines), so printing doesn't add to the times. All 12 were in ATTACK on 3000 of 3000 ticks, so "WORST CASE NOT REACHED" was not printed.
+
+**Results** (wall time between `physics_frame` signals, ms per tick, 3000 ticks each, i7-12700H, 20 logical cores, Godot 4.7.2):
+
+| condition | mean | sd | max |
+|---|---|---|---|
+| (a) empty | 0.0040 | 0.0067 | 0.2200 |
+| (b) worst case | 0.1754 | 0.0878 | 0.6430 |
+| (c) same 12, target = null | 0.0748 | 0.0191 | 0.7040 |
+| (d) mixed (session 9) | 0.2178 | 0.0883 | 1.5200 |
+
+- **(b−a)/12 = 0.0143 ms**: this is the brief §6 method, and it decides the budget line.
+- **(b−c)/12 = 0.0084 ms**: this is the cost of the AI alone.
+- The budget line printed: `budget 0.05 ms per enemy per tick (worst case, wall): PASS`.
+
+**Things you should know**
+1. **The mixed case costs more per tick than the "worst case" (0.218 vs 0.175 ms).** In the mixed case YunqiZ is not kept alive: the AI ran on only 2153 of 3000 ticks, so he died and respawned during the run. The 9 patrolling tanks also keep moving, while the worst-case tanks all stand still in ATTACK. So (b) is the worst case for the AI's own work, not for the whole tick. Even so, (d−a)/12 = 0.0178 ms is still inside the budget.
+2. **The monitor lines are not usable.** They are labelled "monitor, updates once per second, not used for the budget". They read 0 in (a) and (b), and a stale 80–85 ms in (c) and (d), so they are not per-tick values.
+3. **There was a shutdown warning I haven't looked into.** The log ends with "35 ObjectDB instances were leaked at exit". CLAUDE.md lists only "resources still in use" as harmless, and this warning isn't in `logs/cost_ai_run2.log`, so it may be new with this version. The exit status was still 0.
+4. **This is one run, not the brief's three.** The three repeats in fresh processes that §6 asks for are still yours to do.

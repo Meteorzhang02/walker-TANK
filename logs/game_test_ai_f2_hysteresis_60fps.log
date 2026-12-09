@@ -1,17 +1,17 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 INFO  physics ticks per second = 60, max_fps = 0
-PASS  F2 case A (attack boundary): sampler: one sample per physics tick from k = 0 | first k=0 last k=227 n=228
+PASS  F2 case A (attack boundary): sampler: one sample per physics tick from k = 0 | first k=0 last k=202 n=203
 PASS  F2 case A (attack boundary): precondition: YunqiZ alive on every tick | expected alive, dead at k=[]
 PASS  F2 case A (attack boundary): precondition: open row, the test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
 PASS  F2 case A (attack boundary): precondition: YunqiZ drove in to <= 290 px, then out to >= 305 px and >= 320 px, stopping each time | expected all three drives done, got in=true out305=true out320=true
-FAIL  F2 case A (attack boundary): precondition: 60 park ticks, YunqiZ at 305 <= distance < 340 px on every one | expected 60 ticks in [305, 340), got 60 ticks, out of range ["k=75 303.83 px", "k=76 302.67 px", "k=77 301.50 px", "k=78 300.33 px", "k=79 299.17 px"]
-FAIL  F2 case A (attack boundary): precondition: 60 park ticks, YunqiZ at 320 <= distance < 340 px on every one | expected 60 ticks in [320, 340), got 60 ticks, out of range ["k=168 318.83 px", "k=169 317.67 px", "k=170 316.50 px", "k=171 315.33 px", "k=172 314.17 px"]
-INFO  F2 case A (attack boundary): transitions: k=12 PATROL>CHASE at 416.8 px, k=54 CHASE>ATTACK at 292.0 px, k=72 ATTACK>CHASE at 307.3 px, k=84 CHASE>ATTACK at 294.5 px, k=138 ATTACK>CHASE at 302.5 px, k=186 CHASE>ATTACK at 299.0 px
-PASS  F2 case A (attack boundary): F2-A(a) ATTACK entered with YunqiZ within 300 px | expected a switch into ATTACK at <= 300 px, got k=54 CHASE>ATTACK at 292.0 px, k=84 CHASE>ATTACK at 294.5 px, k=186 CHASE>ATTACK at 299.0 px
-FAIL  F2 case A (attack boundary): F2-A(b) exactly one switch into ATTACK | expected 1, got 3: k=54 CHASE>ATTACK at 292.0 px, k=84 CHASE>ATTACK at 294.5 px, k=186 CHASE>ATTACK at 299.0 px
-FAIL  F2 case A (attack boundary): F2-A(c) no switch after entering ATTACK (YunqiZ parked at 305 and 320 px, exit is beyond 340 px) | Left ATTACK at 307.3 px (k=72, to CHASE) - once in ATTACK, the tank should stay until YunqiZ is beyond 340 px (ATTACK_RANGE_EXIT); all later switches: k=72 ATTACK>CHASE at 307.3 px, k=84 CHASE>ATTACK at 294.5 px, k=138 ATTACK>CHASE at 302.5 px, k=186 CHASE>ATTACK at 299.0 px
-FAIL  F2 case A (attack boundary): F2-A(d) state ATTACK on every tick of both parks | expected ATTACK, got ["k=73 CHASE 306.2 px", "k=74 CHASE 305.0 px", "k=75 CHASE 303.8 px", "k=76 CHASE 302.7 px", "k=77 CHASE 301.5 px"]
+PASS  F2 case A (attack boundary): precondition: 60 park ticks, YunqiZ at 305 <= distance < 340 px on every one | expected 60 ticks in [305, 340), got 60 ticks, out of range []
+PASS  F2 case A (attack boundary): precondition: 60 park ticks, YunqiZ at 320 <= distance < 340 px on every one | expected 60 ticks in [320, 340), got 60 ticks, out of range []
+INFO  F2 case A (attack boundary): transitions: k=12 PATROL>CHASE at 416.8 px, k=54 CHASE>ATTACK at 292.0 px
+PASS  F2 case A (attack boundary): F2-A(a) ATTACK entered with YunqiZ within 300 px | expected a switch into ATTACK at <= 300 px, got k=54 CHASE>ATTACK at 292.0 px
+PASS  F2 case A (attack boundary): F2-A(b) exactly one switch into ATTACK | expected 1, got 1: k=54 CHASE>ATTACK at 292.0 px
+PASS  F2 case A (attack boundary): F2-A(c) no switch after entering ATTACK (YunqiZ parked at 305 and 320 px, exit is beyond 340 px) | expected none after the ATTACK entry, got none (entry found: true)
+PASS  F2 case A (attack boundary): F2-A(d) state ATTACK on every tick of both parks | expected ATTACK, got []
 PASS  F2 case B (sight boundary): sampler: one sample per physics tick from k = 0 | first k=0 last k=236 n=237
 PASS  F2 case B (sight boundary): precondition: YunqiZ alive on every tick | expected alive, dead at k=[]
 PASS  F2 case B (sight boundary): precondition: open row, the test ray reaches YunqiZ on every tick k >= 1 | expected no blocked tick, blocked k=[]
@@ -22,7 +22,7 @@ INFO  F2 case B (sight boundary): transitions: k=12 PATROL>CHASE at 418.0 px
 PASS  F2 case B (sight boundary): F2-B(a) CHASE entered from PATROL with YunqiZ within 420 px | expected PATROL>CHASE at <= 420 px, got k=12 PATROL>CHASE at 418.0 px
 PASS  F2 case B (sight boundary): F2-B(b) exactly one switch in the whole run | expected 1 (PATROL>CHASE), got 1: k=12 PATROL>CHASE at 418.0 px
 PASS  F2 case B (sight boundary): F2-B(c) state CHASE on every tick from the entry to the end of the 3 s park at 450 px | Left CHASE with YunqiZ in sight inside 480 px: [] - CHASE should hold until he is beyond 480 px (SIGHT_RANGE_EXIT)
-RESULT: 14 passed, 5 failed
+RESULT: 19 passed, 0 failed
 WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
