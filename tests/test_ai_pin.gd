@@ -287,9 +287,11 @@ func _run() -> void:
 	# runs before any physics step since the setup moved the bodies and misses YunqiZ (the test's own
 	# ray at k = 0 misses too, see the INFO line); from tick 2 it sees him. My inference, not traced in
 	# the engine source: the physics space picks up the new positions at the step.
-	# EXPECTED TO CHANGE A9: the FSM fires only after a 0.1 s decision tick has put e0 in ATTACK, so the
-	# first press moves later (within one decision tick plus 1 tick of the first tick it can see).
-	_check("P5(d) first press on tick k = 2 (the first tick e0's ray can see YunqiZ)", presses.size() > 0 and presses[0] == 2,
+	# [RE-PINNED A9] old value: first press on tick k = 2 (the first tick e0's ray can see YunqiZ).
+	# Now (brief R3 item 2): the FSM fires only once a decision tick has put e0 in ATTACK, so the first
+	# press is on the first decision tick, the first k with k * delta >= DECISION_TICK (6 at 60 Hz).
+	var first_decision := ceili((EnemyScript.EnemyFSM.DECISION_TICK - 1e-9) * rate)
+	_check("P5(d) first press on the first decision tick k = %d" % first_decision, presses.size() > 0 and presses[0] == first_decision,
 		"first press k=%s" % (str(presses[0]) if presses.size() > 0 else "none"))
 	await _free(main)
 
@@ -307,9 +309,10 @@ func _run() -> void:
 	presses = _press_ticks(s)
 	_check("P6(a) no press over 3 s behind the wall", presses.is_empty(), "press ticks=%s" % str(presses))
 	_info("P6 aim off at k=0: %.4f rad, at the end: %.6f rad" % [s[0].off, s[-1].off])
-	# EXPECTED TO CHANGE A9: in PATROL the turret follows the movement direction and keeps its angle
-	# while stopped (brief R2 item 6); it no longer turns toward YunqiZ through a wall.
-	_check("P6(b) turret turned toward YunqiZ through the wall: aim off < 0.15 at the end", s[-1].off < AIM_OFF_MAX,
+	# [RE-PINNED A9] old value: turret turned toward YunqiZ through the wall, aim off < 0.15 at the end.
+	# Now (brief R3 item 2, R2 item 6): in PATROL the turret follows the movement direction and keeps its
+	# angle while stopped; it does not track YunqiZ through the wall.
+	_check("P6(b) turret does not track YunqiZ through the wall: aim off >= 0.15 at the end", s[-1].off >= AIM_OFF_MAX,
 		"off=%.6f" % s[-1].off)
 	await _free(main)
 
@@ -321,9 +324,10 @@ func _run() -> void:
 	_check_sees_every_tick("P7", s, true)
 	_check("P7 distance 650 px", absf(s[0].dist - 650.0) < 0.01, "dist=%.3f" % s[0].dist)
 	presses = _press_ticks(s)
-	# EXPECTED TO CHANGE A9: 650 px is beyond SIGHT_RANGE (420 px), so the tank stays in PATROL,
+	# [RE-PINNED A9] old value: fires at 650 px with line of sight (at least 1 press in 3 s).
+	# Now (brief R3 item 2): 650 px is beyond SIGHT_RANGE (420 px), so the tank stays in PATROL,
 	# and PATROL never fires.
-	_check("P7 fires at 650 px with line of sight (at least 1 press in 3 s)", presses.size() >= 1,
+	_check("P7 no press at 650 px in 3 s (beyond the sight range, PATROL never fires)", presses.is_empty(),
 		"press ticks=%s" % str(presses))
 	await _free(main)
 
