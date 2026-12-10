@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+E2 choose_state: priority order, then hysteresis at the attack boundary
+PASS  hurt (30 %) and seeing YunqiZ at 250 px: TAKE_COVER
+PASS  hurt and seeing YunqiZ at 250 px: never ATTACK
+PASS  healthy and seeing YunqiZ at 250 px: ATTACK
+INFO  phase 290 px: parked at 287.7 px, state ATTACK
+INFO  phase 305 px: parked at 307.8 px, state ATTACK
+INFO  phase 320 px: parked at 322.5 px, state ATTACK
+PASS  drove in to 290 px: ATTACK
+PASS  exactly one switch into ATTACK
+PASS  no switch after ATTACK while parked at 305 px and 320 px
+RESULT: PASS (0 failure(s))

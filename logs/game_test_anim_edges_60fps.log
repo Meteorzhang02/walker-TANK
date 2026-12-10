@@ -32,7 +32,3 @@ INFO    FireAnim position around the second start: rel9=0.1333 rel10=0.1500 rel1
 PASS  c-fire  recovery->end    injected P+11 | seen rel 11 (held rels [0, 11]), shells [2, 13], starts [0, 11], first shot ends rel 10, READY rel 10 | expect (seen on/after end: new shot) shells [2, 13], starts [0, 11], first shot ends 10
 INFO    FireAnim position around the second start: rel10=0.1500 rel11=-1.0000 rel12=-1.0000 rel13=-1.0000
 RESULT: 27 passed, 0 failed
-WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 3 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

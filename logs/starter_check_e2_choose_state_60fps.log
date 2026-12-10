@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+E2 choose_state: priority order, then hysteresis at the attack boundary
+FAIL  hurt (30 %) and seeing YunqiZ at 250 px: TAKE_COVER
+      Expected TAKE_COVER, got PATROL — TAKE_COVER has to come before ATTACK in the priority order.
+PASS  hurt and seeing YunqiZ at 250 px: never ATTACK
+FAIL  healthy and seeing YunqiZ at 250 px: ATTACK
+      Expected ATTACK, got PATROL — a healthy tank that sees YunqiZ within 300 px (ATTACK_RANGE) attacks.
+INFO  phase 290 px: parked at 287.7 px, state PATROL
+INFO  phase 305 px: parked at 307.8 px, state PATROL
+INFO  phase 320 px: parked at 322.5 px, state PATROL
+FAIL  drove in to 290 px: ATTACK
+      Expected ATTACK at 290 px, got PATROL — a healthy tank that sees YunqiZ within 300 px (ATTACK_RANGE) attacks.
+FAIL  exactly one switch into ATTACK
+      Switched into ATTACK 0 time(s) — expected exactly one, on the way in to 290 px.
+FAIL  no switch after ATTACK while parked at 305 px and 320 px
+      Never reached ATTACK, so the tank could not stay in it — fix the ATTACK rule first.
+RESULT: FAIL (5 failure(s))

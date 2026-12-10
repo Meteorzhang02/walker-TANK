@@ -1,0 +1,47 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1-R5 is the
+contract; section 7 (the exercise plan, my design) and R1 item 7 (E2's
+hysteresis check at the attack boundary) define the exercises; R2 item 2
+defines the Challenge. I am not watching: work alone, stop rather than
+guess.
+
+Build two standalone Godot 4.7.2 projects under teach/ (create only files
+under teach/):
+- teach/.gdignore (empty) so the game does not scan teach/.
+- teach/solution/: project.godot, greybox only (shapes drawn in code or
+  ColorRect/Polygon2D, no game assets), one scene per exercise
+  (scenes/e1_can_see.tscn, scenes/e2_choose_state.tscn,
+  scenes/e3_cover_point.tscn), a greybox tank, walls with a `stage`,
+  YunqiZ as a simple target, and the technique: scripts/enemy_teach.gd
+  with can_see(), scripts/e2_choose_state.gd with choose_state() and
+  enum State, scripts/e3_cover_point.gd with cover_point(). Written to be
+  read by a learner: short, commented, the same rules as the game.
+- teach/starter/: a copy of the solution where only the learner's
+  function bodies are replaced by the stubs in section 7 (can_see returns
+  false, choose_state returns State.PATROL, cover_point returns
+  Vector2.ZERO). Everything else identical. Never put solution code in
+  the starter.
+- tests/check_e1_can_see.gd, tests/check_e2_choose_state.gd,
+  tests/check_e3_cover_point.gd, byte-identical in both projects. Each
+  drives its scene through the real loop and observes the tank's state,
+  position or the result the scene records; it never calls can_see(),
+  choose_state() or cover_point() itself, not even in a comment. One
+  PASS/FAIL line per assertion; on failure print the teaching message
+  from section 7 (E2's hysteresis message from R1 item 7); RESULT line;
+  quit(1) on any failure.
+- teach/solution/scenes/challenge_clock.tscn for the Challenge (R2 item
+  2), not checked.
+- teach/LICENSE (MIT, "Yunqi Zhang"), and nothing else outside the two
+  projects. Do NOT create teach/TUTORIAL.md, DEBUGGING.md or REPORT.md:
+  their prose is mine.
+
+Then run, each exactly as listed:
+  bash scripts/import-teach.sh
+  GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e1_can_see.gd 60
+  GODOT_PROJECT=teach/starter bash scripts/run-test.sh check_e1_can_see.gd 60
+  (and the same two for check_e2_choose_state.gd and check_e3_cover_point.gd)
+  bash scripts/run-baseline.sh
+Required: every check PASSES on the solution; every check FAILS on the
+starter ON AN ASSERTION with its teaching message (a SCRIPT ERROR, parse
+error or missing resource is the wrong reason and must be fixed). Show
+the FAIL lines of each starter run and the RESULT line of each run.
+If a command is denied, say so and show no output. Do not commit.
