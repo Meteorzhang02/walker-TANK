@@ -617,3 +617,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - Session 12 built `teach/starter/` and `teach/solution/` overnight. My runs: solution 3/3 PASS, starter 3/3 FAIL on an assertion with its teaching message, 0 script errors; the three checks are byte-identical; `diff` shows only `enemy_teach.gd`, `e2_choose_state.gd`, `e3_cover_point.gd` differ.
 - The agent reported that E1 cannot catch the mistake it was designed for. I checked it myself: with `[get_rid()]` removed from the solution's ray query, E1 still passes. A Godot 4.7.2 ray ignores the body it starts inside (`hit_from_inside` is false by default), so the tank never hits itself.
 - So my predicted learner challenge §8 item 1 and failure case F1 are wrong for this engine — found before any learner tried it. E1 has to be redesigned around mistakes that do happen.
+
+### 2026-12-10 — the tutorial (teach/TUTORIAL.md)
+
+- I wrote the tutorial's prose myself, in Chinese, section by section, working from a fact sheet Claude chat compiled from this project (numbers, file names, findings). Claude chat translated it into English and inserted the commands, the two Mermaid diagrams, the cover-point sketch, the `enemy_teach.gd` comment and a real starter failure log, which I had marked where they go.
+- Claude chat pointed out two gaps without filling them with its own prose: R6 promised the tutorial would say when an exclude list still matters (covered by quoting the code comment), and my Challenge says `acc = 0` "falls further behind", where at 45 Hz it decides on a fixed 0.111 s rhythm. I kept my wording for now; the tryout and the fresh-clone walkthrough will test both.
+- Session 13 redesigned E1 per R6. With the solution's collider comparison replaced by `not hit.is_empty()`, E1 fails "YunqiZ is behind a wall but can_see returned true…"; with the distance check removed it fails "YunqiZ is 500 px away…" (`logs/mutation_e1_*`).
