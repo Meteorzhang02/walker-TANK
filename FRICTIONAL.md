@@ -623,3 +623,10 @@ How the design went, in order. **Retrospective note:** this log was put together
 - I wrote the tutorial's prose myself, in Chinese, section by section, working from a fact sheet Claude chat compiled from this project (numbers, file names, findings). Claude chat translated it into English and inserted the commands, the two Mermaid diagrams, the cover-point sketch, the `enemy_teach.gd` comment and a real starter failure log, which I had marked where they go.
 - Claude chat pointed out two gaps without filling them with its own prose: R6 promised the tutorial would say when an exclude list still matters (covered by quoting the code comment), and my Challenge says `acc = 0` "falls further behind", where at 45 Hz it decides on a fixed 0.111 s rhythm. I kept my wording for now; the tryout and the fresh-clone walkthrough will test both.
 - Session 13 redesigned E1 per R6. With the solution's collider comparison replaced by `not hit.is_empty()`, E1 fails "YunqiZ is behind a wall but can_see returned true…"; with the distance check removed it fails "YunqiZ is 500 px away…" (`logs/mutation_e1_*`).
+
+### 2026-12-10 — film, my recheck in play, reports
+
+- Film (unattended Brutalist run, 240 turns, `prompts/a9/film-prompt.md`): 7:30, 4K, every gate passing, revision bb15755 on screen. While watching its own export the agent caught a real mismatch: the "before" clip showed "YunqiZ destroyed - respawning" while the narration said he was hiding; it re-recorded until a take passed (the old enemies destroyed YunqiZ in 23 takes).
+- The F.E.A.R. source URL I gave (alumni.media.mit.edu) now returns 404. The agent checked the quotes through the Internet Archive; I asked for a fix to show GDC Vault and a working mirror (`prompts/a9/film-fix-1.md`).
+- My recheck in play after the R11 fix (yard, F3 on): the tank followed the wall to its end, came round and kept chasing; it did not get stuck.
+- `teach/REPORT.md` and `TEST-REPORT.md` drafted by Claude chat from my logs and observations; I checked them. No tryout took place, and REPORT labels every effectiveness claim as predicted.

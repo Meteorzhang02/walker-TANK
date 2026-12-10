@@ -1,127 +1,88 @@
-# TEST-REPORT — Assignment 7: Animation (walker-TANK)
+# TEST-REPORT — Assignment 9: enemy-tank FSM and its teaching projects
 
-- **Source revision tested:** `4f88f1b` (the revision the film shows). Later commits add documentation and film records only.
-- **Engine:** Godot 4.7.2 stable, Forward+, Windows 11, Git Bash. Every run goes through `scripts/run-test.sh` (A7 wrapper: also fails on `Failed loading resource`).
-- **Earlier reports:** A6 in `docs/a6/TEST-REPORT-a6.md`, A5 in `docs/a5/`.
-- "N resources still in use at exit" and "ObjectDB instances were leaked" messages appear on some runs before and after A7; they are not failures (A6 README).
+walker-TANK · Godot 4.7.2 stable (official) · Forward+ · Windows 11 · Intel i7-12700H, NVIDIA RTX 3060 Laptop GPU
+Game source last changed: `373d2bc`. Final submitted revision: see `SUBMISSION.md`.
+All runs through `scripts/run-test.sh`; physics stays at 60 ticks per second at every `--fixed-fps` (brief R2). Every result below is from my own runs unless marked.
+Earlier test reports: `docs/` (by assignment).
 
-## Baseline — every earlier suite, before and after
+## 1. Baseline (every earlier test, before and after)
 
-Before: `logs/a7-baseline.txt` (commit `0c10f5d`, before any A7 code). After: `logs/a7-after-fix.txt` (after wiring and its fixes).
+`logs/a9-baseline.txt`, taken at `feff1be` before any A9 change: 21 runs, all exit 0, 0 failures. After every A9 change, `bash scripts/run-baseline.sh` reran all 21 and compared counts: **`BASELINE: 0 of 21 runs differ`** (last run after the R11 fix, 2026-12-10).
 
-| Suite | Mode | Before | After |
-|---|---|---|---|
-| test_hit_flash | 30 / 60 / 144 | 50 / 50 / 50 | 50 / 50 / 50 |
-| test_materials | 60 | 76 | 76 |
-| check_tools_parse | 60 | 9 | 9 |
-| check_a3_assets | 60 | PASS (0 failures) | PASS (0 failures) |
-| test_sound_triggers | 60 | 0 failed | 0 failed |
-| test_cover_hit_burst_config | 60 | 128 | 128 |
-| test_cover_hit_burst_state | 30 / 60 / 144 | 82 / 82 / 82 | 82 / 82 / 82 |
-| test_damage_smoke_config | 60 | 76 | 76 |
-| test_damage_smoke_state | 30 / 60 / 144 | 81 / 81 / 81 | 81 / 81 / 81 |
-
-**Regressions found on the way, and how each was resolved.** After wiring, my own full run (`logs/a7-after-wiring.txt`) found two suites the agent had not run and had said would survive:
-
-- `test_cover_hit_burst_state` 79/2: it takes "the newest shell" when `fired` arrives, and `fired` came two ticks before its shell. **Game fix:** `fired` is now emitted on frame 1 with the shell (`prompts/a7/fix_shot_capture.py`).
-- `test_hit_flash` 17/1, stopping early: the test freezes every enemy (`PROCESS_MODE_DISABLED`, line 205), and the shell now leaves on the shooter's own physics tick, so it never left. Also, with the aim read on frame 1, the enemy AI could re-aim during startup. **Game fix:** the muzzle position and aim are captured on the press tick (same script). **Test edit:** the frozen enemy runs from its press until the hit, with `target = null` (`prompts/a7/fix_hit_flash_test.py`, 5 added lines, nothing removed). Its old check "enemy try_fire() spawns a shell" only checked the return value, so it passed while no shell appeared.
-- `test_sound_triggers` (A4): counted the fire sound on the press tick. **Test edit (agent, session 5b):** four added lines wait for the weapon to leave FIRING before counting. This is the change the brief predicted ("any pin that reads the shell or fire sound on the press tick now sees it 2 physics ticks later").
-
-## Pins — before and after
-
-`tests/test_pins.gd`, at 60, driving `scenes/main.tscn` through `Input.parse_input_event`.
-
-| | Result | Commit |
+| Test | fps | PASS |
 |---|---|---|
-| Before any clip was wired | 11 passed, 0 failed | pins commit |
-| After wiring | 8 passed, 3 failed: PIN-1 (shells 2/50/98 instead of 0/48/96), PIN-2 (2 instead of 0), PIN-4 (2 instead of 0) | `6600d89` |
-| After re-pin | 11 passed, 0 failed | `f12f9f9` |
+| test_hit_flash | 30, 60, 144 | 50 each |
+| test_materials | 60 | 76 |
+| check_tools_parse | 60 | 9 |
+| check_a3_assets | 60 | 18 |
+| test_sound_triggers | 60 | 8 |
+| test_cover_hit_burst_config | 60 | 128 |
+| test_cover_hit_burst_state | 30, 60, 144 | 82 each |
+| test_damage_smoke_config | 60 | 76 |
+| test_damage_smoke_state | 30, 60, 144 | 81 each |
+| test_clip_readback | 60 | 49 |
+| test_anim_states | 30, 60, 144 | 34 each |
+| test_anim_edges | 60 | 27 |
+| test_pins | 60 | 11 |
 
-Every pin that changed moved by +2 physics ticks, which the brief predicted: the shell, muzzle FX and fire sound now come on frame 1 at 30 fps. PIN-3 (reload interval 48 ticks), PIN-0 (input latency 1 tick at 60) and every other pin did not change. The re-pin is its own commit, with `SHOT_DELAY_TICKS := 2` and its reason in a comment.
+## 2. Technique behaviour (each observable rule)
 
-## Read-back — both clips
+| Test | Rule(s) | fps | Result |
+|---|---|---|---|
+| test_ai_pin | today's enemy behaviour; 3 assertions re-pinned (P5(d) first shot tick 2 → 6, P6(b), P7) in a separate commit | 30, 60, 144 | 56 / 56 |
+| test_ai_r1_notice | R1 PATROL → CHASE within one decision tick | 30, 60, 144 | 48 / 48 |
+| test_ai_r2_wall | R2 no chase through an intact wall; chase after it breaks | 30, 60, 144 | 9 / 9 |
+| test_ai_r3_attack | R3 ATTACK stops; every shot with line of sight; literal 300 px; non-vacuous hidden phase | 30, 60, 144 | 14 / 14 |
+| test_ai_r4_lose | R4 PATROL 2.0 s after last seen; case C via ATTACK (R3 revision) | 30, 60, 144 | 26 / 26 |
+| test_ai_r5_cover | R5 TAKE_COVER at ≤ 40 %, far side, within 16 px | 30, 60, 144 | 25 / 25 |
+| test_ai_r6_wall_loss | R6 next standing wall when the hiding wall breaks | 30, 60, 144 | 17 / 17 |
+| test_ai_r7_stop | R7 stop on death / no target / level won | 30, 60, 144 | 51 / 51 |
+| test_ai_r8_determinism | R8 same seed → same states and positions | 30, 60, 144 | 7 / 7 |
+| test_ai_f2_hysteresis | F2 attack and sight boundaries | 30, 60, 144 | 19 / 19 |
+| test_ai_debug | debug view toggles on `debug_ai`, changes nothing | 30, 60, 144 | 15 / 15 |
+| test_ai_r11_unstick | R11 no tank blocked > 1.0 s (from my playtest) | 30, 60, 144 | 24 / 24; **before the fix: 20 passed, 4 failed** (`logs/r11_before_fix_60fps.log`) |
 
-`tests/test_clip_readback.gd`, at 60: **49 passed, 0 failed.** It instantiates `scripts/tank.gd` and reads both AnimationPlayers.
+Forbidden-call grep over `tests/` (no test calls `decide(`, `choose_state(`, `cover_point(`, `can_see(`, `_has_line_of_sight(`): exit 1. R9 writer grep over `scripts/ai/`: exit 1.
 
-- **Tracks:** `track_problems()` (from the assignment) resolves every track of `MotionAnim` and `FireAnim` to a real node and property.
-- **Key times:** `track_dust` keys at 0, 0.1, 0.2, 0.3 s; `shoot` position keys on frames 0, 1, 5 and scale keys on frames 0, 1, 2 at 30 fps; tolerance half a frame period (the saved times are 32-bit floats, e.g. `0.033333335`).
-- **Step:** 0.1 s for `track_dust`, 1/30 s for `shoot`.
-- **Loop mode:** `LOOP_LINEAR` for `track_dust`, `LOOP_NONE` for `shoot`.
-- **Update mode:** discrete for the `Dust.frame` track (only value tracks are asked).
-- **Frame range:** every frame key inside `hframes * vframes` = 4; the sheet is sliced 4 × 1.
-- **Seam:** no duplicate cell across the wrap, and the gap from the last key to `length` is one interval.
-- Also: both players use `ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`, and `autoplay` is empty.
+**Mutation checks** (`scripts/mutate_ai.sh`, `logs/mutations/`): first round 6 of 7 caught (M6, no attack hysteresis, missed); after the F2 test, **9 of 9 caught**, each on the rule's own assertion.
 
-## Mutations — each in its own git worktree
+## 3. Price
 
-Scripts: `prompts/a7/run_mutations.sh`, `prompts/a7/run_mutations_2.sh`. Log: `logs/a7-mutations.txt`, per-run logs `logs/mutation_*.log`. Each run: fresh worktree at HEAD, `--import`, control run (must pass), one-line edit, the test that should catch it.
+`tests/cost_ai.gd`, method of brief R4 (wall time between physics frames, unpaced, 60 warm-up + 3000 measured ticks per condition, 12 enemies, debug view off), three fresh processes:
 
-| # | Mutation | Test | Control | Mutated | Caught by |
-|---|---|---|---|---|---|
-| Assignment 1 (M5) | track subname `Dust:frame` → `Dust:frames` | read-back | 0 | **1** | `track_problems`: "every track resolves (1 problems)" |
-| Assignment 2 (M2) | `track_dust` loop mode → `LOOP_NONE` | read-back | 0 | **1** | "track_dust loops LINEAR" (brief prediction 1) |
-| Assignment 3 (M6) | last frame key → cell 4 = `hframes * vframes` | read-back | 0 | **1** | "key 3 = cell 3" and "key 3 inside the sheet" |
-| Assignment 4 (M7) | rig from an empty cache: fresh worktree, no `.godot`, `--import`, read-back | read-back | — | **0, as expected** | Did not fail, and should not: the rig is baked by `tools/bake_tank_clips.gd` into the committed `animations/fire_clips.tres`; its loop mode is in that resource, and no importer holds it. |
-| Extra (M1) | track node path `Dust` → `Dustt` | read-back | 0 | **1** | `track_problems` |
-| Extra (M3) | `Dust.frame` track → continuous | read-back | 0 | **1** | "track_dust discrete" |
-| Extra (M4) | `SHOOT_ACTIVE_FRAME` 1 → 2 | anim_states / pins | 0 / 0 | **1 / 1** | 11 anim_states checks (W3–W5, G1, F2, every hit and death case); PIN-1/2/4 |
+| | run 1 | run 2 | run 3 |
+|---|---|---|---|
+| (b − a)/12, worst case, ms per enemy per tick | 0.0143 | 0.0145 | 0.0143 |
+| (b − c)/12, AI alone | 0.0083 | 0.0087 | 0.0084 |
+| budget 0.05 ms | PASS | PASS | PASS |
 
-**Blind spot found by M4:** check C1 (two clocks) compares the absolute gap, so when the shell moved from one tick *before* the clip's frame 1 to one tick *after*, C1 still passed. It checks the size of the gap, not its order.
+The first version read `Performance.TIME_PHYSICS_PROCESS`, which stayed 0 headless (the monitor updates about once a second); kept in the log, labelled, not used.
 
-## Fresh cache
+## 4. Exercise checks (starter must FAIL on an assertion, solution must PASS)
 
-M7 above: in a fresh worktree with no `.godot`, `--import` then the read-back gives 49/0. Every other mutation's control run also started from an empty cache and passed.
+| Check | solution | starter |
+|---|---|---|
+| check_e1_can_see | PASS, exit 0 | FAIL (1), exit 1: "can_see returned false for YunqiZ in the open at 200 px — check the distance test …" |
+| check_e2_choose_state | PASS, exit 0 | FAIL (5), exit 1: "Expected TAKE_COVER, got PATROL — TAKE_COVER has to come before ATTACK …" |
+| check_e3_cover_point | PASS, exit 0 | FAIL (6), exit 1: "The cover point is on the player's side of the wall — the offset vector is reversed …" |
 
-## State machine
+0 `SCRIPT ERROR` / parse errors / missing resources in any teaching log. The three checks are byte-identical in both projects; `diff` shows only `enemy_teach.gd`, `e2_choose_state.gd` and `e3_cover_point.gd` differ. Logs: `logs/solution_check_*_60fps.log`, `logs/starter_check_*_60fps.log`.
+Wrong answers put into the solution and reverted: no collider check and no distance check (E1, `logs/mutation_e1_*`), no hysteresis and ATTACK before cover (E2), reversed sign and broken walls not skipped (E3) — each fails with its teaching message.
 
-`tests/test_anim_states.gd` (agent wrote, I ran): **34 passed, 0 failed at 30, 60 and 144.**
+## 5. Debug visualization (HUMAN CHECK)
 
-- **Structure:** both clips each state requests exist on the right player; `MotionAnim` plays `track_dust` only while MOVING and is stopped with the dust hidden on IDLE and on death; `FireAnim` plays `shoot` from its start on entering FIRING; weapon READY again on P+10.
-- **Real input:** moving and firing go through `Input.parse_input_event` only. The press tick P is read from the game (first FIRING tick), because the input latency is 1 tick at 60 and 144 and 2 ticks at 30 (two physics ticks per frame).
-- **Direct calls, by decision:** `take_damage()` for hits and deaths, as `test_hit_flash.gd` does; and in G1 only, `reload_left = 0.0` each tick, because the 48-tick reload otherwise hides the FIRING guard.
+Played both scenarios with F3 on (2026-12-09/10). The state name, the green/red line and the cover-point cross matched what each tank was doing. Discovery, boundaries (no flicker at 300 or 420 px), taking cover on the far side, switching walls when one broke: as expected.
 
-## Edges — every phase boundary, before, on and after
+## 6. In play (HUMAN CHECK)
 
-`tests/test_anim_edges.gd` (agent wrote, I ran): **27 passed, 0 failed at 30, 60 and 144.** Boundaries derived from `tank.gd` constants: P+2 (startup → active), P+4 (active → recovery), P+10 (end). Each interrupt injected one tick before, on and one tick after each boundary:
+Both scenarios, several times. Boundaries held: YunqiZ's movement, firing, collision, hit flash, smoke, HUD count and victory screen unchanged.
+**Observation that drove a change:** in the yard, a chasing enemy got stuck against a wall's end (screenshot). This became rule R11 (brief R5); the test failed first on the old code, then the fix.
+**After the fix (my recheck in play, 2026-12-10, yard, F3 on):** the tank followed the wall to its end, came round and kept chasing; it did not get stuck.
 
-- **Hit** (non-fatal `take_damage`): the shell appears once on P+2, READY on P+10, health 100 → 75.
-- **Death** (fatal `take_damage`): the shell still appears once on P+2, READY on P+10, and the dead tank never starts a new shot.
-- **Second "fire"** (reload held at 0): seen on P+1..P+9 → no shell, `shoot` not restarted; seen on P+10 or later → a new shot.
+## 7. Fresh-clone walkthrough (HUMAN CHECK)
 
-**Findings:** at 30 fps a press lasts two physics ticks and lands on even ticks, so presses aimed at P+9 and P+11 are seen on P+8 and P+10; each line prints the tick the game actually saw. With the reload forced to 0, a shot starting on P+10 does not replay `shoot` (the first is still finishing). In play this cannot happen, because the reload (48 ticks) is longer than the clip (10 ticks).
+New clone in `D:/CSYE7270/a9-walkthrough`, tutorial followed exactly (2026-12-10). Setup and all three starter checks worked as written. **Broke:** the Challenge command (`bash: godot: command not found`, exit 127). **Unclear on reading as a learner:** which file holds each function; how to open the starter in the editor; the checks' Godot path is hard-coded to my machine; what success looks like. **Changed:** tutorial §2 (`export GODOT`, open the starter, a file table), §5–7 (file per exercise), §9 (`RESULT: PASS` means done), §10 (`"$GODOT"`, where the output appears). **Re-walked:** the Challenge in the same clone printed "PATROL -> CHASE at physics tick 77 … mean interval 0.1000 s", exit 0.
 
-## Frame strips (FIXTURE captures)
+## 8. Tryout (HUMAN CHECK)
 
-Captured by me with Movie Maker, windowed, `--fixed-fps 30`, from `previews/shoot_preview.tscn` (4× zoom on YunqiZ, scripted input). All are fixtures.
-
-- `captures/shoot_strip_v1.png` (and the boundary frames in `captures/shoot_r0/`): frames N..N+5 of `shoot`.
-- `captures/dust_strip_v1.png`, `_v2.png`, `_v3.png`: frames 70–75 while driving right, before and after TUNING revisions 1 and 2.
-
-## Human checks (my own play)
-
-- **Cycle seam:** `track_dust` played while driving for many seconds (one wrap = 0.4 s, so far more than five wraps) at normal speed: no stutter, no jump.
-- **The action in play:** fired many times at normal speed and at `--time-scale 0.25`: the dip and squash read on the shot, and the tank settles back. I did not time a hit, a death or a second press by hand into each 1/30 s phase; at that size a hand-timed interrupt per phase is not practical, so the per-phase interrupts rest on the edge tests and on the film's scripted-input captures, which show each one in the real game.
-- **Registration:** in `dust_strip_v3.png` the puffs stay just behind the hull from frame to frame. In play, after revision 2, I drove in all 8 facings: the dust is behind the rear of the hull in every one.
-- **Against the background:** the arena ground is one brown cobble tile everywhere the tank drives. Before revision 1 the brown dust blended into it (brief prediction 2 happened); after revisions 1 and 2 it is visible on it. My first quick answer had been that the dust was visible; looking again carefully, it was not. TUNING.md records both.
-- **Brief prediction 3** (the dip too small to see) did **not** happen: the dip reads in play at normal speed.
-
-## Two clocks
-
-Both AnimationPlayers advance on the physics tick (`ANIMATION_CALLBACK_MODE_PROCESS_PHYSICS`); gameplay reads the active window on the physics tick (a tick counter in `tank.gd` `_weapon_tick()`). Measured by `test_anim_states.gd` check C1, 5 runs at each of 30, 60 and 144: the shell on P+2, `FireAnim` first reaches the frame-1 key on P+3. **Largest disagreement: 1 physics tick = 0.0167 s**, identical in every run; within the brief's prediction (CHANGE-BRIEF.md Revisions). At 30 fps both land in the same rendered frame N+1, so the strip cannot show it.
-
-## Claude against me
-
-- **Squash, strip v1:** Claude measured the hull height dropping from 105 to 100 px at 4× zoom, about 5 %, "slight". I first agreed, then looked again carefully and judged the squash clearly visible. **I disagreed and kept `shoot` unchanged.**
-- **Dust, strip v2:** I said it was faintly visible. Claude measured the strip and found no dust pixel in any frame, and traced it to `DUST_BEHIND` hiding the dust under the hull. I accepted that, and strip v3 plus play confirmed it.
-- **Aim on the active tick:** Claude chat recommended reading the aim on frame 1. `test_hit_flash` showed it was wrong (the AI re-aimed during startup); it was reversed to capture the aim on the press tick.
-
-## Agent mistakes I caught
-
-- The planning agent said `test_hit_flash` and `test_cover_hit_burst_state` would survive and did not run them; my full run found both failing.
-- It wrote an unrequested `logs/_run_all.sh` outside its scope (deleted unused).
-- Its `DUST_BEHIND` of 14 px was a guess, marked as a human check; it hid the dust under the hull.
-- It ran `check_tools_parse.gd` as a check of the preview, but that test only loads three fixed tool scripts; it said so itself.
-
-## What no headless run can show
-
-Whether the dip reads, whether the dust is visible against the ground, whether the cycle stutters, and whether the shot feels crisp. Headless uses a dummy renderer and draws nothing; those are the human checks above.
+**None.** No real learner worked an exercise. Every claim about how well the teaching works is labelled as predicted in `teach/REPORT.md`.
