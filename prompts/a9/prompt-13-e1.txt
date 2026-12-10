@@ -1,0 +1,21 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md revision R6 redesigns E1.
+Change only files under teach/. Keep starter and solution identical
+except inside can_see(), choose_state() and cover_point(); keep the three
+checks byte-identical in both projects.
+1. check_e1_can_see.gd: the three cases stay; print exactly the three
+   messages in R6 item 2 for their cases. Remove any mention of exclude.
+2. enemy_teach.gd (both projects): the comment above can_see() explains
+   in two lines that a Godot 4 ray ignores the body it starts inside
+   (hit_from_inside = false by default) and that the exclude list is kept
+   for rays that start outside the body. The solution keeps [get_rid()].
+3. Prove the check catches the two R6 mistakes: in the SOLUTION, replace
+   the collider comparison with `not hit.is_empty()`, run E1 on the
+   solution, then restore; then remove the distance check, run, restore.
+   Show the FAIL lines of both runs. After restoring, diff the solution
+   against the starter and show only the three learner functions differ.
+Then run each command exactly as listed:
+  bash scripts/import-teach.sh
+  GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e1_can_see.gd 60
+  GODOT_PROJECT=teach/starter bash scripts/run-test.sh check_e1_can_see.gd 60
+Required: solution PASS, starter FAIL on an assertion with the new
+message. If a command is denied, say so and show no output. Do not commit.

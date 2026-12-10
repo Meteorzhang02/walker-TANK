@@ -47,16 +47,16 @@ func _run() -> void:
 	_check("scene ran its decision tick (open, 200 px)", open_near[1] > 0,
 		"the enemy made no decision in %d physics ticks — the scene is not running its clock" % RUN_TICKS)
 	_check("open ground at 200 px: the tank sees YunqiZ", open_near[0] == true,
-		"can_see returned false at 200 px in the open — the ray is most likely hitting the tank itself; check whether the exclude list contains get_rid().")
+		"can_see returned false for YunqiZ in the open at 200 px — check the distance test and return true when the first thing the ray hits is YunqiZ.")
 
 	var walled: Array = await _run_case(Vector2(0, 200))
 	_check("the wall between them is intact (stage 0)", walled[2] == 0, "setup: the wall is not at stage 0")
 	_check("intact wall between them at 200 px: the tank does not see YunqiZ", walled[0] == false,
-		"can_see returned true with an intact wall in the way — return true only when the first thing the ray hits is YunqiZ, and keep walls (layer 1) in the mask.")
+		"YunqiZ is behind a wall but can_see returned true — the ray hit the wall first; compare hit.collider with the target.")
 
 	var open_far: Array = await _run_case(Vector2(500, 0))
 	_check("open ground at 500 px: the tank does not see YunqiZ", open_far[0] == false,
-		"can_see returned true at 500 px — check the distance against SIGHT_RANGE (420 px) before casting the ray.")
+		"YunqiZ is 500 px away, beyond the 420 px sight range, but can_see returned true — check the distance first.")
 
 	print("RESULT: %s (%d failure(s))" % ["PASS" if failures == 0 else "FAIL", failures])
 	quit(1 if failures > 0 else 0)

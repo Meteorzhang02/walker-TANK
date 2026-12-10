@@ -50,6 +50,8 @@ func _draw() -> void:
 ## 2. Then one ray from this tank to the target, on collision mask 1 | 2 (walls and tanks),
 ##    with this tank's own RID in the exclude list.
 ## 3. Seen only if the first thing the ray hits is the target itself.
+## A Godot 4 ray ignores the body it starts inside (hit_from_inside = false by default), so here
+## the exclude list is not what stops it hitting this tank; it is kept for rays that start outside the body (e.g. a muzzle).
 func can_see(target) -> bool:
 	if global_position.distance_to(target.global_position) > SIGHT_RANGE:
 		return false
