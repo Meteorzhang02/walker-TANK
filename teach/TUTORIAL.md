@@ -150,6 +150,13 @@ Change the physics rate to 45 Hz and compare the state switch times of `acc -= 0
 "$GODOT" --path teach/solution res://scenes/challenge_clock.tscn
 ```
 
+The comparison is printed in the terminal, not in the game window. With `acc -= 0.1` it looks like this (my run):
+
+```text
+YunqiZ within 420 px at physics tick 75 (t = 1.6667 s)
+PATROL -> CHASE at physics tick 77 (t = 1.7111 s), 2 ticks after entry; 17 decisions, mean interval 0.1000 s
+```
+
 ## 11. Seeing it in the real game
 
 Press F3 to turn on the debug view. The state name above each tank matches the four states in section 3; the green and red lines match the ray in section 5 (sees / blocked); the cross at the cover point matches the position computed in section 7.

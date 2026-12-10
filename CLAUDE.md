@@ -86,7 +86,8 @@ GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e3_cover_point.gd 60
 - `CHANGE-BRIEF.md` is the human's spec. Its original text is never edited; changes go only under *Revisions* (line 163), dated, and only when the human asks. `LANGUAGE-NOTES.md` is written by the human.
 - Written by the human; agents never create, edit or reformat them:
   - in `CHANGE-BRIEF.md`: the learner (§2, line 21), the learning objectives (§3, lines 23–30), the exercise plan (§7, lines 113–132) and the predicted learner challenges (§8, lines 134–140);
-  - the prose of `teach/TUTORIAL.md`, `teach/DEBUGGING.md` and `teach/REPORT.md`.
+  - the prose of `teach/TUTORIAL.md` (written by the human in Chinese, translated by Claude chat).
+  - `teach/DEBUGGING.md` and `teach/REPORT.md`: drafted by Claude chat from the human's `FRICTIONAL.md`, logs and observations, checked by the human. Agents in this repository never create or edit them.
 - Agents may write code blocks and commands for those documents, and give them to the human to paste in. An agent does not paste them itself.
 - Clips (A7) live as resources in `animations/`, baked by `tools/bake_tank_clips.gd`; `tank.gd` only loads and plays them. A9 adds no clip.
 
