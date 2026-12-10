@@ -62,7 +62,7 @@ PASS  R1 case 5: switch out of PATROL is CHASE | expected CHASE, got CHASE at k=
 PASS  R1 case 5: entry <= switch <= entry + 7 | expected switch in [39, 46], got k=42
 PASS  R1 case 5: switch is on a decision tick (k multiple of 6) | expected k % 6 == 0, got k=42
 RESULT: 48 passed, 0 failed
-WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 2 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

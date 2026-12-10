@@ -39,10 +39,10 @@ PASS  P4 world == null: aim_angle unchanged | start=0.000000 end=0.000000
 PASS  P5 sampler: one sample per physics tick, k = 0..240 | first k=0 last k=240
 INFO  P5 ray at k=0 (before the first physics step): sees=false
 PASS  P5 precondition: test ray reaches YunqiZ on every tick k >= 1 | 240 ticks
-INFO  P5 press ticks=[6, 173] fired ticks=[8, 175]
+INFO  P5 press ticks=[6, 172] fired ticks=[8, 174]
 PASS  P5 at least 2 presses in 4 s (so (a) and (b) are not vacuous) | presses=2
 PASS  P5(a) every press: reloaded, < 700 px, aim off < 0.15 rad, line of sight
-PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.7716, 2.024]
+PASS  P5(b) reload after each press in [reload_time, reload_time + 1] = [1.8, 2.8] | values=[2.7555, 2.7984]
 PASS  P5(c) move_dir == ZERO on every tick
 PASS  P5(d) first press on the first decision tick k = 6 | first press k=6
 PASS  P6 sampler: one sample per physics tick, k = 0..180 | first k=0 last k=180

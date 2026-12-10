@@ -7,8 +7,13 @@ extends RefCounted
 ## (`_acc -= DECISION_TICK`, never `_acc = 0`). Steering, aiming and firing run on every physics tick.
 ##
 ## One authority (brief R9 + R2 item 8): this script writes only its own fields and its tank's
-## move_dir, aim_angle and reload_left, and it calls only try_fire(). It reads target, world, health
-## and the covers group, and it casts ray queries. It never writes YunqiZ, a cover, world or health.
+## move_dir, aim_angle and reload_left, and it calls only try_fire(). It reads target, world, health,
+## the covers group and its tank's slide collisions, and it casts ray queries. It never writes YunqiZ,
+## a cover, world or health.
+##
+## Blocked (brief R5 item 2, rule R11): move_dir non-zero and moved less than 2 px over the last 0.5 s.
+## Read on the decision tick. Blocked in CHASE: detour past the nearer end of the blocking wall (as
+## R2 item 5). Blocked in PATROL: a new waypoint.
 
 enum State { PATROL, CHASE, ATTACK, TAKE_COVER }
 
@@ -33,6 +38,9 @@ const FIRE_RANGE := 700.0
 const AIM_TOLERANCE := 0.15
 # LOSE_TIME counted in whole decision ticks, so the switch tick does not depend on float rounding.
 const LOSE_DECISIONS := 20           # = LOSE_TIME / DECISION_TICK
+# Brief R5 item 2: blocked = move_dir non-zero and moved less than BLOCK_DIST over the last BLOCK_WINDOW.
+const BLOCK_DIST := 2.0
+const BLOCK_WINDOW := 0.5
 
 ## Read-only views for the debug draw and tests (brief R2 item 8). Writing them is an error.
 var state: State:
@@ -68,10 +76,12 @@ var _seen_once := false
 var _last_seen_pos := Vector2.ZERO
 var _cover = null                    # chosen cover node (stage < 2), or null
 var _cover_point := Vector2.ZERO
-var _detour := false                 # steering to the wall's end before the cover point (R2 item 5)
+var _detour := false                 # steering to a wall's end first (TAKE_COVER: R2 item 5; CHASE: R5 item 2)
 var _detour_point := Vector2.ZERO
 var _wp := Vector2.ZERO              # PATROL waypoint (today's wander)
 var _wp_left := 0.0
+var _clock := 0.0                    # game time summed from the physics delta passed to tick()
+var _trail := []                     # [time, position] once per tick(); the oldest is the newest >= BLOCK_WINDOW old
 
 
 func _init(owner_tank) -> void:
@@ -80,6 +90,10 @@ func _init(owner_tank) -> void:
 
 ## Called by enemy.gd _think() after the guard, every physics tick.
 func tick(delta: float) -> void:
+	_clock += delta
+	_trail.append([_clock, tank.global_position])
+	while _trail.size() >= 2 and _clock - _trail[1][0] >= BLOCK_WINDOW - DECISION_EPS:
+		_trail.pop_front()
 	_acc += delta
 	while _acc >= DECISION_TICK - DECISION_EPS:
 		_acc -= DECISION_TICK
@@ -116,11 +130,28 @@ func _decide() -> void:
 		next = State.CHASE
 	else:
 		next = State.PATROL
+	var prev := _state
 	_state = next
-	if _state == State.TAKE_COVER:
-		_plan_cover_path(me)
-	else:
-		_detour = false
+	# Brief R5 item 2 (rule R11). Blocked is read on the decision tick, like the rest of perception.
+	var blocked := _is_blocked()
+	match _state:
+		State.TAKE_COVER:
+			_plan_cover_path(me)
+		State.CHASE:
+			if prev != State.CHASE:
+				_detour = false
+			# A blocked tank in CHASE takes the R2 item 5 detour around the wall that blocks it.
+			if blocked:
+				var wall = _blocking_wall(me, _last_seen_pos)
+				if wall != null:
+					_set_detour(wall, me)
+		State.PATROL:
+			_detour = false
+			# A blocked tank in PATROL picks a new waypoint (on the next _wander, same seeded RNG).
+			if blocked:
+				_wp_left = 0.0
+		_:
+			_detour = false
 
 
 ## Nearest cover with stage < 2 to the tank; the point on its far side from YunqiZ (brief §4.1).
@@ -140,21 +171,51 @@ func _pick_cover(me: Vector2, tp: Vector2) -> void:
 
 
 ## Brief R2 item 5: if the straight line to the cover point runs into the chosen wall, steer first to
-## the nearer end of the wall, DETOUR_PAST_END px past the end along its long axis.
+## the nearer end of the wall, DETOUR_PAST_END px past the end along its long axis (_set_detour).
 func _plan_cover_path(me: Vector2) -> void:
 	_detour = false
 	var q := PhysicsRayQueryParameters2D.create(me, _cover_point, 1, [tank.get_rid()])
 	var hit: Dictionary = tank.get_world_2d().direct_space_state.intersect_ray(q)
 	if hit.is_empty() or hit.collider != _cover:
 		return
-	var size: Vector2 = _cover.shape.shape.size
+	_set_detour(_cover, me)
+
+
+## The detour point of brief R2 item 5: the nearer end of `wall`, DETOUR_PAST_END px past the end along
+## its long axis. Used by TAKE_COVER (R2 item 5) and by a blocked CHASE (R5 item 2).
+func _set_detour(wall, me: Vector2) -> void:
+	var size: Vector2 = wall.shape.shape.size
 	var axis := Vector2.RIGHT if size.x >= size.y else Vector2.DOWN
-	axis = axis.rotated(_cover.global_rotation)
+	axis = axis.rotated(wall.global_rotation)
 	var half_len := maxf(size.x, size.y) * 0.5
-	var cp: Vector2 = _cover.global_position
+	var cp: Vector2 = wall.global_position
 	var side := 1.0 if (me - cp).dot(axis) >= 0.0 else -1.0
 	_detour_point = cp + axis * side * (half_len + DETOUR_PAST_END)
 	_detour = true
+
+
+## Brief R5 item 2: move_dir is non-zero and the tank moved less than BLOCK_DIST over the last
+## BLOCK_WINDOW of game time.
+func _is_blocked() -> bool:
+	if tank.move_dir == Vector2.ZERO or _trail.is_empty():
+		return false
+	if _clock - _trail[0][0] < BLOCK_WINDOW - DECISION_EPS:
+		return false
+	return tank.global_position.distance_to(_trail[0][1]) < BLOCK_DIST
+
+
+## The standing wall that blocks the tank: the cover it pressed against on its last move (read from the
+## tank's own slide collisions), else the first cover on a ray toward `goal`. null if neither is a cover.
+func _blocking_wall(me: Vector2, goal: Vector2):
+	for i in tank.get_slide_collision_count():
+		var c = tank.get_slide_collision(i).get_collider()
+		if c != null and c.is_in_group("covers") and c.stage < 2:
+			return c
+	var q := PhysicsRayQueryParameters2D.create(me, goal, 1, [tank.get_rid()])
+	var hit: Dictionary = tank.get_world_2d().direct_space_state.intersect_ray(q)
+	if not hit.is_empty() and hit.collider != null and hit.collider.is_in_group("covers") and hit.collider.stage < 2:
+		return hit.collider
+	return null
 
 
 # ---------------------------------------------------------------- behaviour (every physics tick)
@@ -169,9 +230,15 @@ func _act(delta: float) -> void:
 			if tank.move_dir != Vector2.ZERO:
 				_turn_to(tank.move_dir.angle(), delta)
 		State.CHASE:
-			# Drive to the last seen position; stop there (R2 item 6).
-			var to := _last_seen_pos - me
-			tank.move_dir = to.normalized() if to.length() > WP_REACHED else Vector2.ZERO
+			# Drive to the last seen position; stop there (R2 item 6). After a block, first to the
+			# detour point past the wall's end (R5 item 2), then on.
+			if _detour and me.distance_to(_detour_point) <= ARRIVE_DIST:
+				_detour = false
+			if _detour:
+				tank.move_dir = (_detour_point - me).normalized()
+			else:
+				var to := _last_seen_pos - me
+				tank.move_dir = to.normalized() if to.length() > WP_REACHED else Vector2.ZERO
 			_aim_at(tp if _sees else _last_seen_pos, delta)
 			_fire_rule()
 		State.ATTACK:

@@ -14,3 +14,7 @@ PASS  R8(c) same seed: positions within 0.01 px at tick 600 | expected <= 0.01, 
 INFO  R8 seed 9108 vs 9208: 253 mismatched state ticks, max deviation 314.851 px, final 314.164 px
 PASS  R8(d) different seed: the runs differ (a state mismatch or a final position > 0.01 px apart) | expected a difference, got 253 mismatches and final deviation 314.164337 px
 RESULT: 7 passed, 0 failed
+WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
