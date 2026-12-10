@@ -14,6 +14,20 @@ cd walker-TANK
 bash scripts/import-teach.sh
 ```
 
+**Tell the scripts where Godot is.** `scripts/run-test.sh` and `scripts/import-teach.sh` find Godot through the environment variable `GODOT`; if it is not set, they use the path on the author's machine (`/d/CSYE7270/...`), which will not exist on yours. Set it once per terminal, before the commands above, to your own Godot 4.7.2 console executable:
+
+```bash
+export GODOT="/c/path/to/Godot_v4.7.2-stable_win64_console.exe"   # change to your own path
+```
+
+**Open the starter in the editor.** Open `teach/starter/project.godot` with Godot 4.7.2 (in the Project Manager: Import, then choose that file), and find the files you will change under `scripts/`.
+
+| Exercise | File you edit | Function you write |
+|---|---|---|
+| E1 | `teach/starter/scripts/enemy_teach.gd` | `can_see()` |
+| E2 | `teach/starter/scripts/e2_choose_state.gd` | `choose_state()` |
+| E3 | `teach/starter/scripts/e3_cover_point.gd` | `cover_point()` |
+
 The first time you run the starter, the checks FAIL. That is expected: the three functions are empty, and your job is to fill them in.
 
 ## 3. Theory
@@ -44,6 +58,8 @@ Three steps: first learn to *see* (`can_see()` in E1), then learn to *decide* (`
 
 ## 5. E1: distance first, then the ray
 
+Write this function in `teach/starter/scripts/enemy_teach.gd`.
+
 **Goal (LO1):** write `can_see()`, which decides whether the enemy tank can see YunqiZ.
 
 Checking distance first has a reason: comparing a distance costs almost nothing, while a ray has to search the scene, so you skip it whenever you can. If the distance passes, cast a ray and look at the first thing it hits. Only if that is YunqiZ do you return `true`; if a wall is in the way, return `false`.
@@ -61,6 +77,8 @@ The three failure messages match three situations. Open ground at 200 px should 
 
 ## 6. E2: priority and hysteresis
 
+Write this function in `teach/starter/scripts/e2_choose_state.gd`.
+
 **Goal (LO2):** write `choose_state()`, which returns a state by priority, with hysteresis.
 
 The priority, from the top: `TAKE_COVER` → `ATTACK` → `CHASE` → `PATROL`. Why should a hurt tank run first? At 40 % health or less, standing still and firing is suicide; get behind a wall first, because only a tank that survives can keep fighting.
@@ -72,6 +90,8 @@ GODOT_PROJECT=teach/starter bash scripts/run-test.sh check_e2_choose_state.gd 60
 ```
 
 ## 7. E3: where the cover point is
+
+Write this function in `teach/starter/scripts/e3_cover_point.gd`.
 
 **Goal (LO3):** write `cover_point()`, which finds the nearest wall that is not broken and computes the point on its side facing away from the player.
 
@@ -119,13 +139,15 @@ FAIL  hurt (30 %) and seeing YunqiZ at 250 px: TAKE_COVER
 
 The first line tells you which situation failed: hurt to 30 %, able to see YunqiZ, 250 px away, expected `TAKE_COVER`. The second line tells you where to fix it: `TAKE_COVER` has to come before `ATTACK` in the priority order. Reading these two lines is much faster than staring at the code and guessing.
 
+When you have changed the code, run the same command again: if the output says `RESULT: PASS`, you have done it right.
+
 ## 10. Challenge
 
 Change the physics rate to 45 Hz and compare the state switch times of `acc -= 0.1` and `acc = 0`. Write a short explanation: why the first keeps a 0.1 s decision rhythm and the second falls further and further behind.
 
 ```bash
 # open the challenge scene in the editor (it sets physics to 45 ticks per second itself)
-godot --path teach/solution res://scenes/challenge_clock.tscn
+"$GODOT" --path teach/solution res://scenes/challenge_clock.tscn
 ```
 
 ## 11. Seeing it in the real game
