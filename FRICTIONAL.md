@@ -604,3 +604,10 @@ How the design went, in order. **Retrospective note:** this log was put together
 - I wrote R4: cost by wall time between physics frames, judged on a worst case (all 12 engaged, YunqiZ kept alive), 3000 ticks. Session 10 rewrote `tests/cost_ai.gd`.
 - My three fresh-process runs (i7-12700H, Godot 4.7.2, game and editor closed): (b−a)/12 = 0.0143, 0.0145, 0.0143 ms per enemy per tick; AI alone (b−c)/12 = 0.0083–0.0087 ms. Budget 0.05 ms: PASS all three, worst case reached on every tick.
 - Surprise the agent pointed out: the mixed case costs more per tick than the "worst case" (0.216–0.256 vs 0.175–0.178 ms), because moving tanks and YunqiZ's death and respawn cost more than standing tanks casting rays. So (b) is the worst case for the AI's own work, not for the whole tick. The mixed case is also within budget ((d−a)/12 = 0.0177–0.0210 ms).
+
+### 2026-12-10 — my playtest found a bug no test covered (R5, R11, session 11)
+
+- **Observation (mine, with F3 on, in the yard):** an enemy tank got stuck going around a wall and ended pressed against its end (screenshot taken). I wrote R5: only TAKE_COVER had a path around walls; CHASE and PATROL steer straight.
+- **Test first:** session 11 wrote `test_ai_r11_unstick.gd`. On the unfixed code it fails R11 in all four cases: blocked 5.12 s (CHASE) and 2.95 s (PATROL), limit 1.0 s. The agent's own failure log was overwritten by its later run, so I stashed the fix and reproduced the failure myself: `logs/r11_before_fix_60fps.log`, committed before the fix.
+- **Cause, confirmed:** the line-of-sight ray cleared the wall's corner by 1 px, so the tank saw YunqiZ and chased, but its 16.6 px body hit the corner. A thin ray is not a tank-wide path check. The fix uses the slide collision to find the blocking wall, then the R2 item 5 detour; PATROL picks a new waypoint.
+- **After:** longest blocked run 0.03 s (CHASE), 0.10 s (PATROL) at 30, 60 and 144; every other AI test and the baseline unchanged. Still to do: look at it again in play with F3.
