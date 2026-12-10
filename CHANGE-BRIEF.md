@@ -201,3 +201,9 @@ I checked the agent's main finding myself: `logs/game_test_anim_states_30fps.log
 
 1. **Method.** `Performance.TIME_PHYSICS_PROCESS` read 0 on every tick: the monitors update about once per second, and an unpaced headless run did 300 ticks in 0.07 s ("Engine fps 1" in `logs/cost_ai_run2.log`). The cost is therefore the wall time between consecutive `physics_frame` signals (`Time.get_ticks_usec()`), unpaced, which is the whole tick's CPU time.
 2. **Worst case.** The first run measured a mixed case: 9 of 12 enemies in `PATROL` (no ray) and YunqiZ dead after 208 ticks, so the AI ran on only 208 of 300. The budget is checked on the worst case: all 12 enemies in the open within 420 px of YunqiZ so each is in `CHASE` or `ATTACK` and casting rays, YunqiZ kept alive by a labelled setup write. The mixed case is reported beside it. 3000 measured ticks per condition instead of 300, because 300 ticks take under 0.1 s and the per-enemy difference is near the noise.
+
+### R5 — 2026-12-10, from my own playtest (human observation)
+
+1. **Observation.** In play with the debug view on (F3), in `scenes/ai_cover_yard.tscn`, an enemy tank got stuck going around a wall and ended pressed against the wall's end. Only `TAKE_COVER` has a path around a wall (R2 item 5); `CHASE` and `PATROL` steer straight at their target, so a wall in between holds the tank against it. No test covered this.
+2. **Rule R11 (blocked).** A tank is *blocked* when its `move_dir` is non-zero and it moved less than 2 px over the last 0.5 s. A blocked tank in `CHASE` uses the same detour as R2 item 5 (to the nearer end of the blocking wall, 56 px past it, then on); a blocked tank in `PATROL` picks a new waypoint. R11: in either scenario, no tank stays blocked for more than 1.0 s.
+3. **Order.** A test of R11 is written first and must fail on the current code, recording the failure; only then is `enemy_fsm.gd` changed.
