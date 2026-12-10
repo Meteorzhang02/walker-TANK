@@ -1,0 +1,128 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0
+INFO  R11 yard CHASE: k=0 PATROL pos=(637.3, 200.0) move=(0.00, 0.00) ahead=false sees=true dist=352.0 blocked=false
+INFO  R11 yard CHASE: k=15 CHASE pos=(637.3, 211.7) move=(0.00, 1.00) ahead=false sees=true dist=340.3 blocked=false
+INFO  R11 yard CHASE: k=30 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=false
+INFO  R11 yard CHASE: k=45 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=false
+INFO  R11 yard CHASE: k=60 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=75 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=90 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=105 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=120 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=135 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=150 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=165 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=180 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=195 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=210 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=225 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=240 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=255 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=270 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=285 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=300 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=315 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=330 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+INFO  R11 yard CHASE: k=345 CHASE pos=(637.3, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=329.6 blocked=true
+PASS  R11 yard CHASE: sampler: one sample per physics tick, k = 0..359 | first k=0 last k=359
+PASS  R11 yard CHASE: precondition: YunqiZ alive on every tick
+PASS  R11 yard CHASE: precondition: in CHASE with a wall ahead of e0 (between e0 and where it steers) | expected a tick in CHASE with a cover overlapping e0's circle 4 px along move_dir, none
+PASS  R11 yard CHASE: precondition: e0 entered CHASE | expected CHASE, none
+FAIL  R11 yard CHASE: R11 enemy 0 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 307 ticks (5.12 s) from k=53 to k=359, e0 state CHASE at start, pos (637.3, 222.4)
+INFO  R11 yard PATROL: k=0 PATROL pos=(818.6, 205.0) move=(0.00, 0.00) ahead=false sees=false dist=781.7 blocked=false
+INFO  R11 yard PATROL: k=15 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=false
+INFO  R11 yard PATROL: k=30 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=false
+INFO  R11 yard PATROL: k=45 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=60 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=75 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=90 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=105 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=120 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=135 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=150 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=165 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=180 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=195 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=210 PATROL pos=(818.6, 222.4) move=(0.00, 1.00) ahead=true sees=true dist=772.8 blocked=true
+INFO  R11 yard PATROL: k=225 PATROL pos=(812.4, 222.3) move=(-0.76, 0.65) ahead=true sees=true dist=767.5 blocked=false
+INFO  R11 yard PATROL: k=240 PATROL pos=(798.9, 223.0) move=(-0.74, 0.67) ahead=true sees=true dist=755.5 blocked=false
+INFO  R11 yard PATROL: k=255 PATROL pos=(785.2, 233.3) move=(-0.74, 0.67) ahead=false sees=true dist=738.5 blocked=false
+INFO  R11 yard PATROL: k=270 PATROL pos=(772.2, 245.0) move=(-0.74, 0.67) ahead=false sees=true dist=721.4 blocked=false
+INFO  R11 yard PATROL: k=285 PATROL pos=(759.3, 256.8) move=(-0.74, 0.67) ahead=false sees=true dist=704.2 blocked=false
+INFO  R11 yard PATROL: k=300 PATROL pos=(746.3, 268.5) move=(-0.74, 0.67) ahead=false sees=true dist=687.1 blocked=false
+INFO  R11 yard PATROL: k=315 PATROL pos=(733.3, 280.3) move=(-0.74, 0.67) ahead=false sees=true dist=670.1 blocked=false
+INFO  R11 yard PATROL: k=330 PATROL pos=(720.4, 292.0) move=(-0.74, 0.67) ahead=false sees=true dist=653.0 blocked=false
+INFO  R11 yard PATROL: k=345 PATROL pos=(707.4, 303.8) move=(-0.74, 0.67) ahead=false sees=true dist=636.0 blocked=false
+PASS  R11 yard PATROL: sampler: one sample per physics tick, k = 0..359 | first k=0 last k=359
+PASS  R11 yard PATROL: precondition: YunqiZ alive on every tick
+PASS  R11 yard PATROL: precondition: in PATROL with a wall ahead of e0 (between e0 and where it steers) | expected a tick in PATROL with a cover overlapping e0's circle 4 px along move_dir, none
+PASS  R11 yard PATROL: precondition: e0 in PATROL on every tick (YunqiZ unseen) | expected PATROL throughout, got []
+FAIL  R11 yard PATROL: R11 enemy 0 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 177 ticks (2.95 s) from k=44 to k=220, e0 state PATROL at start, pos (816.8, 222.3)
+INFO  R11 level CHASE: k=0 PATROL pos=(522.7, 320.0) move=(0.00, 0.00) ahead=false sees=false dist=350.0 blocked=false
+INFO  R11 level CHASE: k=15 CHASE pos=(522.7, 331.7) move=(0.00, 1.00) ahead=false sees=true dist=338.3 blocked=false
+INFO  R11 level CHASE: k=30 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=false
+INFO  R11 level CHASE: k=45 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=false
+INFO  R11 level CHASE: k=60 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=75 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=90 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=105 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=120 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=135 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=150 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=165 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=180 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=195 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=210 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=225 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=240 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=255 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=270 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=285 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=300 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=315 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=330 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+INFO  R11 level CHASE: k=345 CHASE pos=(522.7, 342.4) move=(0.00, 1.00) ahead=true sees=true dist=327.6 blocked=true
+PASS  R11 level CHASE: sampler: one sample per physics tick, k = 0..359 | first k=0 last k=359
+PASS  R11 level CHASE: precondition: YunqiZ alive on every tick
+PASS  R11 level CHASE: precondition: in CHASE with a wall ahead of e0 (between e0 and where it steers) | expected a tick in CHASE with a cover overlapping e0's circle 4 px along move_dir, none
+PASS  R11 level CHASE: precondition: e0 entered CHASE | expected CHASE, none
+FAIL  R11 level CHASE: R11 enemy 0 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 307 ticks (5.12 s) from k=53 to k=359, e0 state CHASE at start, pos (522.7, 342.4)
+PASS  R11 level CHASE: R11 enemy 1 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 0 ticks (0.00 s)
+PASS  R11 level CHASE: R11 enemy 2 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 0 ticks (0.00 s)
+INFO  R11 level PATROL: k=0 PATROL pos=(818.6, 185.0) move=(0.00, 0.00) ahead=false sees=false dist=792.2 blocked=false
+INFO  R11 level PATROL: k=15 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=false
+INFO  R11 level PATROL: k=30 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=false
+INFO  R11 level PATROL: k=45 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=60 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=75 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=90 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=105 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=120 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=135 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=150 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=165 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=180 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=195 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=210 PATROL pos=(818.6, 202.4) move=(0.00, 1.00) ahead=true sees=false dist=783.0 blocked=true
+INFO  R11 level PATROL: k=225 PATROL pos=(812.6, 202.3) move=(-0.73, 0.68) ahead=true sees=false dist=777.9 blocked=false
+INFO  R11 level PATROL: k=240 PATROL pos=(799.9, 202.3) move=(-0.72, 0.69) ahead=true sees=false dist=767.1 blocked=false
+INFO  R11 level PATROL: k=255 PATROL pos=(787.4, 202.3) move=(-0.71, 0.71) ahead=true sees=false dist=756.6 blocked=false
+INFO  R11 level PATROL: k=270 PATROL pos=(773.9, 205.5) move=(-0.69, 0.72) ahead=true sees=false dist=743.6 blocked=false
+INFO  R11 level PATROL: k=285 PATROL pos=(761.7, 217.9) move=(-0.69, 0.72) ahead=false sees=false dist=726.5 blocked=false
+INFO  R11 level PATROL: k=300 PATROL pos=(749.6, 230.6) move=(-0.69, 0.72) ahead=false sees=false dist=709.5 blocked=false
+INFO  R11 level PATROL: k=315 PATROL pos=(737.5, 243.3) move=(-0.69, 0.72) ahead=false sees=false dist=692.6 blocked=false
+INFO  R11 level PATROL: k=330 PATROL pos=(725.5, 255.9) move=(-0.69, 0.72) ahead=false sees=false dist=675.6 blocked=false
+INFO  R11 level PATROL: k=345 PATROL pos=(713.4, 268.6) move=(-0.69, 0.72) ahead=false sees=false dist=658.7 blocked=false
+PASS  R11 level PATROL: sampler: one sample per physics tick, k = 0..359 | first k=0 last k=359
+PASS  R11 level PATROL: precondition: YunqiZ alive on every tick
+PASS  R11 level PATROL: precondition: in PATROL with a wall ahead of e0 (between e0 and where it steers) | expected a tick in PATROL with a cover overlapping e0's circle 4 px along move_dir, none
+PASS  R11 level PATROL: precondition: e0 in PATROL on every tick (YunqiZ unseen) | expected PATROL throughout, got []
+FAIL  R11 level PATROL: R11 enemy 0 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 177 ticks (2.95 s) from k=44 to k=220, e0 state PATROL at start, pos (816.9, 202.3)
+PASS  R11 level PATROL: R11 enemy 1 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 0 ticks (0.00 s)
+PASS  R11 level PATROL: R11 enemy 2 never blocked for more than 1.0 s | expected a longest blocked run <= 60 ticks, got 0 ticks (0.00 s)
+RESULT: 20 passed, 4 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

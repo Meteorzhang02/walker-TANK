@@ -1,0 +1,26 @@
+Read CLAUDE.md first. CHANGE-BRIEF.md with revisions R1-R5 is the
+contract. R5 comes from my own playtest. I am not watching: work alone,
+and stop rather than guess.
+
+Step 1, test first. Write tests/test_ai_r11_unstick.gd: in
+scenes/ai_cover_yard.tscn and in scenes/main.tscn, set up cases where a
+wall lies between an enemy and where it is steering (a CHASE toward
+YunqiZ's last seen position behind a wall end, and a PATROL waypoint
+behind a wall), and record, every tick, whether each enemy is blocked as
+R5 item 2 defines it. Assert R11: no enemy blocked for more than 1.0 s.
+Same test rules as before (real loop, ai_seed, input only after setup,
+"# SETUP:" labels, no forbidden calls).
+Run it at 60 on the CURRENT code, before any change to enemy_fsm.gd.
+It must FAIL on the R11 assertion. Save nothing else; I will see the log.
+If it passes on the current code, STOP: do not change enemy_fsm.gd;
+report that the playtest observation was not reproduced and what you
+tried.
+
+Step 2, only if step 1 failed: change scripts/ai/enemy_fsm.gd as R5
+item 2 says, and nothing else. Then run test_ai_r11_unstick at 30, 60
+and 144, every other AI test at 60, and the baseline. Expected: all
+pass, BASELINE 0 of 21 differ.
+
+Run each allowed command exactly as listed. If one is denied, say so and
+show no output. Report: the step 1 failure lines (copy them exactly),
+what you changed in step 2, and every RESULT line. Do not commit.
