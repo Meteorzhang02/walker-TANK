@@ -611,3 +611,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - **Test first:** session 11 wrote `test_ai_r11_unstick.gd`. On the unfixed code it fails R11 in all four cases: blocked 5.12 s (CHASE) and 2.95 s (PATROL), limit 1.0 s. The agent's own failure log was overwritten by its later run, so I stashed the fix and reproduced the failure myself: `logs/r11_before_fix_60fps.log`, committed before the fix.
 - **Cause, confirmed:** the line-of-sight ray cleared the wall's corner by 1 px, so the tank saw YunqiZ and chased, but its 16.6 px body hit the corner. A thin ray is not a tank-wide path check. The fix uses the slide collision to find the blocking wall, then the R2 item 5 detour; PATROL picks a new waypoint.
 - **After:** longest blocked run 0.03 s (CHASE), 0.10 s (PATROL) at 30, 60 and 144; every other AI test and the baseline unchanged. Still to do: look at it again in play with F3.
+
+### 2026-12-10 — session 12 (teaching projects): my E1 trap does not exist in Godot 4.7.2
+
+- Session 12 built `teach/starter/` and `teach/solution/` overnight. My runs: solution 3/3 PASS, starter 3/3 FAIL on an assertion with its teaching message, 0 script errors; the three checks are byte-identical; `diff` shows only `enemy_teach.gd`, `e2_choose_state.gd`, `e3_cover_point.gd` differ.
+- The agent reported that E1 cannot catch the mistake it was designed for. I checked it myself: with `[get_rid()]` removed from the solution's ray query, E1 still passes. A Godot 4.7.2 ray ignores the body it starts inside (`hit_from_inside` is false by default), so the tank never hits itself.
+- So my predicted learner challenge §8 item 1 and failure case F1 are wrong for this engine — found before any learner tried it. E1 has to be redesigned around mistakes that do happen.
