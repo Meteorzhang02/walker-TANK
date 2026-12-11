@@ -1,0 +1,42 @@
+subtype: success
+num_turns: 56
+I replaced the F.E.A.R. source on screen, updated SOURCES.md and FACTCHECK.md, re-exported the film, ran every gate again and watched the new master. All gates pass, and the only visible change is the B04 source card.
+
+**New master:** `D:/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm/exports/landscape/walker-tank-a9-fsm.mp4`
+- **Length:** 449.93 s (7:30), 3840×2160, 30 fps, 13,497 frames, 114,098,424 bytes
+- **SHA-256:** `3f869e03dabe526197721384733152f98ec5ee3224fa6102c6db3844fc9bd0ea` (it matches `walker-tank-a9-fsm.verified.json`, status `ready`)
+- **Previous master** (`8fe1924a…`) is in `_superseded/` as `walker-tank-a9-fsm-final2-bb15755-8fe1924a.mp4`, along with its `.verified.json`, the old B04 render and the old `scenes.py`.
+
+**The fix:**
+- The B04 card now shows the GDC Vault page and the UW–Madison mirror instead of the dead MIT link. The citation text is unchanged.
+- I checked both links before using them. Both load, and the mirror PDF contains both quotes the film relies on, word for word. The MIT link still returns 404.
+- The mirror URL is too long for one line at the card's original text size, so the two URLs are slightly smaller than the citation, one per line. I added "GDC Vault and a mirror:" to the second line so viewers know which link is which, and moved the card a little lower so it clears the "UseSmartObject" label.
+- B05 uses the same card layout as B04, so I left that shared layout alone and changed only B04.
+
+**Gate results:**
+
+| Check | Result |
+|---|---|
+| `art run`: gates L, A, W, B | PASS (B: 0 errors, 0 warnings) |
+| Gate V | PASS, 66 frames, 0 BLOCKER, 0 MAJOR |
+| `art final`: Gate T | PASS, export exit 0 |
+| Full decode | no errors |
+| Loudness | −24.8 LUFS, LRA 6.0 LU (unchanged) |
+| `godot-waikthrough --check` | PASS |
+| `factcheck_check` | clean (37 rows, 0 uncovered beats) |
+| `bookend_check` | PASS |
+| Whisper | no "Bear", "Liam" or "Nik" |
+| Memory during export | lowest free RAM 1.59 GB |
+
+**Proof nothing else changed:**
+- Only `manim/B04.mp4` differs among the export's inputs.
+- The audio is bit-identical to the previous master.
+- In a frame-by-frame comparison, the changed frames are B04 plus about 3 s of invisible encoder carry-over into B05, which ends at the next keyframe.
+
+**Watching:** I looked at B04 in full 4K, B04 once per second, and the whole film every 5 seconds. The new card is readable from 0.4 s into B04 until the beat ends.
+
+**Decisions recorded in BUILD-LOG.md:**
+- The film still shows revision **bb15755**. walker-TANK's latest commit is now `ee696c9` (the commit that added this fix prompt), but the film documents bb15755.
+- The memory monitor from the first build didn't work on this machine, so I replaced it with one that does; it logs to the same file.
+
+Nothing was committed or pushed, and I wrote only inside `youtube/walker-tank-a9-fsm/`. `git status` also lists untracked `prompts/a9/film-fix-1.jsonl` and `film-session-result.txt`, which I didn't create.

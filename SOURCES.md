@@ -1,5 +1,47 @@
 # SOURCES — walker-TANK
 
+## Assignment 9 — enemy-tank state machine and teaching package
+
+**Starting point:** my own walker-TANK game at tag `a8` (`13f70c2`).
+
+### Sources cited about commercial games (film, Explain)
+
+- Jeff Orkin, "Three States and a Plan: The A.I. of F.E.A.R.", Game Developers Conference 2006. GDC Vault: https://gdcvault.com/play/1013394/Three-States-and-a-Plan ; paper mirror: https://pages.cs.wisc.edu/~dyer/cs540/handouts/gdc2006_orkin_jeff_fear.pdf (the original alumni.media.mit.edu address now returns 404; the film's agent checked the quotes through the Internet Archive).
+- Jamey Pittman, "The Pac-Man Dossier", https://pacman.holenet.info — the ghosts' chase / scatter / frightened modes and the chase/scatter timer.
+- Nothing else in the film or tutorial claims how a commercial game works.
+
+### Assets
+
+- `teach/starter/` and `teach/solution/` use greybox shapes drawn in code only; no game art, no third-party assets. `teach/` is MIT-licensed (`teach/LICENSE`).
+- The film uses captures of my own game and drawings made by the toolkit, labelled "drawing · no art from the game" for the F.E.A.R. and Pac-Man pictures.
+
+### Tools
+
+- Godot 4.7.2 stable (official), Forward+.
+- Claude Code (Anthropic), through my Northeastern access, run with `claude -p` and listed tools; every prompt and result is in `prompts/a9/`.
+- Claude chat (Anthropic), for planning, prompts, translation and drafts.
+- Brutalist toolkit (course-provided): `godot-walkthrough` workflow with the `walker` modifier; local Kokoro voice. No paid service.
+
+### What AI contributed
+
+- **Claude Code:** the FSM (`scripts/ai/enemy_fsm.gd`), the `enemy.gd` / `main.gd` changes, the debug view, the yard scene, every test and the cost script, the teaching projects and their checks, and the film (sessions 1–13 and the film runs; each session's prompt, result and denials are in `prompts/a9/`).
+- **Claude chat:** the first draft of the brief's implementation specification, revisions R1–R6 from my decisions and the agents' findings, every prompt, `scripts/run-baseline.sh`, `scripts/mutate_ai.sh`, `scripts/import-teach.sh`, the drafts of `teach/DEBUGGING.md`, `teach/REPORT.md`, `TEST-REPORT.md`, this file and the README section, and the English translation of my Chinese.
+
+### What I personally did
+
+- Chose the technique and the learner; decided the exercise designs and the E1 redesign (R6, from options Claude chat proposed).
+- Wrote the learner, objectives, exercise plan and predicted challenges, and the tutorial's prose, in Chinese. **Disclosure:** the first draft of the brief's learner, objectives, exercise plan and predicted challenges came from another AI assistant working from Claude chat's hints; I revised it in Chinese (including the E2 hysteresis design) and Claude chat translated it. The tutorial prose I wrote in Chinese from a fact sheet Claude chat compiled; Claude chat translated it and inserted the commands, diagrams, the code comment and the log excerpt.
+- **Edits adopted from Claude chat for the tutorial:** the English translation; the `export GODOT` command, the editor-opening step, the file table and the `"$GODOT"` Challenge command after my walkthrough (wording mine, translated); the terminal-output example for the Challenge.
+- Ran every check myself after each agent session (baseline, AI tests, exercise checks, cost repeats, mutation script) and recorded the results.
+- Played both scenarios with F3; found the stuck-tank bug (R5/R11) and rechecked it after the fix.
+- Followed the tutorial from a fresh clone, found the five problems, and re-walked the Challenge.
+- Caught and recorded the agents' mistakes and denials (`FRICTIONAL.md`), including a claimed command run that was denied.
+- Watched the final film.
+
+### Collaborators
+
+None. No tryout took place.
+
 ## Assignment 6 — particle effects
 
 **Starting point:** my own walker-TANK at tag a5 (`b4fe9d8`).

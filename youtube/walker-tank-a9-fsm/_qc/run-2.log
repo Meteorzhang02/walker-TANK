@@ -1,0 +1,42 @@
+[run] skip B02_FourStates — B02 already filled
+[run] skip B03_PerceiveDecide — B03 already filled
+[run] skip B04_Fear — B04 already filled
+[run] skip B05_PacMan — B05 already filled
+[run] skip BOUT_Title — BOUT already filled
+[run] nothing to render — recompiling only
+[run] GATE L — beat-mix lint
+[beat-lint] clean — beat mix OK (beat_sheet.json)
+[run] GATE SHAPE — finance chart-shape enforcement
+[gate-shape] skip — not a finance reel (beat_sheet.json)
+[remotion] B00: filled already (skip)
+[remotion] B01: filled already (skip)
+[remotion] B06: filled already (skip)
+[remotion] B19: filled already (skip)
+[remotion] B28: filled already (skip)
+[remotion] B29: filled already (skip)
+[remotion] B30: filled already (skip)
+[remotion] BHTF: filled already (skip)
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut
+[art] compiled B07  VIDEO    13.8s  ← B07.mp4
+[art] compiled B13  VIDEO    12.9s  ← B13.mp4
+[art] compiled B14  VIDEO    12.2s  ← B14.mp4
+[art] compiled B16  VIDEO    10.4s  ← B16.mp4
+[art] compiled B18  VIDEO    11.0s  ← B18.mp4
+[art] compiled B20  VIDEO    10.3s  ← B20.mp4
+[art] compiled B22  VIDEO    12.0s  ← B22.mp4
+[art] compiled B24  VIDEO    21.3s  ← B24.mp4
+[art] compiled B25  VIDEO    14.0s  ← B25.mp4
+[art] compiled B26  VIDEO     7.7s  ← B26.mp4
+[art] compiled B27  VIDEO    17.3s  ← B27.mp4
+[art] motion histogram: video:20  remotion:8  graphic:5
+[art] SKIN LINT: BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro
+[art] build stamp → beat_sheet.json (33/33 filled)
+[art] QC contact sheet → D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\qc-sheet.png
+[art] wrote D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\walker-tank-a9-fsm-slate.mp4  (451.4s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 33/33 filled — B00:VIDEO B01:VIDEO B02:MANIM B03:MANIM B04:MANIM B05:MANIM B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO B18:VIDEO B19:VIDEO B20:VIDEO B21:VIDEO B22:VIDEO B23:VIDEO B24:VIDEO B25:VIDEO B26:VIDEO B27:VIDEO B28:VIDEO B29:VIDEO B30:VIDEO BHTF:VIDEO BOUT:MANIM
+[run] GATE V — frame-level visual QC on the compiled reel
+[gate-v] frames=66 BLOCKER=0 MAJOR=0 → D:/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm\_qc\REPORT.md
+[run] done → /d/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm  (QC gates: on)
+[run] REVIEW built; no final exported. Use ./art final <reel> for a verified master.
+[run] any remaining slates are YOUR slots — see /d/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm/SHOTLIST.md
+exit=0

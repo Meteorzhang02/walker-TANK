@@ -1,0 +1,433 @@
+{
+ "B14": {
+  "panel": "SOURCE EXCERPT · scripts/ai/enemy_fsm.gd · lines 120–132 · revision bb15755",
+  "steps": [
+   [
+    null,
+    [
+     0
+    ]
+   ],
+   [
+    "Hurt, with",
+    [
+     3,
+     4
+    ]
+   ],
+   [
+    "Seen, and in",
+    [
+     5,
+     6
+    ]
+   ],
+   [
+    "Seen, or lost",
+    [
+     9,
+     10
+    ]
+   ],
+   [
+    "Otherwise",
+    [
+     11,
+     12
+    ]
+   ]
+  ],
+  "frames": 367
+ },
+ "B16": {
+  "panel": "SOURCE EXCERPT · scripts/ai/enemy_fsm.gd · lines 21–24, 112–113, 121 · revision bb15755",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "enters attack",
+    [
+     0
+    ]
+   ],
+   [
+    "leaves only",
+    [
+     1,
+     8
+    ]
+   ],
+   [
+    "Sight works",
+    [
+     2,
+     3,
+     6
+    ]
+   ]
+  ],
+  "frames": 312
+ },
+ "B18": {
+  "panel": "SOURCE EXCERPT · scripts/ai/enemy_fsm.gd · lines 92–101 · revision bb15755",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "add the physics",
+    [
+     5
+    ]
+   ],
+   [
+    "while a tenth",
+    [
+     6
+    ]
+   ],
+   [
+    "subtract it",
+    [
+     7
+    ]
+   ],
+   [
+    "and decide",
+    [
+     8
+    ]
+   ],
+   [
+    "Subtracting keeps",
+    [
+     7
+    ]
+   ]
+  ],
+  "frames": 329
+ },
+ "B20": {
+  "panel": "SOURCE EXCERPT · scripts/ai/enemy_fsm.gd · lines 158–170 · revision bb15755",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "is one line",
+    [
+     12
+    ]
+   ]
+  ],
+  "frames": 310
+ },
+ "B22": {
+  "panel": "SOURCE EXCERPT · scripts/ai/enemy_fsm.gd · lines 199–204, 140–152 · revision bb15755",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "A tank is blocked",
+    [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   [
+    "Blocked in chase",
+    [
+     11,
+     12,
+     13,
+     14
+    ]
+   ],
+   [
+    "Blocked in patrol",
+    [
+     18,
+     19
+    ]
+   ]
+  ],
+  "frames": 360
+ },
+ "B13": {
+  "panel": "RENDERED LOG · tests/test_ai_r11_unstick.gd at 60 fps · real log text, not a screenshot",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "it failed",
+    [
+     1
+    ]
+   ],
+   [
+    "After the fix",
+    [
+     5
+    ]
+   ]
+  ],
+  "frames": 387
+ },
+ "B24": {
+  "panel": "RENDERED TERMINAL LOG · my run, 2026-12-10 · git-archive copy of bb15755 (not a clone)",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "Then run E1",
+    [
+     4
+    ]
+   ],
+   [
+    "It fails",
+    [
+     8,
+     13
+    ]
+   ],
+   [
+    "the message tells",
+    [
+     9
+    ]
+   ]
+  ],
+  "frames": 638
+ },
+ "B25": {
+  "panel": "MY EDIT · teach/starter/scripts/enemy_teach.gd · diff of the scratch copy, before and after",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "Distance first",
+    [
+     15,
+     16
+    ]
+   ],
+   [
+    "Then one ray",
+    [
+     17,
+     18
+    ]
+   ],
+   [
+    "Then compare",
+    [
+     19
+    ]
+   ]
+  ],
+  "frames": 420
+ },
+ "B26": {
+  "panel": "RENDERED TERMINAL LOG · my run after the edit, 2026-12-10",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "Result: pass",
+    [
+     8
+    ]
+   ],
+   [
+    "Seen in the open",
+    [
+     4,
+     6,
+     7
+    ]
+   ]
+  ],
+  "frames": 231
+ },
+ "B27": {
+  "panel": "RENDERED TERMINAL LOG · my run of the Challenge, 2026-12-10 · teach/solution at bb15755",
+  "steps": [
+   [
+    null,
+    []
+   ],
+   [
+    "it prints",
+    [
+     4
+    ]
+   ],
+   [
+    "Change it to",
+    [
+     4
+    ]
+   ]
+  ],
+  "frames": 519
+ },
+ "_note": "capture windows: take frame numbers (30 fps movie frames); panels: highlight steps by phrase",
+ "B10": [
+  {
+   "take": "s2",
+   "start_frame": 11,
+   "frames": 440,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · ai_cover_yard.tscn · F3 on"
+   ]
+  }
+ ],
+ "B11": [
+  {
+   "take": "s2",
+   "start_frame": 451,
+   "frames": 233,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · ai_cover_yard.tscn · F3 on",
+    "take continues from B10"
+   ]
+  }
+ ],
+ "B12": [
+  {
+   "take": "stuck_before",
+   "start_frame": 0,
+   "frames": 270,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · no input after setup",
+    "commit c1606ca · before the fix",
+    "start positions as test_ai_r11_unstick.gd"
+   ]
+  },
+  {
+   "take": "stuck_after",
+   "start_frame": 0,
+   "frames": 189,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · no input after setup",
+    "revision bb15755 · after the fix",
+    "start positions as test_ai_r11_unstick.gd"
+   ]
+  }
+ ],
+ "B15": [
+  {
+   "take": "s2",
+   "start_frame": 117,
+   "frames": 177,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · ai_cover_yard.tscn · F3 on",
+    "REPLAY of B10's take"
+   ]
+  }
+ ],
+ "B21": [
+  {
+   "take": "s2",
+   "start_frame": 151,
+   "frames": 164,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · ai_cover_yard.tscn · F3 on",
+    "REPLAY of B10's take"
+   ]
+  }
+ ],
+ "B23": [
+  {
+   "take": "stuck_after",
+   "start_frame": 0,
+   "frames": 116,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · no input after setup",
+    "revision bb15755 · after the fix",
+    "start positions as test_ai_r11_unstick.gd",
+    "REPLAY of B12's take"
+   ]
+  }
+ ],
+ "B17": [
+  {
+   "take": "hyst",
+   "start_frame": 0,
+   "frames": 313,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · F3 on",
+    "start positions as test_ai_f2_hysteresis.gd"
+   ]
+  }
+ ],
+ "B07": [
+  {
+   "take": "a8",
+   "start_frame": 0,
+   "frames": 385,
+   "held_frames": 12,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "tag a8 (13f70c2) · before the FSM"
+   ]
+  }
+ ],
+ "B08": [
+  {
+   "take": "s1",
+   "start_frame": 0,
+   "frames": 479,
+   "held_frames": 0,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · scenes/main.tscn · F3 on"
+   ]
+  }
+ ],
+ "B09": [
+  {
+   "take": "s1",
+   "start_frame": 479,
+   "frames": 277,
+   "held_frames": 80,
+   "label": [
+    "REAL CAPTURE · scripted input",
+    "revision bb15755 · scenes/main.tscn · F3 on",
+    "take continues from B08"
+   ]
+  }
+ ]
+}

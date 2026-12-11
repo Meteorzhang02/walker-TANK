@@ -1,0 +1,99 @@
+    0.0 Hello, I'm Yunchi Zhang, a C-S-Y-E 7270 student.
+    4.9 For Assignment 9, I wrote a change brief for the enemy tanks in Walker Tank and asked Claude
+    9.1 Code to build it.
+   10.4 The prompt on screen is an illustrative reconstruction.
+   13.4 The real prompts are in the repository under prompts slash a 9.
+   18.0 Here's what was built at Revision BB-15755, three enemy tanks that patrol, chase, attack
+   23.7 and take cover, a debug view, 12 AI tests, and a starter and solution project.
+   28.5 This film teaches that one game AI technique, a finite state machine.
+   32.7 First I explain it, then I show it running in the real game, and then you build part of
+   36.3 it yourself.
+   38.3 An enemy tank is always in exactly one of four states, patrol, chase, attack, or take
+   42.9 cover.
+   44.3 On a fixed decision tick, every tenth of a second, it reads a priority table from the top, and
+   49.0 the first rule that holds becomes its state.
+   52.6 So there are three parts, perception, can it see Yunchi Z, how far away is he, how hurt
+   56.6 is it, and is a wall still standing?
+   58.6 Decision, take cover first, then attack, chase, patrol, and the clock, deciding runs
+   63.1 on that tick while steering, aiming, and firing run every physics tick.
+   68.1 Why do games use state machines?
+   69.7 For fear by Monolith from 2005, Jeff Orkin's GDC 2006 paper, Three States and a Plan, says
+   76.2 its character's state machine has only three states, go to animate and use smart object,
+   81.0 and A star plans their actions as well as their paths.
+   84.9 And for Pac-Man by Namco from 1980, Jamie Pittman's Pac-Man dossier says the ghosts are
+   89.8 always in one of three modes, chase, scatter, or frightened, and chase and scatter switch
+   94.7 on a fixed timer.
+   97.2 My learner has finished assignments one to seven and written a small God out game, but
+  100.8 has never written game AI.
+  102.9 After my tutorial they can, one right can see with a distance check and array, two order
+  107.0 the state's by priority so a hurt tank runs before it fires, three put the cover point
+  111.2 on the far side of the nearest standing wall, and four explain why decisions run on a tenth
+  115.4 of a second tick with ACK minus equals 0.1, not ACK equals zero.
+  121.2 Before the TAGA 8 build, the old enemies wander between random waypoints and their turrets
+  125.7 track Yunchi Z even through a wall.
+  128.4 The readout shows each turret a few degrees off him while its line of sight is blocked.
+  133.8 Now the state machine at BB-15755 in the real level with the debug view on F3, a patrolling
+  140.5 tank sees Yunchi Z inside 420 pixels and patrol becomes chase.
+  145.9 Inside 300 it stops and attacks and fires.
+  150.0 Behind the wall the first tank's line is red, two seconds after it lasts saw him it's
+  154.2 back to patrol, a second tank finds him from the other side.
+  159.4 Scenario two is the cover yard, one tank three walls, Yunchi Z hits the tank twice.
+  164.5 At 40% health or less take cover out ranks attack, it switches to take cover and drives
+  169.2 to the cross on the far side of the nearest wall.
+  173.7 The Yunchi Z shoots that wall to rubble, a broken wall isn't cover so the cross jumps
+  178.7 to the next standing wall.
+  181.4 My plate has found this bug, at commit C1606CA the chasing tanks ray clears the wall's corner
+  187.2 by a pixel but its body doesn't, it's stuck.
+  190.5 After the fix at BB-15755 from the same start it deters around the end.
+  196.7 I had the test written first, rule R11, no tank stays blocked for more than one second,
+  201.8 on the old code it failed blocked for 5.12 seconds after the fix it passes 0.03.
+  209.6 In the code the priority table is one if chain and decide, hurt with a wall standing
+  213.8 take cover, seen in an attack range attack seen or lost less than two seconds ago chase,
+  219.5 otherwise patrol.
+  222.0 That order is why the hurt tank stopped firing and ran for cover.
+  227.8 Hysterisis a tank enters attack at 300 pixels but leaves only beyond 340.
+  233.9 Site works the same way, 420 in, 480 out.
+  238.2 From the hysterisis test start positions Yunchi Z drives in, backs off and parks at 307 pixels,
+  245.0 the tank stays in attack.
+  248.6 The clock add the physics delta and while a tenth of a second has built up, subtract
+  252.6 it and decide, subtracting keeps the left over time, setting it to 0 would throw it away.
+  259.6 And deciding 10 times a second keeps it cheap.
+  262.4 I measured 0.0143 milliseconds per enemy per physics tick at 12 enemies worst case on
+  268.3 an I7-12700H over 3 runs, the budget is 0.05.
+  275.0 The cover point is one line, the walls position plus the direction from Yunchi Z to the wall
+  279.6 times 44 pixels, wall minus player not player minus wall.
+  285.5 That's the cross always on the side away from Yunchi Z.
+  290.9 And the fix, a tank is blocked if it wants to move but moved less than two pixels and
+  294.9 half a second, blocked in chase it deters past the nearer end of the wall, blocked in
+  299.6 patrol it picks a new waypoint.
+  303.0 That's the deter you saw at the fixed revision.
+  306.8 Return to build it, clone the repository, set God out to your God out 4.7.2 console executable
+  312.3 and run import teach.
+  314.2 Then run e1's check on teach slash starter.
+  316.6 It fails and the message tells you what to do.
+  319.0 Can see return false for Yunchi Z in the open at 200 pixels.
+  322.8 Check the distance test and return true when the first thing the ray hits is Yunchi Z.
+  328.1 It can see an enemy teach dot gd distance first because it's cheap.
+  332.4 Then one ray from the tank to the target on mask one or two excluding the tank.
+  336.6 Then compare hit dot collider with the target a wall in the way means not seen.
+  342.1 Run the check again result pass seen in the open not seen behind the wall and not seen
+  346.9 at 500 pixels.
+  349.7 Then the challenge from tutorial section 10 it's seen runs physics at 45 hertz where a tenth
+  354.7 of a second is in a whole number of ticks with act minus equals 0.1 it prints 17 decisions
+  360.5 mean intervals 0.1 change it to act equals zero compare and explain the difference.
+  367.0 So the verdict 12 AI tests pass the 21 earlier runs are unchanged nine of nine deliberate
+  372.2 mutations were caught and every exercise check fails on the starter and passes on the solution
+  377.0 that proves the code meets the checks it doesn't prove a learner understood and no headless
+  381.2 run shows whether the AI looks right that was my play test with f3.
+  386.5 There is no tryout so every claim about how well the teaching works is a prediction.
+  390.8 What I did observe my e1 prediction array hitting its own tank was wrong and godot 4.7.2
+  397.3 and my fresh clone walkthrough found four gaps in the tutorial which I fixed.
+  402.7 Next step is a real learner tryout then the title win and lose screens from my assignment
+  406.4 eight pitch who did what I wrote the brief the learning objectives the exercise plan
+  410.7 and the tutorial pros in Chinese translated by Claude chat I found the stuck tank bug
+  415.0 and play and checked every result Claude code wrote the state machine the tests the teaching
+  419.1 projects in this film Claude chat drafted prompts revisions the debugging guide and translations
+  426.0 your turn paste this into Claude or just do it clone walker tank at BB 15755 open teach
+  431.7 slash starter and write choose state for exercise to run its check until it says pass
+  436.6 the note which failure message pointed you to the fix that's my film thanks for watching
+  442.4 walker tank enemy tanks that decide yun-chi-jong revision BB 15755

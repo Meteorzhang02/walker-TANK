@@ -1,0 +1,198 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-TANK",
+  "build_id": "3c9098802a0d5bf62cd006555ecc0360f9662f2e3ebf1f351b58a6d26e73cec9",
+  "revision": "bb15755",
+  "hash_method": "sha256 of capture/source-manifest.txt"
+ },
+ "captures": {
+  "s1": {
+   "path": "capture/s1.avi",
+   "sha256": "09be22f5ea84ae5b648baf35c5502d71e5cb8ae95d6e3f9cfbdd1dbe4de2ab2b",
+   "build_id": "3c9098802a0d5bf62cd006555ecc0360f9662f2e3ebf1f351b58a6d26e73cec9",
+   "method": "scripted-input",
+   "input_log": "capture/s1-inputs.jsonl"
+  },
+  "s2": {
+   "path": "capture/s2.avi",
+   "sha256": "5c6525c20b4cb737705aeb686ea1d3b72c29166dbcc722b22a34c0a6c3dcaf97",
+   "build_id": "3c9098802a0d5bf62cd006555ecc0360f9662f2e3ebf1f351b58a6d26e73cec9",
+   "method": "scripted-input",
+   "input_log": "capture/s2-inputs.jsonl"
+  },
+  "stuck_after": {
+   "path": "capture/stuck_after.avi",
+   "sha256": "6ba3ccd0171f4dce8f9b06adbc7b3450d64e98a83f682687ea0454aa5e842309",
+   "build_id": "3c9098802a0d5bf62cd006555ecc0360f9662f2e3ebf1f351b58a6d26e73cec9",
+   "method": "scripted-input",
+   "input_log": "capture/stuck_after-inputs.jsonl"
+  },
+  "hyst": {
+   "path": "capture/hyst.avi",
+   "sha256": "75a3ef0ea3d769c8e71a8e133c28e59eed8bd98b9aa2c4a43b86d3a0c0c598d0",
+   "build_id": "3c9098802a0d5bf62cd006555ecc0360f9662f2e3ebf1f351b58a6d26e73cec9",
+   "method": "scripted-input",
+   "input_log": "capture/hyst-inputs.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "debug-view-f3",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s1",
+     "beat_id": "B08",
+     "start_s": 0.0,
+     "action_s": 0.034,
+     "end_s": 2.0,
+     "observation": "F3 tapped through the game's own debug_ai action; state names, 420/300 px circles and the sight line appear.",
+     "riff": "The view only reads the FSM; it is what makes each decision visible on screen."
+    }
+   ]
+  },
+  {
+   "id": "patrol",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s1",
+     "beat_id": "B08",
+     "start_s": 0.5,
+     "action_s": 2.0,
+     "end_s": 10.6,
+     "observation": "All three tanks show PATROL and wander; their lines to YunqiZ are red (not seen).",
+     "riff": "PATROL never fires; it is the state the table falls to when nothing else holds."
+    }
+   ]
+  },
+  {
+   "id": "notice-chase",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s1",
+     "beat_id": "B08",
+     "start_s": 9.6,
+     "action_s": 10.6,
+     "end_s": 11.6,
+     "observation": "Tank 1: PATROL -> CHASE at 414 px with the line green.",
+     "riff": "Sight = range check, then one ray; inside 420 px with a clear ray it chases."
+    }
+   ]
+  },
+  {
+   "id": "attack-and-fire",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s1",
+     "beat_id": "B08",
+     "start_s": 11.8,
+     "action_s": 13.333,
+     "end_s": 13.833,
+     "observation": "CHASE -> ATTACK at 296 px; the tank stops and fires while in ATTACK.",
+     "riff": "ATTACK sets move_dir to zero; the kept fire rule decides when the shell leaves."
+    }
+   ]
+  },
+  {
+   "id": "lose-sight-back-to-patrol",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s1",
+     "beat_id": "B09",
+     "start_s": 14.6,
+     "action_s": 15.1,
+     "end_s": 17.5,
+     "observation": "YunqiZ behind a wall: line red, ATTACK -> CHASE, then PATROL 1.9 s later.",
+     "riff": "LOSE_TIME 2 s runs from the last decision tick he was seen on."
+    }
+   ]
+  },
+  {
+   "id": "take-cover-when-hurt",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s2",
+     "beat_id": "B10",
+     "start_s": 3.567,
+     "action_s": 4.9,
+     "end_s": 7.533,
+     "observation": "Two hits (75 -> 50 -> 25); ATTACK -> TAKE_COVER; the tank drives to the cross on the far side of the nearest wall.",
+     "riff": "Cover is checked before attack, so a hurt tank runs before it fires."
+    }
+   ]
+  },
+  {
+   "id": "wall-loss-next-cover",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "s2",
+     "beat_id": "B11",
+     "start_s": 16.633,
+     "action_s": 18.133,
+     "end_s": 21.133,
+     "observation": "The wall goes to rubble (stage 2); the cross jumps to the next standing wall; the tank drives there.",
+     "riff": "Cover is re-picked on every decision tick among walls with stage < 2."
+    }
+   ]
+  },
+  {
+   "id": "blocked-detour-r11",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "stuck_after",
+     "beat_id": "B12",
+     "start_s": 0.0,
+     "action_s": 1.0,
+     "end_s": 2.3,
+     "observation": "Same start as the c1606ca take; the tank slides round the wall's end and reaches ATTACK at 1.8 s; longest blocked run 2 ticks.",
+     "riff": "Blocked = wants to move, moved < 2 px in 0.5 s; then the detour past the nearer end."
+    }
+   ]
+  },
+  {
+   "id": "attack-hysteresis",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "hyst",
+     "beat_id": "B17",
+     "start_s": 3.133,
+     "action_s": 4.133,
+     "end_s": 11.117,
+     "observation": "YunqiZ parks at 306.7 px (between 300 and 340); the tank stays in ATTACK to the end of the take.",
+     "riff": "Enter at 300, leave beyond 340: no flicker at the boundary."
+    }
+   ]
+  },
+  {
+   "id": "title-and-win-lose-screens",
+   "status": "planned",
+   "evidence": [],
+   "reason": "A8 pitch item, not part of A9; named in the film as the next step after a learner tryout."
+  }
+ ],
+ "comparison_takes_outside_contract": {
+  "a8": {
+   "path": "capture/a8.avi",
+   "sha256": "052f7e03fb7074841a0ff6dfbf7c24e0aeb6b9209255eb0d05fee949bb084202",
+   "revision": "tag a8 = 13f70c2",
+   "input_log": "capture/a8-inputs.jsonl",
+   "beat": "B07"
+  },
+  "stuck_before": {
+   "path": "capture/stuck_before.avi",
+   "sha256": "8a71fefd004d70237298bd4418785c7040ca7c105260e8cd9366cd958ee812b5",
+   "revision": "c1606ca",
+   "input_log": "capture/stuck_before-inputs.jsonl",
+   "beat": "B12"
+  }
+ }
+}

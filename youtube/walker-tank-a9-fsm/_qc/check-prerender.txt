@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "game": "walker-TANK",
+  "implemented_features": 9,
+  "planned_features": 1,
+  "evidence_intervals": 9,
+  "captures": {
+    "s1": {

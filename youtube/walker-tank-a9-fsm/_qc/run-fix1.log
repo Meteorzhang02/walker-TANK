@@ -1,0 +1,2131 @@
+[run] skip B02_FourStates — B02 already filled
+[run] skip B03_PerceiveDecide — B03 already filled
+[run] skip B05_PacMan — B05 already filled
+[run] skip BOUT_Title — BOUT already filled
+[run] GATE L — beat-mix lint
+[beat-lint] clean — beat mix OK (beat_sheet.json)
+[run] GATE SHAPE — finance chart-shape enforcement
+[gate-shape] skip — not a finance reel (beat_sheet.json)
+[run] GATE A — static pre-flight
+
+[static-check] 1 scene(s): 1 clean · 0 warn · 0 error
+[run] GATE W — WCAG contrast + margins + text-overlap (independent second check)
+[gateW] B04_Fear clean
+[run] rendering B04_Fear
+Manim Community v0.18.1
+
+[12/10/26 18:18:42] WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+                    INFO     Animation 0 : Using cached    cairo_renderer.py:88
+                             data (hash :                                      
+                             3429491395_1244649366_1912515                     
+                             577)                                              
+Animation 0: FadeIn(VGroup of 3 submobjects):   0%|          | 0/1 [00:00<?, ?it/s]                                                                                                       WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+
+(process:10448): Pango-WARNING **: 18:18:42.856: couldn't load font "EB Garamond Not-Rotated 6.6669921875", falling back to "Sans Not-Rotated 6.6669921875", expect ugly output.
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+
+(process:10448): Pango-WARNING **: 18:18:42.919: couldn't load font "EB Garamond Not-Rotated 5.8330078125", falling back to "Sans Not-Rotated 5.8330078125", expect ugly output.
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+Animation 1: FadeIn(VGroup of 4 submobjects):   0%|          | 0/10 [00:00<?, ?it/s]Animation 1: FadeIn(VGroup of 4 submobjects):  20%|##        | 2/10 [00:00<00:00, 18.92it/s]Animation 1: FadeIn(VGroup of 4 submobjects):  40%|####      | 4/10 [00:00<00:00, 17.75it/s]
+(process:10448): GLib-GIO-WARNING **: 18:18:43.988: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.902.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+
+(process:10448): GLib-GIO-WARNING **: 18:18:44.029: Unexpectedly, UWP app `Clipchamp.Clipchamp_4.7.10220.0_x64__yxz26nhyzhsrt' (AUMId `Clipchamp.Clipchamp_yxz26nhyzhsrt!App') supports 41 extensions but has no verbs
+Animation 1: FadeIn(VGroup of 4 submobjects):  60%|######    | 6/10 [00:00<00:00, 17.45it/s]
+(process:10448): GLib-GIO-WARNING **: 18:18:44.142: Unexpectedly, UWP app `903DB504.6376363465466_3.13.5.0_x64__a99ra4d2cbcxa' (AUMId `903DB504.6376363465466_a99ra4d2cbcxa!TencentDocs') supports 41 extensions but has no verbs
+Animation 1: FadeIn(VGroup of 4 submobjects):  80%|########  | 8/10 [00:00<00:00, 17.36it/s]
+(process:10448): GLib-GIO-WARNING **: 18:18:44.210: Unexpectedly, UWP app `Microsoft.ScreenSketch_11.2610.23.0_x64__8wekyb3d8bbwe' (AUMId `Microsoft.ScreenSketch_8wekyb3d8bbwe!App') supports 29 extensions but has no verbs
+Animation 1: FadeIn(VGroup of 4 submobjects): 100%|##########| 10/10 [00:00<00:00, 17.26it/s]                                                                                             [12/10/26 18:18:44] INFO     Animation 1 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_1505062018_1139355                         
+                             200.mp4'                                          
+[12/10/26 18:18:49] INFO     Animation 2 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_2298496016_2744971                         
+                             954.mp4'                                          
+Animation 3: FadeIn(VGroup of 3 submobjects):   0%|          | 0/10 [00:00<?, ?it/s]Animation 3: FadeIn(VGroup of 3 submobjects):  40%|####      | 4/10 [00:00<00:00, 30.42it/s]Animation 3: FadeIn(VGroup of 3 submobjects):  80%|########  | 8/10 [00:00<00:00, 29.03it/s]                                                                                            [12/10/26 18:18:50] INFO     Animation 3 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_3374298364_8843376                         
+                             14.mp4'                                           
+Animation 4: FadeIn(Dot):   0%|          | 0/8 [00:00<?, ?it/s]Animation 4: FadeIn(Dot):  50%|#####     | 4/8 [00:00<00:00, 34.02it/s]Animation 4: FadeIn(Dot): 100%|##########| 8/8 [00:00<00:00, 34.78it/s]                                                                       [12/10/26 18:18:51] INFO     Animation 4 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_3686099960_1546014                         
+                             655.mp4'                                          
+Animation 5: _MethodAnimation(Dot):   0%|          | 0/10 [00:00<?, ?it/s]Animation 5: _MethodAnimation(Dot):  40%|####      | 4/10 [00:00<00:00, 34.46it/s]Animation 5: _MethodAnimation(Dot):  80%|########  | 8/10 [00:00<00:00, 34.21it/s]                                                                                  [12/10/26 18:18:52] INFO     Animation 5 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_963209170_20055449                         
+                             87.mp4'                                           
+Animation 6: _MethodAnimation(Dot):   0%|          | 0/10 [00:00<?, ?it/s]Animation 6: _MethodAnimation(Dot):  40%|####      | 4/10 [00:00<00:00, 34.30it/s]Animation 6: _MethodAnimation(Dot):  80%|########  | 8/10 [00:00<00:00, 34.75it/s]                                                                                  [12/10/26 18:18:53] INFO     Animation 6 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_2544289550_2005544                         
+                             987.mp4'                                          
+[12/10/26 18:18:55] INFO     Animation 7 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_3277907507_4803758                         
+                             21.mp4'                                           
+                    WARNING  Font EB Garamond not in        text_mobject.py:461
+                             ['Agency FB', 'Algerian',                         
+                             'Arial', 'Arial Black', 'Arial                    
+                             Narrow', 'Arial Rounded MT                        
+                             Bold', 'Bahnschrift',                             
+                             'Bahnschrift Condensed',                          
+                             'Bahnschrift Light',                              
+                             'Bahnschrift Light Condensed',                    
+                             'Bahnschrift Light                                
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiBold', 'Bahnschrift                           
+                             SemiBold Condensed',                              
+                             'Bahnschrift SemiBold                             
+                             SemiConden', 'Bahnschrift                         
+                             SemiCondensed', 'Bahnschrift                      
+                             SemiLight', 'Bahnschrift                          
+                             SemiLight Condensed',                             
+                             'Bahnschrift SemiLight                            
+                             SemiConde', 'Baskerville Old                      
+                             Face', 'Bauhaus 93', 'Bell                        
+                             MT', 'Berlin Sans FB', 'Berlin                    
+                             Sans FB Demi', 'Bernard MT                        
+                             Condensed', 'Blackadder ITC',                     
+                             'Bodoni MT', 'Bodoni MT                           
+                             Black', 'Bodoni MT Condensed',                    
+                             'Bodoni MT Poster Compressed',                    
+                             'Book Antiqua', 'Bookman Old                      
+                             Style', 'Bradley Hand ITC',                       
+                             'Britannic Bold', 'Broadway',                     
+                             'Brush Script MT', 'Calibri',                     
+                             'Calibri Light', 'Californian                     
+                             FB', 'Calisto MT', 'Cambria',                     
+                             'Cambria Math', 'Candara',                        
+                             'Candara Light', 'Cascadia                        
+                             Code', 'Cascadia Code                             
+                             ExtraLight', 'Cascadia Code                       
+                             Light', 'Cascadia Code                            
+                             SemiBold', 'Cascadia Code                         
+                             SemiLight', 'Cascadia Mono',                      
+                             'Cascadia Mono ExtraLight',                       
+                             'Cascadia Mono Light',                            
+                             'Cascadia Mono SemiBold',                         
+                             'Cascadia Mono SemiLight',                        
+                             'Castellar', 'Centaur',                           
+                             'Century', 'Century Gothic',                      
+                             'Century Schoolbook',                             
+                             'Chiller', 'Colonna MT',                          
+                             'Comic Sans MS', 'Consolas',                      
+                             'Constantia', 'Cooper Black',                     
+                             'Copperplate Gothic Bold',                        
+                             'Copperplate Gothic Light',                       
+                             'Corbel', 'Corbel Light',                         
+                             'Courier New', 'Curlz MT',                        
+                             'Cursive', 'DejaVu Math TeX                       
+                             Gyre', 'DengXian', 'Dubai',                       
+                             'Dubai Light', 'Dubai Medium',                    
+                             'Ebrima', 'Edwardian Script                       
+                             ITC', 'Elephant', 'Engravers                      
+                             MT', 'Eras Bold ITC', 'Eras                       
+                             Demi ITC', 'Eras Light ITC',                      
+                             'Eras Medium ITC', 'FZShuTi',                     
+                             'FZYaoTi', 'FangSong',                            
+                             'Fantasy', 'Felix Titling',                       
+                             'Footlight MT Light', 'Forte',                    
+                             'Franklin Gothic Book',                           
+                             'Franklin Gothic Demi',                           
+                             'Franklin Gothic Demi Cond',                      
+                             'Franklin Gothic Heavy',                          
+                             'Franklin Gothic Medium',                         
+                             'Franklin Gothic Medium Cond',                    
+                             'Freestyle Script', 'French                       
+                             Script MT', 'Gabriola',                           
+                             'Gadugi', 'Garamond',                             
+                             'Georgia', 'Gigi', 'Gill Sans                     
+                             MT', 'Gill Sans MT Condensed',                    
+                             'Gill Sans MT Ext Condensed                       
+                             Bold', 'Gill Sans Ultra Bold',                    
+                             'Gill Sans Ultra Bold                             
+                             Condensed', 'Gloucester MT                        
+                             Extra Condensed', 'Goudy Old                      
+                             Style', 'Goudy Stout', 'HP                        
+                             Simplified', 'HP Simplified                       
+                             Hans', 'HP Simplified Hans                        
+                             Light', 'HP Simplified Jpan',                     
+                             'HP Simplified Jpan Light',                       
+                             'HP Simplified Light',                            
+                             'Haettenschweiler', 'Harlow                       
+                             Solid Italic', 'Harrington',                      
+                             'High Tower Text', 'Impact',                      
+                             'Imprint MT Shadow', 'Informal                    
+                             Roman', 'Ink Free', 'Javanese                     
+                             Text', 'Jokerman', 'Juice                         
+                             ITC', 'KaiTi', 'Kristen ITC',                     
+                             'Kunstler Script',                                
+                             'Leelawadee', 'Leelawadee UI',                    
+                             'Leelawadee UI Semilight',                        
+                             'LiSu', 'Lucida Bright',                          
+                             'Lucida Calligraphy', 'Lucida                     
+                             Console', 'Lucida Fax',                           
+                             'Lucida Handwriting', 'Lucida                     
+                             Sans', 'Lucida Sans                               
+                             Typewriter', 'Lucida Sans                         
+                             Unicode', 'MS Gothic', 'MS                        
+                             PGothic', 'MS Reference Sans                      
+                             Serif', 'MS UI Gothic', 'MV                       
+                             Boli', 'Magneto', 'Maiandra                       
+                             GD', 'Malgun Gothic', 'Malgun                     
+                             Gothic Semilight', 'Matura MT                     
+                             Script Capitals', 'Microsoft                      
+                             Himalaya', 'Microsoft                             
+                             JhengHei', 'Microsoft JhengHei                    
+                             Light', 'Microsoft JhengHei                       
+                             UI', 'Microsoft JhengHei UI                       
+                             Light', 'Microsoft New Tai                        
+                             Lue', 'Microsoft PhagsPa',                        
+                             'Microsoft Sans Serif',                           
+                             'Microsoft Tai Le', 'Microsoft                    
+                             Uighur', 'Microsoft YaHei',                       
+                             'Microsoft YaHei UI',                             
+                             'Microsoft YaHei UI Light',                       
+                             'Microsoft Yi Baiti',                             
+                             'MingLiU-ExtB',                                   
+                             'MingLiU_HKSCS-ExtB',                             
+                             'MingLiU_MSCS-ExtB',                              
+                             'Mistral', 'Modern No. 20',                       
+                             'Mongolian Baiti',                                
+                             'Monospace', 'Monotype                            
+                             Corsiva', 'Myanmar Text',                         
+                             'NSimSun', 'Niagara Engraved',                    
+                             'Niagara Solid', 'Nirmala                         
+                             Text', 'Nirmala Text                              
+                             Semilight', 'Nirmala UI',                         
+                             'Nirmala UI Semilight', 'Noto                     
+                             Sans SC', 'Noto Sans SC                           
+                             Black', 'Noto Sans SC                             
+                             DemiLight', 'Noto Sans SC                         
+                             Light', 'Noto Sans SC Medium',                    
+                             'Noto Sans SC Thin', 'Noto                        
+                             Serif SC', 'Noto Serif SC                         
+                             Black', 'Noto Serif SC                            
+                             ExtraLight', 'Noto Serif SC                       
+                             Light', 'Noto Serif SC                            
+                             Medium', 'Noto Serif SC                           
+                             SemiBold', 'OCR A Extended',                      
+                             'Old English Text MT', 'Onyx',                    
+                             'PMingLiU-ExtB', 'Palace                          
+                             Script MT', 'Palatino                             
+                             Linotype', 'Papyrus',                             
+                             'Parchment', 'Perpetua',                          
+                             'Perpetua Titling MT',                            
+                             'Playbill', 'Poor Richard',                       
+                             'Pristina', 'Rage Italic',                        
+                             'Ravie', 'Rockwell', 'Rockwell                    
+                             Condensed', 'Rockwell Extra                       
+                             Bold', 'STCaiyun',                                
+                             'STFangsong', 'STHupo',                           
+                             'STKaiti', 'STLiti', 'STSong',                    
+                             'STXihei', 'STXingkai',                           
+                             'STXinwei', 'STZhongsong',                        
+                             'Sans', 'Sans Serif                               
+                             Collection', 'Script MT Bold',                    
+                             'Segoe Fluent Icons', 'Segoe                      
+                             MDL2 Assets', 'Segoe Print',                      
+                             'Segoe Script', 'Segoe UI',                       
+                             'Segoe UI Black', 'Segoe UI                       
+                             Emoji', 'Segoe UI Historic',                      
+                             'Segoe UI Light', 'Segoe UI                       
+                             Semibold', 'Segoe UI                              
+                             Semilight', 'Segoe UI Symbol',                    
+                             'Segoe UI Variable Display',                      
+                             'Segoe UI Variable Display                        
+                             Light', 'Segoe UI Variable                        
+                             Display Semib', 'Segoe UI                         
+                             Variable Display Semil',                          
+                             'Segoe UI Variable Small',                        
+                             'Segoe UI Variable Small                          
+                             Light', 'Segoe UI Variable                        
+                             Small Semibol', 'Segoe UI                         
+                             Variable Small Semilig',                          
+                             'Segoe UI Variable Text',                         
+                             'Segoe UI Variable Text                           
+                             Light', 'Segoe UI Variable                        
+                             Text Semibold', 'Segoe UI                         
+                             Variable Text Semiligh',                          
+                             'Serif', 'Showcard Gothic',                       
+                             'SimHei', 'SimSun',                               
+                             'SimSun-ExtB', 'SimSun-ExtG',                     
+                             'Sitka Banner', 'Sitka Banner                     
+                             Semibold', 'Sitka Display',                       
+                             'Sitka Display Semibold',                         
+                             'Sitka Heading', 'Sitka                           
+                             Heading Semibold', 'Sitka                         
+                             Small', 'Sitka Small                              
+                             Semibold', 'Sitka Subheading',                    
+                             'Sitka Subheading Semibold',                      
+                             'Sitka Text', 'Sitka Text                         
+                             Semibold', 'Snap ITC',                            
+                             'Stencil', 'Sylfaen',                             
+                             'System-ui', 'Tahoma', 'Tempus                    
+                             Sans ITC', 'Times New Roman',                     
+                             'Trebuchet MS', 'Tw Cen MT',                      
+                             'Tw Cen MT Condensed', 'Tw Cen                    
+                             MT Condensed Extra Bold',                         
+                             'Verdana', 'Viner Hand ITC',                      
+                             'Vivaldi', 'Vladimir Script',                     
+                             'Wide Latin', 'YouYuan', 'Yu                      
+                             Gothic', 'Yu Gothic Light',                       
+                             'Yu Gothic Medium', 'Yu Gothic                    
+                             UI', 'Yu Gothic UI Light', 'Yu                    
+                             Gothic UI Semibold', 'Yu                          
+                             Gothic UI Semilight'].                            
+Animation 8: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/12 [00:00<?, ?it/s]Animation 8: FadeIn(VGroup of 3 submobjects), etc.:  33%|###3      | 4/12 [00:00<00:00, 33.33it/s]Animation 8: FadeIn(VGroup of 3 submobjects), etc.:  67%|######6   | 8/12 [00:00<00:00, 33.10it/s]Animation 8: FadeIn(VGroup of 3 submobjects), etc.: 100%|##########| 12/12 [00:00<00:00, 33.50it/s]                                                                                                   [12/10/26 18:18:56] INFO     Animation 8 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_1504619362_1291785                         
+                             937.mp4'                                          
+Animation 9: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 9: FadeIn(VGroup of 2 submobjects):  67%|######6   | 4/6 [00:00<00:00, 33.61it/s]                                                                                           [12/10/26 18:18:57] INFO     Animation 9 : Partial     scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_215658595_15730877                         
+                             07.mp4'                                           
+Animation 10: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 10: FadeIn(VGroup of 2 submobjects):  67%|######6   | 4/6 [00:00<00:00, 34.69it/s]                                                                                                                INFO     Animation 10 : Partial    scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_2859761364_1573488                         
+                             973.mp4'                                          
+Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 11: FadeIn(VGroup of 2 submobjects):  67%|######6   | 4/6 [00:00<00:00, 34.66it/s]                                                                                            [12/10/26 18:18:58] INFO     Animation 11 : Partial    scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_3180388300_2585838                         
+                             013.mp4'                                          
+Animation 12: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 12: FadeIn(VGroup of 2 submobjects):  67%|######6   | 4/6 [00:00<00:00, 34.72it/s]                                                                                            [12/10/26 18:18:59] INFO     Animation 12 : Partial    scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_3396787761_1623072                         
+                             054.mp4'                                          
+Animation 13: FadeIn(VGroup of 2 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 13: FadeIn(VGroup of 2 submobjects):  67%|######6   | 4/6 [00:00<00:00, 32.92it/s]                                                                                            [12/10/26 18:19:00] INFO     Animation 13 : Partial    scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_123870452_99526079                         
+                             5.mp4'                                            
+[12/10/26 18:19:01] INFO     Animation 14 : Partial    scene_file_writer.py:527
+                             movie file written in                             
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\partial_                         
+                             movie_files\B04_Fear\1606                         
+                             801221_78580306_325737690                         
+                             0.mp4'                                            
+                    INFO     Combining to Movie file.  scene_file_writer.py:617
+                    INFO                               scene_file_writer.py:737
+                             File ready at                                     
+                             'D:\CSYE7270\assignment2\                         
+                             walker-TANK\youtube\walke                         
+                             r-tank-a9-fsm\media\video                         
+                             s\scenes\2160p24\B04_Fear                         
+                             .mp4'                                             
+                                                                               
+                    INFO     Rendered B04_Fear                     scene.py:247
+                             Played 15 animations                              
+You are using manim version v0.18.1, but version v0.22.1 is available.
+You should consider upgrading via pip install -U manim
+Animation 0: FadeIn(VGroup of 3 submobjects):   0%|          | 0/9 [00:00<?, ?it/s]                                                                                   Animation 1: FadeIn(VGroup of 4 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]Animation 1: FadeIn(VGroup of 4 submobjects):  83%|########3 | 5/6 [00:00<00:00, 41.84it/s]                                                                                           D:\CSYE7270\brutalist.art\runtime\qc\manim_layout_audit.py:149: DeprecationWarning: This method is not guaranteed to stay around. Please prefer getting the attribute normally.
+  if float(mob.get_stroke_opacity()) <= 0.02:
+Animation 3: FadeIn(VGroup of 3 submobjects):   0%|          | 0/6 [00:00<?, ?it/s]                                                                                   Animation 4: FadeIn(Dot):   0%|          | 0/5 [00:00<?, ?it/s]                                                               Animation 5: _MethodAnimation(Dot):   0%|          | 0/6 [00:00<?, ?it/s]                                                                         Animation 6: _MethodAnimation(Dot):   0%|          | 0/6 [00:00<?, ?it/s]                                                                         Animation 8: FadeIn(VGroup of 3 submobjects), etc.:   0%|          | 0/8 [00:00<?, ?it/s]                                                                                         Animation 9: FadeIn(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]                                                                                   Animation 10: FadeIn(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]                                                                                    Animation 11: FadeIn(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]                                                                                    Animation 12: FadeIn(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]                                                                                    Animation 13: FadeIn(VGroup of 2 submobjects):   0%|          | 0/4 [00:00<?, ?it/s]                                                                                    [audit] scenes: 18 snapshots → CLEAN
+[audit] report: D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\layout_audit.md
+
+(process:15064): GLib-GIO-WARNING **: 18:19:04.484: Unexpectedly, UWP app `Microsoft.OutlookForWindows_1.2026.902.100_x64__8wekyb3d8bbwe' (AUMId `Microsoft.OutlookForWindows_8wekyb3d8bbwe!Microsoft.OutlookforWindows') supports 5 extensions but has no verbs
+[remotion] B00: filled already (skip)
+[remotion] B01: filled already (skip)
+[remotion] B06: filled already (skip)
+[remotion] B19: filled already (skip)
+[remotion] B28: filled already (skip)
+[remotion] B29: filled already (skip)
+[remotion] B30: filled already (skip)
+[remotion] BHTF: filled already (skip)
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut
+[art] compiled B00  VIDEO    17.6s  ← B00.mp4
+[art] compiled B01  VIDEO    20.3s  ← B01.mp4
+[art] compiled B02  MANIM    14.3s  ← B02.mp4
+[art] compiled B03  MANIM    15.5s  ← B03.mp4
+[art] compiled B04  MANIM    16.8s  ← B04.mp4
+[art] B05: clip 15.6s center-cut to 12.3s (skip 1.6s head/tail)
+[art] compiled B05  MANIM    12.3s  ← B05.mp4
+[art] compiled B06  VIDEO    23.8s  ← B06.mp4
+[art] compiled B07  VIDEO    12.8s  ← B07.mp4
+[art] compiled B08  VIDEO    16.0s  ← B08.mp4
+[art] compiled B09  VIDEO     9.2s  ← B09.mp4
+[art] compiled B10  VIDEO    14.7s  ← B10.mp4
+[art] compiled B11  VIDEO     7.8s  ← B11.mp4
+[art] compiled B12  VIDEO    15.3s  ← B12.mp4
+[art] compiled B13  VIDEO    12.9s  ← B13.mp4
+[art] compiled B14  VIDEO    12.2s  ← B14.mp4
+[art] compiled B15  VIDEO     5.9s  ← B15.mp4
+[art] compiled B16  VIDEO    10.4s  ← B16.mp4
+[art] compiled B17  VIDEO    10.5s  ← B17.mp4
+[art] compiled B18  VIDEO    11.0s  ← B18.mp4
+[art] compiled B19  VIDEO    15.5s  ← B19.mp4
+[art] compiled B20  VIDEO    10.3s  ← B20.mp4
+[art] compiled B21  VIDEO     5.5s  ← B21.mp4
+[art] compiled B22  VIDEO    12.0s  ← B22.mp4
+[art] compiled B23  VIDEO     3.9s  ← B23.mp4
+[art] compiled B24  VIDEO    21.3s  ← B24.mp4
+[art] compiled B25  VIDEO    14.0s  ← B25.mp4
+[art] compiled B26  VIDEO     7.7s  ← B26.mp4
+[art] compiled B27  VIDEO    17.3s  ← B27.mp4
+[art] compiled B28  VIDEO    19.5s  ← B28.mp4
+[art] compiled B29  VIDEO    16.0s  ← B29.mp4
+[art] compiled B30  VIDEO    23.5s  ← B30.mp4
+[art] compiled BHTF  VIDEO    16.7s  ← BHTF.mp4
+[art] compiled BOUT  MANIM     7.6s  ← BOUT.mp4
+[art] motion histogram: video:20  remotion:8  graphic:5
+[art] SKIN LINT: BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro
+[art] build stamp → beat_sheet.json (33/33 filled)
+[art] QC contact sheet → D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\qc-sheet.png
+[art] wrote D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\walker-tank-a9-fsm-slate.mp4  (450.5s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 33/33 filled — B00:VIDEO B01:VIDEO B02:MANIM B03:MANIM B04:MANIM B05:MANIM B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO B18:VIDEO B19:VIDEO B20:VIDEO B21:VIDEO B22:VIDEO B23:VIDEO B24:VIDEO B25:VIDEO B26:VIDEO B27:VIDEO B28:VIDEO B29:VIDEO B30:VIDEO BHTF:VIDEO BOUT:MANIM
+[run] GATE V — frame-level visual QC on the compiled reel
+[gate-v] frames=66 BLOCKER=0 MAJOR=0 → D:/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm\_qc\REPORT.md
+[run] done → /d/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm  (QC gates: on)
+[run] REVIEW built; no final exported. Use ./art final <reel> for a verified master.
+[run] any remaining slates are YOUR slots — see /d/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a9-fsm/SHOTLIST.md
+exit=0

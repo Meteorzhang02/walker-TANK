@@ -1,0 +1,68 @@
+verify run 2026-12-10 12:34:18 on git archive of bb15755 (_scratch/verify)
+import exit=0
+import teach/starter: exit=0 0 errors
+import teach/solution: exit=0 0 errors
+test_ai_debug.gd @ 30: exit=0 RESULT: 15 passed, 0 failed
+test_ai_debug.gd @ 60: exit=0 RESULT: 15 passed, 0 failed
+test_ai_debug.gd @ 144: exit=0 RESULT: 15 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 30: exit=0 RESULT: 19 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 60: exit=0 RESULT: 19 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 144: exit=0 RESULT: 19 passed, 0 failed
+test_ai_pin.gd @ 30: exit=0 RESULT: 56 passed, 0 failed
+test_ai_pin.gd @ 60: exit=0 RESULT: 56 passed, 0 failed
+test_ai_pin.gd @ 144: exit=0 RESULT: 56 passed, 0 failed
+test_ai_r11_unstick.gd @ 30: exit=0 RESULT: 24 passed, 0 failed
+test_ai_r11_unstick.gd @ 60: exit=0 RESULT: 24 passed, 0 failed
+test_ai_r11_unstick.gd @ 144: exit=0 RESULT: 24 passed, 0 failed
+test_ai_r1_notice.gd @ 30: exit=0 RESULT: 48 passed, 0 failed
+test_ai_r1_notice.gd @ 60: exit=0 RESULT: 48 passed, 0 failed
+test_ai_r1_notice.gd @ 144: exit=0 RESULT: 48 passed, 0 failed
+test_ai_r2_wall.gd @ 30: exit=0 RESULT: 9 passed, 0 failed
+test_ai_r2_wall.gd @ 60: exit=0 RESULT: 9 passed, 0 failed
+test_ai_r2_wall.gd @ 144: exit=0 RESULT: 9 passed, 0 failed
+test_ai_r3_attack.gd @ 30: exit=0 RESULT: 14 passed, 0 failed
+test_ai_r3_attack.gd @ 60: exit=0 RESULT: 14 passed, 0 failed
+test_ai_r3_attack.gd @ 144: exit=0 RESULT: 14 passed, 0 failed
+test_ai_r4_lose.gd @ 30: exit=0 RESULT: 26 passed, 0 failed
+test_ai_r4_lose.gd @ 60: exit=0 RESULT: 26 passed, 0 failed
+test_ai_r4_lose.gd @ 144: exit=0 RESULT: 26 passed, 0 failed
+test_ai_r5_cover.gd @ 30: exit=0 RESULT: 25 passed, 0 failed
+test_ai_r5_cover.gd @ 60: exit=0 RESULT: 25 passed, 0 failed
+test_ai_r5_cover.gd @ 144: exit=0 RESULT: 25 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 30: exit=0 RESULT: 17 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 60: exit=0 RESULT: 17 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 144: exit=0 RESULT: 17 passed, 0 failed
+test_ai_r7_stop.gd @ 30: exit=0 RESULT: 51 passed, 0 failed
+test_ai_r7_stop.gd @ 60: exit=0 RESULT: 51 passed, 0 failed
+test_ai_r7_stop.gd @ 144: exit=0 RESULT: 51 passed, 0 failed
+test_ai_r8_determinism.gd @ 30: exit=0 RESULT: 7 passed, 0 failed
+test_ai_r8_determinism.gd @ 60: exit=0 RESULT: 7 passed, 0 failed
+test_ai_r8_determinism.gd @ 144: exit=0 RESULT: 7 passed, 0 failed
+OK  test_hit_flash.gd @ 30: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_hit_flash.gd @ 60: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_hit_flash.gd @ 144: exit=0 PASS=50 (baseline 50) FAIL=0
+OK  test_materials.gd @ 60: exit=0 PASS=76 (baseline 76) FAIL=0
+OK  check_tools_parse.gd @ 60: exit=0 PASS=9 (baseline 9) FAIL=0
+OK  check_a3_assets.gd @ 60: exit=0 PASS=18 (baseline 18) FAIL=0
+OK  test_sound_triggers.gd @ 60: exit=0 PASS=8 (baseline 8) FAIL=0
+OK  test_cover_hit_burst_config.gd @ 60: exit=0 PASS=128 (baseline 128) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 30: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 60: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_cover_hit_burst_state.gd @ 144: exit=0 PASS=82 (baseline 82) FAIL=0
+OK  test_damage_smoke_config.gd @ 60: exit=0 PASS=76 (baseline 76) FAIL=0
+OK  test_damage_smoke_state.gd @ 30: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_damage_smoke_state.gd @ 60: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_damage_smoke_state.gd @ 144: exit=0 PASS=81 (baseline 81) FAIL=0
+OK  test_clip_readback.gd @ 60: exit=0 PASS=49 (baseline 49) FAIL=0
+OK  test_anim_states.gd @ 30: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_states.gd @ 60: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_states.gd @ 144: exit=0 PASS=34 (baseline 34) FAIL=0
+OK  test_anim_edges.gd @ 60: exit=0 PASS=27 (baseline 27) FAIL=0
+OK  test_pins.gd @ 60: exit=0 PASS=11 (baseline 11) FAIL=0
+BASELINE: 0 of 21 runs differ
+starter check_e1_can_see: exit=1 RESULT: FAIL (1 failure(s))
+solution check_e1_can_see: exit=0 RESULT: PASS (0 failure(s))
+starter check_e2_choose_state: exit=1 RESULT: FAIL (5 failure(s))
+solution check_e2_choose_state: exit=0 RESULT: PASS (0 failure(s))
+starter check_e3_cover_point: exit=1 RESULT: FAIL (6 failure(s))
+solution check_e3_cover_point: exit=0 RESULT: PASS (0 failure(s))

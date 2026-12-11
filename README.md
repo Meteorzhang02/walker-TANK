@@ -2,9 +2,72 @@
 
 A tank-battle game in Godot: you drive **YunqiZ** through a ruined brick battlefield and destroy three enemy tanks.
 
-- **Film (Assignment 6):** see [Film (A6)](#film-a6) below.
-- **Starting point:** my own Assignment 2–5 game in this repository (A6 starts from tag a5, `b4fe9d8`).
+- **Film (Assignment 9):** see [Film (A9)](#film-a9) below.
+- **Starting point:** my own Assignment 2–8 game in this repository (A9 starts from tag a8, `13f70c2`).
 - **Engine:** Godot 4.7.2 stable. **Renderer:** Forward+ (engine default). 2D: 1280×720, stretch `canvas_items`.
+
+## Assignment 9 — teaching an enemy-tank state machine
+
+### What Assignment 9 added
+
+- **Enemy tank FSM** (`scripts/ai/enemy_fsm.gd`, called from `scripts/enemy.gd` `_think()` after the old guard): four states — `PATROL`, `CHASE`, `ATTACK`, `TAKE_COVER` — chosen from a priority table on a 0.1 s decision clock accumulated from physics `delta`; hysteresis (sight 420/480 px, attack 300/340 px); 2.0 s `LOSE_TIME`; cover on the far side of the nearest standing wall; a detour round a wall's end for tanks blocked against it (from my playtest, rule R11). It replaces the old random wander that aimed through walls.
+- **Determinism for tests:** `rng_seed` per enemy, `ai_seed` in `main.gd` (`-1` keeps the game random).
+- **Debug view:** `scripts/ai/ai_debug_draw.gd`, toggled with **F3** (see below).
+- **Second scenario:** `scenes/ai_cover_yard.tscn` (one enemy, three walls), through layout exports in `main.gd`; `main.tscn` is unchanged.
+- **Tests:** 12 AI test files in `tests/test_ai_*.gd` (pin, R1–R8, F2 hysteresis, debug view, R11), `tests/cost_ai.gd`, `scripts/run-baseline.sh` (the 21 earlier runs), `scripts/mutate_ai.sh` (9 deliberate FSM mutations, all caught).
+- **Teaching package** in `teach/` (MIT licence): `starter/` and `solution/` (standalone Godot projects, greybox only), three exercise checks, `TUTORIAL.md`, `DEBUGGING.md`, `REPORT.md`.
+- **Records:** `CHANGE-BRIEF.md` (with revisions R1–R6), `TEST-REPORT.md`, `FRICTIONAL.md`, `SOURCES.md`, prompts and session results in `prompts/a9/`.
+
+### Run (Windows, Git Bash, repo root)
+
+```bash
+export GODOT="/d/CSYE7270/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"   # your own path
+"$GODOT" --headless --path . --import            # once after cloning
+"$GODOT" --path .                                # the game (scenes/main.tscn)
+"$GODOT" --path . res://scenes/ai_cover_yard.tscn   # the second scenario
+```
+
+Checks:
+
+```bash
+bash scripts/run-baseline.sh                                  # 21 earlier runs, compared with logs/a9-baseline.txt
+for t in pin r1_notice r2_wall r3_attack r4_lose r5_cover r6_wall_loss r7_stop r8_determinism f2_hysteresis debug r11_unstick; do
+  for fps in 30 60 144; do bash scripts/run-test.sh test_ai_$t.gd $fps > /dev/null; echo "$t @ $fps: exit=$?"; done
+done
+bash scripts/run-test.sh cost_ai.gd 60 300                    # cost, worst case (brief R4)
+bash scripts/import-teach.sh                                  # teaching projects, once
+GODOT_PROJECT=teach/solution bash scripts/run-test.sh check_e1_can_see.gd 60   # must PASS (also e2, e3)
+GODOT_PROJECT=teach/starter  bash scripts/run-test.sh check_e1_can_see.gd 60   # must FAIL on an assertion
+```
+
+### Controls
+
+As before: WASD / arrows move, mouse aims, left mouse / Space fires, Esc / P pauses, M / N mute music / SFX, R restarts after victory.
+
+**Vsync debug key: F9**, in `previews/price_scene.tscn` only. It is used for the FPS comparison; the game itself has no such key. Keys 0–3 switch that scene's price modes.
+
+- **F3:** toggle the AI debug view.
+
+### Debug view (F3)
+
+Off at start. For each enemy: its state name; the 420 px sight and 300 px attack circles; a line to YunqiZ, green when the tank sees him and red when a wall blocks the ray; a cross at the chosen cover point in `TAKE_COVER`. It only reads enemy state (`tests/test_ai_debug.gd`).
+
+### Known limitations (A9)
+
+- No pathfinding: the detour goes round one wall's end.
+- Sight is a single ray to YunqiZ's centre, thinner than a tank.
+- Cost measured headless on one machine (i7-12700H): 0.0143 ms per enemy per physics tick at 12 enemies; debug-view and GPU cost not measured.
+- **No tryout took place;** the tutorial's effectiveness is a prediction (`teach/REPORT.md`).
+- The Challenge in the tutorial is not checked headlessly.
+- `scripts/run-test.sh` defaults to my Godot path; set `GODOT` on another machine.
+
+### Film (A9)
+
+- **Watch:** [Google Drive](https://drive.google.com/file/d/1Qnj3EPgUdQTC7otHo0eOAaJNeFz4ULRG/view?usp=sharing) — `walker-tank-a9-fsm.mp4`
+- **Length / size:** 7:30 (449.93 s), 3840×2160 landscape, 30 fps
+- **SHA-256:** `3f869e03dabe526197721384733152f98ec5ee3224fa6102c6db3844fc9bd0ea`
+- **Revision shown:** `bb15755` (game source last changed at `373d2bc`; later commits add documentation, prompts and film records only).
+- The MP4 is kept out of Git. Records: `youtube/walker-tank-a9-fsm/` (BUILD-LOG, FACTCHECK, beat sheet, coverage, QC); prompts: `prompts/a9/film-prompt.md`, `prompts/a9/film-fix-1.md`.
 
 ## Assignment 6 — particle effects
 

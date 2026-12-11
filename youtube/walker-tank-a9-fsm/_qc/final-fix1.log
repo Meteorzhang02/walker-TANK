@@ -1,0 +1,78 @@
+start 18:28:25
+[typecheck] wrote D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\TYPECHECK.md
+[typecheck] §8.10 [B28] narration recites the card (0.84) — discuss it, don't read it
+[typecheck] §8.10 [B30] narration recites the card (0.97) — discuss it, don't read it
+[typecheck] §8.10 B00: SKIP
+[typecheck] §8.10 B01: SKIP
+[typecheck] §8.10 B02: SKIP
+[typecheck] §8.10 B03: SKIP
+[typecheck] §8.10 B04: SKIP
+[typecheck] §8.10 B05: SKIP
+[typecheck] §8.10 B06: 0.69
+[typecheck] §8.10 B07: SKIP
+[typecheck] §8.10 B08: SKIP
+[typecheck] §8.10 B09: SKIP
+[typecheck] §8.10 B10: SKIP
+[typecheck] §8.10 B11: SKIP
+[typecheck] §8.10 B12: SKIP
+[typecheck] §8.10 B13: SKIP
+[typecheck] §8.10 B14: SKIP
+[typecheck] §8.10 B15: SKIP
+[typecheck] §8.10 B16: SKIP
+[typecheck] §8.10 B17: SKIP
+[typecheck] §8.10 B18: SKIP
+[typecheck] §8.10 B19: SKIP
+[typecheck] §8.10 B20: SKIP
+[typecheck] §8.10 B21: SKIP
+[typecheck] §8.10 B22: SKIP
+[typecheck] §8.10 B23: SKIP
+[typecheck] §8.10 B24: SKIP
+[typecheck] §8.10 B25: SKIP
+[typecheck] §8.10 B26: SKIP
+[typecheck] §8.10 B27: SKIP
+[typecheck] §8.10 B28: 0.84  ← ADVISORY
+[typecheck] §8.10 B29: 0.70
+[typecheck] §8.10 B30: 0.97  ← ADVISORY
+[typecheck] §8.10 BHTF: SKIP
+[typecheck] §8.10 BOUT: SKIP
+[typecheck] GATE T: PASS
+[art] compiled B00  VIDEO    17.6s  ← B00.mp4
+[art] compiled B01  VIDEO    20.3s  ← B01.mp4
+[art] compiled B02  MANIM    14.3s  ← B02.mp4
+[art] compiled B03  MANIM    15.5s  ← B03.mp4
+[art] compiled B04  MANIM    16.8s  ← B04.mp4
+[art] B05: clip 15.6s center-cut to 12.3s (skip 1.6s head/tail)
+[art] compiled B05  MANIM    12.3s  ← B05.mp4
+[art] compiled B06  VIDEO    23.8s  ← B06.mp4
+[art] compiled B07  VIDEO    12.8s  ← B07.mp4
+[art] compiled B08  VIDEO    16.0s  ← B08.mp4
+[art] compiled B09  VIDEO     9.2s  ← B09.mp4
+[art] compiled B10  VIDEO    14.7s  ← B10.mp4
+[art] compiled B11  VIDEO     7.8s  ← B11.mp4
+[art] compiled B12  VIDEO    15.3s  ← B12.mp4
+[art] compiled B13  VIDEO    12.9s  ← B13.mp4
+[art] compiled B14  VIDEO    12.2s  ← B14.mp4
+[art] compiled B15  VIDEO     5.9s  ← B15.mp4
+[art] compiled B16  VIDEO    10.4s  ← B16.mp4
+[art] compiled B17  VIDEO    10.4s  ← B17.mp4
+[art] compiled B18  VIDEO    11.0s  ← B18.mp4
+[art] compiled B19  VIDEO    15.5s  ← B19.mp4
+[art] compiled B20  VIDEO    10.3s  ← B20.mp4
+[art] compiled B21  VIDEO     5.5s  ← B21.mp4
+[art] compiled B22  VIDEO    12.0s  ← B22.mp4
+[art] compiled B23  VIDEO     3.9s  ← B23.mp4
+[art] compiled B24  VIDEO    21.3s  ← B24.mp4
+[art] compiled B25  VIDEO    14.0s  ← B25.mp4
+[art] compiled B26  VIDEO     7.7s  ← B26.mp4
+[art] compiled B27  VIDEO    17.3s  ← B27.mp4
+[art] compiled B28  VIDEO    19.5s  ← B28.mp4
+[art] compiled B29  VIDEO    16.0s  ← B29.mp4
+[art] compiled B30  VIDEO    23.5s  ← B30.mp4
+[art] compiled BHTF  VIDEO    16.6s  ← BHTF.mp4
+[art] compiled BOUT  MANIM     7.6s  ← BOUT.mp4
+[art] motion histogram: video:20  remotion:8  graphic:5
+[art] SKIN LINT: BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro
+[art] build stamp → beat_sheet.json (33/33 filled)
+[art] wrote D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a9-fsm\exports\landscape\walker-tank-a9-fsm.mp4  (449.9s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 33/33 filled — B00:VIDEO B01:VIDEO B02:MANIM B03:MANIM B04:MANIM B05:MANIM B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO B18:VIDEO B19:VIDEO B20:VIDEO B21:VIDEO B22:VIDEO B23:VIDEO B24:VIDEO B25:VIDEO B26:VIDEO B27:VIDEO B28:VIDEO B29:VIDEO B30:VIDEO BHTF:VIDEO BOUT:MANIM
+EXPORT_EXIT=0 end 18:40:26

@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+E1 can_see: open 200 px, behind a wall 200 px, open 500 px
+PASS  scene ran its decision tick (open, 200 px)
+PASS  open ground at 200 px: the tank sees YunqiZ
+PASS  the wall between them is intact (stage 0)
+PASS  intact wall between them at 200 px: the tank does not see YunqiZ
+PASS  open ground at 500 px: the tank does not see YunqiZ
+RESULT: PASS (0 failure(s))
+exit=0

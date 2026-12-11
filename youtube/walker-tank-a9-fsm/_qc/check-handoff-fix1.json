@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "game": "walker-TANK",
+  "implemented_features": 9,
+  "planned_features": 1,
+  "evidence_intervals": 9,
+  "captures": {
+    "s1": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 22.533333
+    },
+    "s2": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 24.166667
+    },
+    "stuck_after": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 13.033333
+    },
+    "hyst": {
+      "width": 3840,
+      "height": 2160,
+      "duration_s": 11.166667
+    }
+  },
+  "scope": "Structural/media evidence only; visual truth, inventory completeness, native render provenance and final-film QC still require review."
+}

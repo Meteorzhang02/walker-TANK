@@ -29,3 +29,7 @@ youtube/*/media/
 youtube/*/node_modules/
 *.mp4
 *.mp3
+prompts/a9/film-fix-1.jsonl
+prompts/a9/film-session.jsonl
+prompts/a9/session-11.jsonl
+prompts/a9/session-8.jsonl

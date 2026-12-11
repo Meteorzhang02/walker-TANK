@@ -630,3 +630,9 @@ How the design went, in order. **Retrospective note:** this log was put together
 - The F.E.A.R. source URL I gave (alumni.media.mit.edu) now returns 404. The agent checked the quotes through the Internet Archive; I asked for a fix to show GDC Vault and a working mirror (`prompts/a9/film-fix-1.md`).
 - My recheck in play after the R11 fix (yard, F3 on): the tank followed the wall to its end, came round and kept chasing; it did not get stuck.
 - `teach/REPORT.md` and `TEST-REPORT.md` drafted by Claude chat from my logs and observations; I checked them. No tryout took place, and REPORT labels every effectiveness claim as predicted.
+
+### 2026-12-11 — final film
+
+- Film fix 1 (`prompts/a9/film-fix-1.md`, 56 turns): the F.E.A.R. card now shows GDC Vault and a working mirror; the agent opened both and found the quotes word for word in the mirror PDF. Only that card changed; the audio is bit-identical; every gate passes.
+- Final master: `walker-tank-a9-fsm.mp4`, 7:30, 3840×2160, SHA-256 3f869e03…d0ea (I checked it with `sha256sum`), revision bb15755 on screen. I watched the film; no problems. Uploaded to Google Drive (link in README).
+- Transcripts over 1 MB (the film runs) are committed as labelled excerpts (`*.excerpt.jsonl`); the full files stay on my machine.
