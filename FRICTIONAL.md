@@ -636,6 +636,18 @@ How the design went, in order. **Retrospective note:** this log was put together
 - Film fix 1 (`prompts/a9/film-fix-1.md`, 56 turns): the F.E.A.R. card now shows GDC Vault and a working mirror; the agent opened both and found the quotes word for word in the mirror PDF. Only that card changed; the audio is bit-identical; every gate passes.
 - Final master: `walker-tank-a9-fsm.mp4`, 7:30, 3840×2160, SHA-256 3f869e03…d0ea (I checked it with `sha256sum`), revision bb15755 on screen. I watched the film; no problems. Uploaded to Google Drive (link in README).
 - Transcripts over 1 MB (the film runs) are committed as labelled excerpts (`*.excerpt.jsonl`); the full files stay on my machine.
+
+## Assignment 10 — final project
+
+- 2026-12-16: Claude chat drafted CHANGE-BRIEF.md from my A8/A9 records. I checked it against the code with grep:
+  the FSM's read-only property is `state` (enemy_fsm.gd line 46); there is a VICTORY screen but no lose state,
+  because YunqiZ respawns.
+- Rejected the draft's audit target (cover wall destroyed while in TAKE_COVER): A9's test_ai_r6_wall_loss.gd
+  already covers it. Chose YunqiZ's respawn instead, which no A9 test exercises. (PF)
+- Decided: Windows Desktop, Forward+, no renderer switch; install export templates (67 GB free on D:);
+  keep respawn and mark the lose screen as changed in the pitch ledger.
+- 2026-12-16: Verified the APPDATA backstop on Windows: user:// moves from C:/Users/HP/AppData/Roaming/...
+  to D:/CSYE7270/assignment2/scratch-appdata/... (evidence/a10/appdata-backstop.txt).
 - 2026-12-16: Planned to prove test isolation by comparing the whole real user-data folder
   (%APPDATA%/Godot/app_userdata/walker-TANK) before and after the tests.
   The snapshot (evidence/a10/real-userdir-before.txt, 81 files) showed Godot writes logs/ and shader_cache/
