@@ -636,3 +636,12 @@ How the design went, in order. **Retrospective note:** this log was put together
 - Film fix 1 (`prompts/a9/film-fix-1.md`, 56 turns): the F.E.A.R. card now shows GDC Vault and a working mirror; the agent opened both and found the quotes word for word in the mirror PDF. Only that card changed; the audio is bit-identical; every gate passes.
 - Final master: `walker-tank-a9-fsm.mp4`, 7:30, 3840×2160, SHA-256 3f869e03…d0ea (I checked it with `sha256sum`), revision bb15755 on screen. I watched the film; no problems. Uploaded to Google Drive (link in README).
 - Transcripts over 1 MB (the film runs) are committed as labelled excerpts (`*.excerpt.jsonl`); the full files stay on my machine.
+- 2026-12-16: Planned to prove test isolation by comparing the whole real user-data folder
+  (%APPDATA%/Godot/app_userdata/walker-TANK) before and after the tests.
+  The snapshot (evidence/a10/real-userdir-before.txt, 81 files) showed Godot writes logs/ and shader_cache/
+  there on every unoverridden run: a log from my own print_user_dir run appeared at 17:33.
+  So a whole-folder diff could never pass. I changed the check to ignore those two folders.
+  I predicted 0 files would remain; 2 did: vulkan/pipelines.forward_plus.*.cache (game and editor,
+  last changed Nov 21 and Nov 6). They are pipeline caches rewritten whenever a window renders, so
+  they would fail the check after my own playtest for a reason unrelated to saving. Excluded vulkan/ too.
+  scripts/check-real-save.sh now compares everything else; before any save code it reports 0 files. (PA)
