@@ -1,0 +1,63 @@
+Read CLAUDE.md first, then README.md, GDD.md, CHANGE-BRIEF.md (section 3 is
+the contract for this run and must not be edited), HANDOFF.md if it exists,
+project.godot, scripts/main.gd, scripts/ai/enemy_fsm.gd, and the tests that
+play a round to the end: tests/cost_ai.gd, tests/test_ai_pin.gd,
+tests/test_ai_r7_stop.gd, tests/test_sound_triggers.gd.
+
+Every Godot run goes through the scratch wrapper, never bare:
+  bash scripts/with-scratch.sh bash scripts/run-test.sh <test>.gd <fps>
+  bash scripts/with-scratch.sh bash scripts/run-baseline.sh
+  bash scripts/import-game.sh
+First run the baseline and the 12 A9 AI tests at 60; if any fails, stop
+and report.
+
+Task: persistence of the best round time, exactly as CHANGE-BRIEF.md
+section 3 specifies. Propose the smallest plan first and wait for my
+approval: files and nodes to add or change, what must not change, and the
+checks that prove it. Do not edit yet.
+
+After I approve, implement only this:
+1. scripts/save_store.gd: class SaveStore (RefCounted). `path` is
+   injectable; an empty path means "save nothing". load() reads
+   `version` before any other field, validates the whole file into a
+   candidate before touching live state, and returns a status
+   (MISSING, LOADED, CORRUPT, NEWER, UNREADABLE). Corrupt: copy the file
+   once to save.corrupt.json, warn, defaults. Newer: warn, defaults, and
+   no write for the rest of the session. save() writes save.json.tmp,
+   closes it, then renames it over save.json; on any failure push_warning,
+   keep the value in memory, keep playing.
+2. main.gd: the round time is counted in physics ticks from the round
+   start to the third enemy destroyed, stored as seconds. Test mode means
+   the process was started with --script (OS.get_cmdline_args()); in
+   test mode the default path is "" unless a test sets it before the
+   scene enters the tree. Outside test mode the path is user://save.json.
+   The VICTORY screen shows this round's time and the best, and says when
+   it is a new best. Round start is the first physics tick for now; the
+   menu run will move it, so say so in HANDOFF.md.
+3. tests/test_save_store.gd (paths under user://test-saves/, cleaned at
+   start): round trip; two saves in a row read back the second value
+   (CHANGE-BRIEF F1); missing; corrupt (not JSON, not an object, version
+   missing, version not an integer, best_time_s a string, negative, zero);
+   a version-1 file with a bad field leaves an already-loaded live best
+   unchanged; newer version: file byte-identical after a better round is
+   offered; unwritable (a path whose parent is an existing file).
+4. tests/test_save_isolation.gd: record whether user://save.json exists
+   and its bytes, play main.tscn to VICTORY without setting a path,
+   assert user://save.json is unchanged. I will run this one myself
+   without the wrapper, against the real folder; you run it only through
+   the wrapper.
+Tests read only the file at the path they injected, SaveStore's returned
+status and its public best value, and main's recorded round time; never
+private fields.
+
+Then run through the wrapper: bash scripts/import-game.sh; test_save_store
+and test_save_isolation at 60; the baseline; the 12 A9 AI tests at 30, 60
+and 144. Paste the real output. A run is clean only if every test exits 0
+and its log has no "SCRIPT ERROR", "SHADER ERROR" or "Failed loading
+resource" line; list any other "ERROR:" line and say what it means.
+
+Write HANDOFF.md: files changed, exact commands and real results, what the
+next run (menus) may rely on, what is unverified. Use Godot 4.7.2 API; if
+unsure something exists, say so instead of guessing. Do not open a Godot
+window. Do not commit. Never write outside the repository except through
+the wrapper's scratch folder.
