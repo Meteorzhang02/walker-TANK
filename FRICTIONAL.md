@@ -718,3 +718,14 @@ How the design went, in order. **Retrospective note:** this log was put together
   added evidence/.gdignore, as design/ already has.
 - My gate: run-a10-checks.sh CLEAN; isolation against the real folder UNCHANGED versus the after-playtest
   snapshot (my 57.72 s save untouched); read the player.gd diff: aim only, the move line unchanged.
+- 2026-12-16, my second playtest, keyboard only (no mouse at all): menu with Up/Down/Enter, Q/E aim, WASD move,
+  Space fire, Esc pause and Resume, won in 69.58 s, Main menu, Quit. Keyboard-only play now works. Q/E at
+  180 deg/s feels right, so I kept it. VICTORY shows "Time: 69.58 s" and "Best: 57.72 s" (no NEW BEST, slower);
+  the real save.json still holds 57.7166666666667. The key hint fits on one line.
+- Held Space through the last kill and 2 s into VICTORY: Play again was not pressed. With the guard in place this
+  cannot tell whether the guard is needed (the headless test passed without it). Decision: keep the guard, a few
+  lines with no side effect, and say in TEST-REPORT that no test or playtest shows it is necessary. (IJ)
+- New bug found by playing (evidence/a10/human-check/06-keyboard-victory-respawn-overlap.png): YunqiZ was
+  destroyed at about the same moment as the last enemy, and "YunqiZ destroyed - respawning" is drawn across the
+  VICTORY panel with an empty health bar. Respawn has now met two systems badly: pause (he respawns while paused)
+  and the round end (respawn starts after VICTORY). Both go to the run-3 respawn audit. (PA)
