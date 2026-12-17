@@ -1,3 +1,267 @@
+# Run 3 plan (respawn audit, regression test, fix A and B) — written before any edit
+
+Prompt: `prompts/a10/prompt-3-respawn-audit.txt`. Starting `bash scripts/run-a10-checks.sh` (this session, before any
+edit): **OVERALL: CLEAN** (menu 17, pause 33, victory_keys 13, keyboard_aim 11, accept_guard 14 at 30/60/144;
+test_respawn_rules SKIP ×3 as expected; save 57 / 5; 12 AI tests same counts; `BASELINE: 0 of 21 runs differ`).
+
+## What the code does today (read, not yet run)
+
+- **Death:** `tank.gd` `take_damage()` → `die()` sets `is_dead`, emits `destroyed`. The body keeps its collision shape
+  (layer 2) while dead. `main.gd` `_on_player_destroyed()` (line 360): music stops, `message.text = "YunqiZ destroyed -
+  respawning"`, `message.visible = true`, then `await get_tree().create_timer(2.0).timeout`; afterwards
+  `if level_won or not player.is_dead: return`, else `player.reset_full(SPAWN)` (SPAWN = (150, 610), line 14),
+  message hidden, music restarts. `reset_full()` gives 1.0 s of `invuln_left`.
+- **Bug A (by reading):** `create_timer(2.0)` defaults to `process_always = true` and process (not physics) time, so it
+  counts while the tree is paused.
+- **Bug B (by reading):** the win branch (`_on_enemy_destroyed`, line 375) never touches `message`; the respawn
+  coroutine returns early on `level_won` **without hiding the message**, so the message stays over VICTORY whenever
+  YunqiZ died up to 2 s before the win, on the winning tick, or (order: last enemy first) just after it. The respawn
+  itself is already skipped after a win, so I expect the "does not respawn" part of test 2 to pass on the unchanged code
+  and the "message not visible" part to fail.
+- **Enemies while YunqiZ is dead:** `enemy.gd` `_think()` returns before `fsm.tick()` when `target.is_dead`, with
+  `move_dir = 0`. So the FSM (decision clock, `_decisions`, LOSE_TIME) is frozen for the 2 s and the enemies stand still;
+  after the respawn they resume with the state they had at the death. Brief prediction 1 ("drives to his death position
+  for up to LOSE_TIME") is therefore expected to be wrong in its first half; the audit will show it.
+- **Seeds:** earlier tests set `main.ai_seed` before `add_child`; enemy *i* gets `rng_seed = ai_seed + i` (`main.gd`
+  line 128). So the audit uses 5 fixed seeds, no repeated-run fallback.
+
+## Steps
+
+1. `tests/audit_respawn.gd` (new): measures, prints one `TABLE` line per measurement, asserts nothing, exits 0.
+   Seeds 3101, 3202, 3303, 3404, 3505. main.tscn as in the game (`add_child`, `current_scene`). YunqiZ destroyed and
+   enemies destroyed only through public `take_damage(100000)` (SETUP, printed); pause only by the injected `pause`
+   action; shells detected by connecting to each new shell's `body_entered` (read only). a) pause, b) round end (two
+   orders on the same tick: YunqiZ first / last enemy first), c) spawn camping from FIX (870, 140) once any enemy is in
+   ATTACK, 600 ticks, d) overlap over 1800 ticks (body width = 2 × `RADIUS` = 33.2 px). Run at 30, 60, 144; copy the three
+   logs to `evidence/a10/audit/before/` with Read and Write.
+2. `tests/test_respawn_rules.gd` (new): the three rules from the prompt (plus, in rule 2, the case YunqiZ destroyed
+   30 ticks before the win, which is what the playtest screenshot shows). Unpaused time counted per physics tick from
+   the tree's paused flag; tolerance 2 ticks. Run at 60 before any fix; rules 1 and 2 must FAIL, else STOP. Copy the log
+   to `evidence/a10/audit/before/`.
+3. Fix in `scripts/main.gd` only: replace the `create_timer` await with a physics-tick countdown in main's
+   `_physics_process` (main is PROCESS_MODE_ALWAYS, so it skips ticks while `get_tree().paused`), length
+   `roundi(2.0 × Engine.physics_ticks_per_second)` = 120 ticks (physics is 60 Hz at every --fixed-fps). Win branch:
+   cancel the countdown and hide the message; `_on_player_destroyed` after `level_won` does not show the message or
+   start a countdown.
+4. Rerun audit and test_respawn_rules at 30/60/144, then run-a10-checks.sh. Before/after tables in HANDOFF.md.
+
+Must not change: `enemy.gd`, `enemy_fsm.gd`, `tank.gd`, `player.gd`, anything about spawn camping or overlap, earlier
+tests and their counts, `CHANGE-BRIEF.md`, `shaders/`.
+
+# HANDOFF — A10 run 3: respawn audit, regression test, fix A and B
+
+Done in the prompt's order: audit and regression test on the unchanged code, then the fix, then reruns. No stop condition
+was hit. Nothing is committed. Step 2's gate held: on the unchanged code `test_respawn_rules` at 60 gave
+`RESULT: 23 passed, 5 failed`, with rule 1 (2 checks) and rule 2 (3 checks, one per variant) failing and rule 3 passing.
+
+## Files changed
+
+| File | Change |
+|---|---|
+| `scripts/main.gd` | `RESPAWN_TIME := 2.0`; `_respawn_left` (physics ticks left, 0 = none pending). `_physics_process` counts it down only while `not get_tree().paused` and calls the new `_respawn_player()` at 0 (the old post-await body, unchanged: `if level_won or not player.is_dead: return`, `reset_full(SPAWN)`, hide message, music, HUD). `_on_player_destroyed`: HUD update, then `if level_won: return` (no message, no wait), else music stop + message + `_respawn_left = roundi(2.0 × physics_ticks_per_second)` = 120. The `create_timer(2.0)` await is gone. Win branch of `_on_enemy_destroyed`: `_respawn_left = 0`, `message.visible = false`. |
+| `tests/audit_respawn.gd` (new, + `.uid`) | measures a) to d), prints `TABLE` lines, asserts nothing, `quit(0)`. |
+| `tests/test_respawn_rules.gd` (new, + `.uid`) | 28 checks (below). Already listed in `run-a10-checks.sh` (it showed SKIP before). |
+| `evidence/a10/audit/before/` (new) | `game_audit_respawn_{30,60,144}fps.log` and `game_test_respawn_rules_60fps.log`: the "before" numbers, copied with Read/Write right after the runs. Do not overwrite them. |
+| `HANDOFF.md` | the plan above and this section. |
+
+Not touched: `enemy.gd`, `enemy_fsm.gd`, `tank.gd`, `player.gd`, `cover.gd`, `save_store.gd`, `menu.gd`, `project.godot`,
+`run-a10-checks.sh`, `shaders/`, `CHANGE-BRIEF.md`, every earlier test, `teach/`.
+
+**One change to the audit script after the "before" runs:** in a), the after-Resume tick counter missed the first
+unpaused tick (`prev_paused` was not refreshed inside `_toggle_pause`), so the first "after" run printed 119 where
+`test_respawn_rules` counted 120 for the same case. I added `prev_paused = paused` after Resume and reran all three
+"after" runs. The "before" runs never reached that branch (YunqiZ had already respawned during the pause), so their
+numbers are unaffected; the comment in the script says so.
+
+## Fixtures
+
+Seeds 3101, 3202, 3303, 3404, 3505 through `main.ai_seed` (enemy *i* gets `rng_seed = ai_seed + i`), so the 5-seed
+option applied, not the 5-repeated-runs fallback. main.tscn is opened as in the game. YunqiZ and enemies are destroyed only by
+`take_damage(100000)`. Pause and Resume happen only through the injected `pause` action. Shell contacts are counted by
+connecting to each new shell's `body_entered` (through `fx_layer.child_entered_tree`). In c), YunqiZ is placed at
+(870, 140) before the first tick; in rule 3 he is moved to (300, 640) and this is printed. **Every number below is
+identical at 30, 60 and 144 and for all 5 seeds unless a value is given per fps.**
+
+## a) Pause — before / after
+
+| | 30 fps | 60 fps | 144 fps |
+|---|---|---|---|
+| **before**: respawned while paused? | **YES**, paused tick 118 | **YES**, paused tick 120 | **YES**, paused tick 120 |
+| before: game time he was dead | 1 tick (0.017 s): 1 unpaused tick, then the pause | same | same |
+| before: message at end of the 300-tick pause | hidden (he had respawned) | hidden | hidden |
+| **after**: respawned while paused? | **no** (300 paused ticks) | no | no |
+| after: respawn, in unpaused ticks since the kill | **120 (2.000 s)** | 120 | 120 |
+| after: message during the pause | visible to the end | visible | visible |
+
+## b) Round end — before / after (3 variants × 5 seeds × 3 fps = 45 rows each)
+
+| | before | after |
+|---|---|---|
+| `level_won` | true in all 45 | true in all 45 |
+| YunqiZ respawned after VICTORY | no in all 45 | no in all 45 |
+| respawn message visible (of 300 ticks after the win) | **300/300, over the visible VICTORY panel, in all 45** | **0/300 in all 45** |
+
+Variants: `player_first` (same tick, YunqiZ then e2), `enemy_first` (same tick, e2 then YunqiZ), `player_30_before`
+(YunqiZ 30 ticks before e2, the case in the playtest screenshot). **Finding:** the respawn itself was already blocked
+after a win (`if level_won ... return` after the await). Bug B was only the message: the early return never hid it, and
+nothing in the win branch did either.
+
+## Regression test `test_respawn_rules.gd` (28 checks)
+
+Before the fix (60 fps, `evidence/a10/audit/before/game_test_respawn_rules_60fps.log`):
+```
+FAIL  1: YunqiZ does not respawn during 300 paused ticks (5.0 s) | respawned on paused tick 120
+FAIL  1: after Resume YunqiZ respawns after 2.0 s of unpaused time (120 +- 2 ticks) | got -1, respawned while paused: true
+FAIL  2 same tick, YunqiZ first: the respawn message is not visible on any of the 300 ticks | visible on 300 ticks, text "YunqiZ destroyed - respawning"
+FAIL  2 same tick, last enemy first: the respawn message is not visible on any of the 300 ticks | visible on 300 ticks, ...
+FAIL  2 YunqiZ 30 ticks before: the respawn message is not visible on any of the 300 ticks | visible on 300 ticks, ...
+PASS  3: respawns after 2.0 s (120 +- 2 ticks) | got 121
+RESULT: 23 passed, 5 failed
+```
+After the fix: `RESULT: 28 passed, 0 failed` at 30, 60 and 144. Rule 1 gives `got 120`, and rule 3 gives `got 120`
+(the old timer gave 121 at 60). The checks are: rule 1, no respawn on any of 300 paused ticks, then a respawn at 120 ± 2
+unpaused ticks after the kill, at SPAWN. Rule 2 (×3 variants): `level_won`, YunqiZ dead on all 300 ticks, message
+visible on 0 ticks, VICTORY shown. Rule 3: message visible while dead, respawn at 120 ± 2, at SPAWN with full health,
+message hidden afterwards.
+
+## c) Spawn camping (brief prediction 1), measured, not fixed
+
+Setup: YunqiZ at (870, 140). On the first tick some enemy was in ATTACK with `sees`, he was destroyed (e0 was the
+attacker; e2 was also in ATTACK), and the run went on for 600 ticks.
+
+| measurement | result |
+|---|---|
+| enemies moved while YunqiZ was dead | **0.00 px**, all enemies, all seeds |
+| respawn tick | before: 120 (30) / 121 (60, 144); after: 120 at every fps |
+| e0, e2 state sequence (after) | `0:ATTACK 125:CHASE 239:PATROL`; before: `127:CHASE 241:PATROL` (126/240 at 30). e1 stays `PATROL`. |
+| ticks from respawn to the first ATTACK on him (ATTACK, `sees`, ≤ 340 px) | **none** within the 480 ticks after the respawn |
+| shell contacts / damage events / enemy shots in his first 60 ticks after the respawn | 0 / 0 / 0 |
+| each enemy's minimum distance to the spawn (150, 610) | after: e0 645–890, e1 521–710, e2 615–702 px (before within 2 px of these); all > SIGHT_RANGE 420 |
+
+What it suggests:
+- **Prediction 1's first half is wrong.** While YunqiZ is dead, `enemy.gd` `_think()` returns before `fsm.tick()`
+  (`target.is_dead`), so enemies stand still and the FSM clock, `_decisions` and LOSE_TIME are frozen. Nobody drives to
+  the death position during the 2 s.
+- After the respawn, the FSM resumes with the state from before the death. Attackers stay in a stale ATTACK for 5–7
+  ticks (until the next decision tick), then CHASE toward the **death position**, and go to PATROL about 1.9 s later. So
+  "drives to his death position for up to LOSE_TIME" does happen, but after the respawn, not during the death. LOSE_TIME
+  counts only time when YunqiZ is alive and unpaused.
+- From this fixture there is no spawn camping. No patrol came within 420 px of the spawn in 600 ticks, for any seed.
+- **Normal play shows the other case (measured in d), with YunqiZ idle at the spawn):** he was destroyed at the spawn
+  in 4 of 5 seeds, at ticks 1121–1426. After every one of those respawns, an enemy was in ATTACK, `sees`, and within
+  340 px **on the first tick** (`attack+0`). The killer is frozen next to the spawn and resumes as soon as he respawns.
+  In seed 3404 he was destroyed again 461 ticks (7.7 s) later. The 1.0 s of `invuln_left` after `reset_full()`
+  protects him only for the first 60 ticks. Caveat: on that first tick `sees` is the stale value from before the death.
+  The distance is real. I did not measure separately whether the next decision tick kept ATTACK.
+  So spawn camping happens when YunqiZ dies **at or near the spawn**. An enemy that kills him elsewhere does not follow
+  him there.
+
+## d) Overlap: measured, not fixed (1800 ticks of normal play per seed)
+
+| seed | min enemy-enemy distance | ticks closer than body width 33.2 px (longest run) | ticks closer than hull sprite width 88.5 px | YunqiZ deaths |
+|---|---|---|---|---|
+| 3101 | 33.06 | 32 (1) | 1242 | 1 |
+| 3202 | 33.25 | 0 | 515 (517 at 30) | 1 |
+| 3303 | 32.10 | 28 (1) | 625 | 0 |
+| 3404 | 40.71 | 0 | 234 | 2 |
+| 3505 | 40.95 | 0 | 328 | 1 |
+
+What it suggests:
+- **The collision bodies do not really overlap.** The worst penetration is 1.1 px (32.10 vs 33.2) and never lasts more
+  than one tick. That is ordinary `move_and_slide` contact margin, not one tank driving through another.
+- **The sprites overlap often**, on 13–69 % of ticks. The hull sprite is about 88.5 px wide (texture width × 0.5,
+  padding included), while the collision circle is 33.2 px across (`RADIUS` 16.6). Two tanks touching bodies are drawn
+  heavily on top of each other. The closest pairs are PATROL/PATROL near the middle of the arena (around (580–680,
+  270–330)). This fits your screenshot note "two enemy tanks overlapping beside a wall". Possible directions for you to
+  decide: a larger collision radius, or separation steering in PATROL. Both touch `tank.gd` or the FSM, and I did not
+  change either.
+
+## Final `bash scripts/run-a10-checks.sh` output (full)
+
+```
+== import
+[  83% ] [90m[1mloading_editor_layout[22m | 编辑器布局就绪。[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+== new A10 tests (30/60/144)
+test_menu.gd @ 30: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 144: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_pause.gd @ 30: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 60: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 144: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_victory_keys.gd @ 30: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 60: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 144: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_keyboard_aim.gd @ 30: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 60: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 144: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_accept_guard.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_rules.gd @ 30: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 60: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 144: exit=0 errs=0 RESULT: 28 passed, 0 failed
+== save tests (60)
+test_save_store.gd @ 60: exit=0 errs=0 RESULT: 57 passed, 0 failed
+test_save_isolation.gd @ 60: exit=0 errs=0 RESULT: 5 passed, 0 failed
+== A9 AI tests (60)
+test_ai_pin.gd @ 60: exit=0 errs=0 RESULT: 56 passed, 0 failed
+test_ai_r1_notice.gd @ 60: exit=0 errs=0 RESULT: 48 passed, 0 failed
+test_ai_r2_wall.gd @ 60: exit=0 errs=0 RESULT: 9 passed, 0 failed
+test_ai_r3_attack.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_ai_r4_lose.gd @ 60: exit=0 errs=0 RESULT: 26 passed, 0 failed
+test_ai_r5_cover.gd @ 60: exit=0 errs=0 RESULT: 25 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_ai_r7_stop.gd @ 60: exit=0 errs=0 RESULT: 51 passed, 0 failed
+test_ai_r8_determinism.gd @ 60: exit=0 errs=0 RESULT: 7 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 60: exit=0 errs=0 RESULT: 19 passed, 0 failed
+test_ai_debug.gd @ 60: exit=0 errs=0 RESULT: 15 passed, 0 failed
+test_ai_r11_unstick.gd @ 60: exit=0 errs=0 RESULT: 24 passed, 0 failed
+== baseline
+BASELINE: 0 of 21 runs differ
+== OVERALL: CLEAN
+```
+
+Commands run in this session:
+- `run-a10-checks.sh` at the start: CLEAN, `test_respawn_rules` SKIP ×3.
+- `audit_respawn.gd` at 60 three times while writing it: a parse error (untyped `n`), then a run where the fps label
+  printed "?", then a run after I added d)'s respawn lines. Then the "before" runs at 30, 60 and 144.
+- `test_respawn_rules.gd` at 60 before the fix: 23/5.
+- After the fix: `test_respawn_rules` at 60, 30 and 144 (28/0 each); `audit_respawn` at 30, 60 and 144; the same three
+  again after the counter change; and the final `run-a10-checks.sh`.
+- Early in the session I ran one `ls … | head`, which broke the one-plain-command rule (a read-only listing).
+
+The new logs have only the known exit lines (`ObjectDB instances were leaked at exit`, `N resources still in use at exit`).
+
+## New untracked files to commit
+
+`tests/audit_respawn.gd` + `.uid`, `tests/test_respawn_rules.gd` + `.uid`, the four `evidence/a10/audit/before/*.log`,
+`logs/game_audit_respawn_{30,60,144}fps.log` (the "after" audit), and `logs/game_test_respawn_rules_{30,60,144}fps.log`.
+`prompts/a10/session-3.jsonl` was already untracked at the start. Many committed `logs/game_*.log` show as modified
+because the batch reruns overwrite them.
+
+## Unverified / for the human (by eye, in a window)
+
+- **A in a window:** let YunqiZ be destroyed, press Esc at once, and wait well over 2 s. He must stay a wreck under
+  PAUSED, with "YunqiZ destroyed - respawning" still shown. After Resume he must reappear about 2 s later, counting from
+  the death and excluding the pause. The music restarts on the respawn.
+- **B in a window:** be destroyed at about the same moment as the last kill. VICTORY must show without the respawn
+  message. The HUD health bar will still be empty, because he is destroyed. I left that alone, since it is the true
+  state. Say if you want the bar hidden or refilled on VICTORY.
+- **A behaviour change from the fix:** the wait is now 120 physics ticks, not 2 s of wall-clock process time. At
+  normal speed they are the same (the test measures 2.000 s at 30, 60 and 144). If the machine falls so far behind that
+  Godot drops physics steps (`max_physics_steps_per_frame`), the wait stretches with game time, as the rest of the game
+  does.
+- **Not tested:** the pause menu's Restart or Main menu while a respawn is pending. Both build a new main, so
+  `_respawn_left` starts at 0. This is from reading the code only.
+- **For your decision (measured, not fixed):** spawn camping after a death **at the spawn** (`attack+0` in 4 of 5
+  seeds in d), and the stale ATTACK → CHASE-to-death-position sequence after a respawn (c). Sprite overlap (d): the
+  hull sprite is about 2.7 × the collision circle's diameter. The sprite width counts the texture's transparent
+  padding, so the visible hull may be narrower. I did not check this by eye.
+
+---
+
 Run 2b first attempt stopped on the arrow-key conflict; the human chose option (b): `turret_left` / `turret_right` on Q / E only (`prompts/a10/prompt-2b-keyboard-v2.txt`).
 
 # Run 2b plan (keyboard aim, accept guard, time format) — written before any code edit

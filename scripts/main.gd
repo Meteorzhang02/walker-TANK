@@ -12,6 +12,7 @@ const SaveStoreScript := preload("res://scripts/save_store.gd")
 const MENU_SCENE := "res://scenes/menu.tscn"
 
 const SPAWN := Vector2(150, 610)
+const RESPAWN_TIME := 2.0           # seconds of game time (unpaused physics ticks) from YunqiZ destroyed to respawn
 const ENEMY_SPAWNS := [Vector2(1120, 140), Vector2(1090, 580), Vector2(660, 130)]
 const COVERS := [Vector2(320, 480), Vector2(300, 250), Vector2(560, 370), Vector2(820, 230),
 	Vector2(860, 500), Vector2(620, 610), Vector2(1040, 370)]
@@ -71,6 +72,9 @@ var sfx_btn: Button
 ## A10 run 2b accept guard: true while a ui_accept press that began before VICTORY / the pause menu opened is
 ## still held. While true, main._input() (before the GUI) swallows every ui_accept event; its release clears it.
 var _accept_blocked := false
+## A10 run 3: physics ticks left until YunqiZ respawns; 0 = no respawn pending. Counted down in main's
+## _physics_process only while the tree is unpaused (bug A), and cleared by the win (bug B).
+var _respawn_left := 0
 
 
 func _ready() -> void:
@@ -287,6 +291,12 @@ func shake(amount: float) -> void:
 func _physics_process(_delta: float) -> void:
 	if not get_tree().paused and not level_won:
 		_round_ticks += 1
+	# Respawn wait (A10 run 3, bug A): main is PROCESS_MODE_ALWAYS, so this runs while paused; the paused check
+	# keeps the wait from counting. Physics runs at physics_ticks_per_second at every --fixed-fps / frame rate.
+	if _respawn_left > 0 and not get_tree().paused:
+		_respawn_left -= 1
+		if _respawn_left == 0:
+			_respawn_player()
 
 
 func _process(delta: float) -> void:
@@ -357,12 +367,20 @@ func _on_player_damaged(_tank, _amount) -> void:
 	_update_hud()
 
 
+## A10 run 3: the respawn wait is RESPAWN_TIME of unpaused physics ticks (was create_timer(2.0), which kept
+## counting while paused). The win takes priority (bug B): a YunqiZ destroyed on or after the winning tick
+## stays destroyed, with no respawn message.
 func _on_player_destroyed(_tank) -> void:
+	_update_hud()
+	if level_won:
+		return
 	audio.music_stop()  # failure: the music cuts, only the explosion tail remains
 	message.text = "YunqiZ destroyed - respawning"
 	message.visible = true
-	_update_hud()
-	await get_tree().create_timer(2.0).timeout
+	_respawn_left = maxi(1, roundi(RESPAWN_TIME * Engine.physics_ticks_per_second))
+
+
+func _respawn_player() -> void:
 	if level_won or not player.is_dead:
 		return
 	player.reset_full(SPAWN)
@@ -377,6 +395,8 @@ func _on_enemy_destroyed(_tank) -> void:
 	_update_hud()
 	if remaining == 0 and not level_won:
 		level_won = true
+		_respawn_left = 0          # A10 run 3 (bug B): the win cancels a pending respawn and its message
+		message.visible = false
 		round_time_s = float(_round_ticks) / float(Engine.physics_ticks_per_second)
 		if _round_ticks > 0:  # a best must be > 0 (CHANGE-BRIEF section 3)
 			new_best = save_store.offer(round_time_s)

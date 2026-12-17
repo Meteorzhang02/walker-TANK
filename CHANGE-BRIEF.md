@@ -135,3 +135,12 @@ Each run ends by writing `HANDOFF.md`; each next run starts by reading it and re
 - **F5 did not happen:** focus is on Start, Resume and Play again one frame after each screen opens (`test_menu`, `test_pause`, `test_victory_keys`), at 30, 60 and 144 fps.
 - **New lead for the respawn audit (run 3):** by reading the code, the agent found that YunqiZ's 2 s respawn timer uses `create_timer`, which keeps counting while paused, so he may respawn during a pause. Not yet run.
 - Esc already paused the game (it never quit), so the key behaviour is unchanged; the pause menu sits under the existing PAUSED label.
+
+### R3 — 2026-12-17, after run 3 (respawn audit)
+
+- **Prediction 1 was half wrong.** While YunqiZ is dead, enemies do not move at all (their FSM is frozen, 0.00 px); I did not predict that. After respawn they keep ATTACK briefly, drive to his death position, then patrol about 1.9 s later: that part held. Spawn camping happens only when he dies at or near the spawn: in normal play he died there in 4 of 5 seeds, and the killer was in range and in ATTACK on his first tick back; his 1.0 s invulnerability is the only protection.
+- **Bug A confirmed and fixed:** before, he respawned on paused tick 118-120 (1 tick of game time); after, never under pause, and exactly 2.000 s of unpaused time after death (a physics-tick countdown in main.gd replaces create_timer).
+- **Bug B was smaller than I wrote in FRICTIONAL:** he never respawned after VICTORY (45 of 45 runs); only the message stayed, 300 of 300 ticks, because nothing hid it. Fixed: the win cancels a pending respawn and hides the message; 0 of 300 ticks after.
+- **Overlap is visual only:** collision bodies never sink in by more than 1.1 px (1 tick); the hull sprite is about 88.5 px wide against a 33.2 px collision circle, so tanks are drawn over each other on 13-69% of ticks.
+- **Decision (mine): spawn camping and the sprite overlap are not fixed;** both go to Known limitations. Fixing either means changing the FSM, enemy.gd or tank.gd's collision radius, which the 12 A9 AI tests depend on, three days before the deadline; camping needs a death at the spawn and he has 1.0 s of invulnerability; neither playtest felt camped.
+- Before-fix evidence: evidence/a10/audit/before/ (audit at 30/60/144, regression test at 60 with 5 FAIL).

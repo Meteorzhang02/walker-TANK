@@ -1,0 +1,75 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  AUDIT (measures only, exits 0). physics ticks per second = 60, --fixed-fps 60, seeds [3101, 3202, 3303, 3404, 3505]
+INFO  respawn invulnerability after reset_full() = 1.0 s (tank.gd); a shell contact then does no damage
+INFO  a seed=3101: SETUP YunqiZ destroyed by take_damage(100000) (is_dead true); pause requested on the next tick
+TABLE a seed=3101 fps=60 ticks_to_pause=1 tree_paused_whole_hold=true respawned_while_paused=no paused_tick=- msg_visible_at_pause=true msg_visible_end_of_pause=true respawn_after_unpaused_ticks=120 (2.000 s game time)
+INFO  a seed=3101: unpaused ticks between the kill and the pause: 1
+INFO  a seed=3202: SETUP YunqiZ destroyed by take_damage(100000) (is_dead true); pause requested on the next tick
+TABLE a seed=3202 fps=60 ticks_to_pause=1 tree_paused_whole_hold=true respawned_while_paused=no paused_tick=- msg_visible_at_pause=true msg_visible_end_of_pause=true respawn_after_unpaused_ticks=120 (2.000 s game time)
+INFO  a seed=3202: unpaused ticks between the kill and the pause: 1
+INFO  a seed=3303: SETUP YunqiZ destroyed by take_damage(100000) (is_dead true); pause requested on the next tick
+TABLE a seed=3303 fps=60 ticks_to_pause=1 tree_paused_whole_hold=true respawned_while_paused=no paused_tick=- msg_visible_at_pause=true msg_visible_end_of_pause=true respawn_after_unpaused_ticks=120 (2.000 s game time)
+INFO  a seed=3303: unpaused ticks between the kill and the pause: 1
+INFO  a seed=3404: SETUP YunqiZ destroyed by take_damage(100000) (is_dead true); pause requested on the next tick
+TABLE a seed=3404 fps=60 ticks_to_pause=1 tree_paused_whole_hold=true respawned_while_paused=no paused_tick=- msg_visible_at_pause=true msg_visible_end_of_pause=true respawn_after_unpaused_ticks=120 (2.000 s game time)
+INFO  a seed=3404: unpaused ticks between the kill and the pause: 1
+INFO  a seed=3505: SETUP YunqiZ destroyed by take_damage(100000) (is_dead true); pause requested on the next tick
+TABLE a seed=3505 fps=60 ticks_to_pause=1 tree_paused_whole_hold=true respawned_while_paused=no paused_tick=- msg_visible_at_pause=true msg_visible_end_of_pause=true respawn_after_unpaused_ticks=120 (2.000 s game time)
+INFO  a seed=3505: unpaused ticks between the kill and the pause: 1
+TABLE b seed=3101 fps=60 variant=player_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3101 fps=60 variant=enemy_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3101 fps=60 variant=player_30_before level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3202 fps=60 variant=player_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3202 fps=60 variant=enemy_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3202 fps=60 variant=player_30_before level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3303 fps=60 variant=player_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3303 fps=60 variant=enemy_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3303 fps=60 variant=player_30_before level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3404 fps=60 variant=player_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3404 fps=60 variant=enemy_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3404 fps=60 variant=player_30_before level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3505 fps=60 variant=player_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3505 fps=60 variant=enemy_first level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+TABLE b seed=3505 fps=60 variant=player_30_before level_won=true respawned_after_victory=no msg_visible_ticks=0/300 msg_over_victory_ticks=0 msg_visible_at_end=false victory_visible=true
+INFO  c seed=3101: SETUP YunqiZ at (870.0, 140.0)
+TABLE c seed=3101 fps=60 attacker_at_death=e0 death_pos=(870.0, 140.0) respawn_tick=120 ticks_respawn_to_first_attack=none (by e-1) shell_contacts_first60=0 damage_events_first60=0 enemy_shots_first60=0 yunqiz_deaths_after_respawn=0
+TABLE c seed=3101 fps=60 e0 min_dist_to_spawn=644.9 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE c seed=3101 fps=60 e1 min_dist_to_spawn=520.8 moved_while_yunqiz_dead=0.00 px states=0:PATROL
+TABLE c seed=3101 fps=60 e2 min_dist_to_spawn=673.2 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+INFO  c seed=3202: SETUP YunqiZ at (870.0, 140.0)
+TABLE c seed=3202 fps=60 attacker_at_death=e0 death_pos=(870.0, 140.0) respawn_tick=120 ticks_respawn_to_first_attack=none (by e-1) shell_contacts_first60=0 damage_events_first60=0 enemy_shots_first60=0 yunqiz_deaths_after_respawn=0
+TABLE c seed=3202 fps=60 e0 min_dist_to_spawn=648.7 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE c seed=3202 fps=60 e1 min_dist_to_spawn=584.0 moved_while_yunqiz_dead=0.00 px states=0:PATROL
+TABLE c seed=3202 fps=60 e2 min_dist_to_spawn=673.6 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+INFO  c seed=3303: SETUP YunqiZ at (870.0, 140.0)
+TABLE c seed=3303 fps=60 attacker_at_death=e0 death_pos=(870.0, 140.0) respawn_tick=120 ticks_respawn_to_first_attack=none (by e-1) shell_contacts_first60=0 damage_events_first60=0 enemy_shots_first60=0 yunqiz_deaths_after_respawn=0
+TABLE c seed=3303 fps=60 e0 min_dist_to_spawn=889.7 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE c seed=3303 fps=60 e1 min_dist_to_spawn=645.7 moved_while_yunqiz_dead=0.00 px states=0:PATROL
+TABLE c seed=3303 fps=60 e2 min_dist_to_spawn=701.7 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+INFO  c seed=3404: SETUP YunqiZ at (870.0, 140.0)
+TABLE c seed=3404 fps=60 attacker_at_death=e0 death_pos=(870.0, 140.0) respawn_tick=120 ticks_respawn_to_first_attack=none (by e-1) shell_contacts_first60=0 damage_events_first60=0 enemy_shots_first60=0 yunqiz_deaths_after_respawn=0
+TABLE c seed=3404 fps=60 e0 min_dist_to_spawn=763.9 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE c seed=3404 fps=60 e1 min_dist_to_spawn=709.9 moved_while_yunqiz_dead=0.00 px states=0:PATROL
+TABLE c seed=3404 fps=60 e2 min_dist_to_spawn=615.4 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+INFO  c seed=3505: SETUP YunqiZ at (870.0, 140.0)
+TABLE c seed=3505 fps=60 attacker_at_death=e0 death_pos=(870.0, 140.0) respawn_tick=120 ticks_respawn_to_first_attack=none (by e-1) shell_contacts_first60=0 damage_events_first60=0 enemy_shots_first60=0 yunqiz_deaths_after_respawn=0
+TABLE c seed=3505 fps=60 e0 min_dist_to_spawn=754.6 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE c seed=3505 fps=60 e1 min_dist_to_spawn=704.0 moved_while_yunqiz_dead=0.00 px states=0:PATROL
+TABLE c seed=3505 fps=60 e2 min_dist_to_spawn=698.4 moved_while_yunqiz_dead=0.00 px states=0:ATTACK 125:CHASE 239:PATROL
+TABLE d seed=3101 fps=60 ticks=1800 min_enemy_dist=33.06 body_width=33.2 body_overlap_ticks=32 longest_run=1 pairs={ "e0-e1": 17, "e1-e2": 15 } sprite_width=88.5 sprite_overlap_ticks=1242 yunqiz_deaths=1
+INFO  d seed=3101: closest pair at tick 532 e0-e1 at (582.0, 297.0) / (582.0, 331.0) (PATROL / PATROL)
+TABLE d seed=3101 fps=60 yunqiz_death_ticks=[1304] respawns=[respawn@1424 attack+0 death+none]
+TABLE d seed=3202 fps=60 ticks=1800 min_enemy_dist=33.25 body_width=33.2 body_overlap_ticks=0 longest_run=0 pairs={  } sprite_width=88.5 sprite_overlap_ticks=517 yunqiz_deaths=1
+INFO  d seed=3202: closest pair at tick 469 e0-e2 at (680.0, 295.0) / (651.0, 279.0) (PATROL / PATROL)
+TABLE d seed=3202 fps=60 yunqiz_death_ticks=[1426] respawns=[respawn@1546 attack+0 death+none]
+TABLE d seed=3303 fps=60 ticks=1800 min_enemy_dist=32.10 body_width=33.2 body_overlap_ticks=28 longest_run=1 pairs={ "e0-e1": 28 } sprite_width=88.5 sprite_overlap_ticks=625 yunqiz_deaths=0
+INFO  d seed=3303: closest pair at tick 1007 e0-e1 at (641.0, 290.0) / (618.0, 267.0) (PATROL / PATROL)
+TABLE d seed=3303 fps=60 yunqiz_death_ticks=[] respawns=[]
+TABLE d seed=3404 fps=60 ticks=1800 min_enemy_dist=40.71 body_width=33.2 body_overlap_ticks=0 longest_run=0 pairs={  } sprite_width=88.5 sprite_overlap_ticks=234 yunqiz_deaths=2
+INFO  d seed=3404: closest pair at tick 1088 e0-e2 at (389.0, 438.0) / (413.0, 471.0) (PATROL / ATTACK)
+TABLE d seed=3404 fps=60 yunqiz_death_ticks=[1217, 1798] respawns=[respawn@1337 attack+0 death+461]
+TABLE d seed=3505 fps=60 ticks=1800 min_enemy_dist=40.95 body_width=33.2 body_overlap_ticks=0 longest_run=0 pairs={  } sprite_width=88.5 sprite_overlap_ticks=328 yunqiz_deaths=1
+INFO  d seed=3505: closest pair at tick 462 e0-e2 at (788.0, 400.0) / (748.0, 398.0) (PATROL / PATROL)
+TABLE d seed=3505 fps=60 yunqiz_death_ticks=[1121] respawns=[respawn@1241 attack+0 death+none]
+AUDIT DONE

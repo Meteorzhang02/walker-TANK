@@ -43,3 +43,7 @@ PASS  4: ui_accept on Main menu loads scenes/menu.tscn
 PASS  4: the tree is unpaused on the menu
 PASS  4: focus is on Start on the menu | focus owner StartButton
 RESULT: 33 passed, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

@@ -20,3 +20,7 @@ PASS  6: the fire action after keyboard aim spawns a shell | shells 0 -> 1
 PASS  6: the shell travels along the turret (dir 0.1199 rad, turret 0.1199 rad, off 0.000 deg, tol 5.0)
 PASS  6: the turret did not move while firing (0.1199 -> 0.1199)
 RESULT: 11 passed, 0 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

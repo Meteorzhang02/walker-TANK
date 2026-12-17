@@ -1,0 +1,40 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, seed 3101, RESPAWN_TIME 2.0 s = 120 ticks, tolerance 2
+PASS  1: precondition: YunqiZ alive after 30 ticks
+INFO  1: SETUP YunqiZ destroyed by take_damage(100000); pause requested on the next tick
+PASS  1: YunqiZ is destroyed
+INFO  1: tree paused after 1 physics tick(s); unpaused ticks since the kill: 1
+PASS  1: the pause action paused the tree
+PASS  1: the tree stayed paused for all 300 ticks | 0 unpaused
+PASS  1: YunqiZ does not respawn during 300 paused ticks (5.0 s) | respawned on paused tick -1
+PASS  1: the pause action resumed the tree
+INFO  1: respawn after 120 unpaused ticks since the kill (want 120 +- 2)
+PASS  1: after Resume YunqiZ respawns after 2.0 s of unpaused time (120 +- 2 ticks) | got 120, respawned while paused: false
+PASS  1: he respawned at the spawn point | (150.0, 610.0)
+PASS  2 same tick, YunqiZ first: precondition: YunqiZ and e2 alive, not won
+INFO  2 same tick, YunqiZ first: SETUP done: YunqiZ dead true, e2 dead true
+PASS  2 same tick, YunqiZ first: level_won is true
+PASS  2 same tick, YunqiZ first: YunqiZ does not respawn within 300 ticks after the win | alive from tick -1
+PASS  2 same tick, YunqiZ first: the respawn message is not visible on any of the 300 ticks | visible on 0 ticks, text "YunqiZ destroyed - respawning"
+PASS  2 same tick, YunqiZ first: VICTORY is shown
+PASS  2 same tick, last enemy first: precondition: YunqiZ and e2 alive, not won
+INFO  2 same tick, last enemy first: SETUP done: YunqiZ dead true, e2 dead true
+PASS  2 same tick, last enemy first: level_won is true
+PASS  2 same tick, last enemy first: YunqiZ does not respawn within 300 ticks after the win | alive from tick -1
+PASS  2 same tick, last enemy first: the respawn message is not visible on any of the 300 ticks | visible on 0 ticks, text ""
+PASS  2 same tick, last enemy first: VICTORY is shown
+PASS  2 YunqiZ 30 ticks before: precondition: YunqiZ and e2 alive, not won
+INFO  2 YunqiZ 30 ticks before: SETUP done: YunqiZ dead true, e2 dead true
+PASS  2 YunqiZ 30 ticks before: level_won is true
+PASS  2 YunqiZ 30 ticks before: YunqiZ does not respawn within 300 ticks after the win | alive from tick -1
+PASS  2 YunqiZ 30 ticks before: the respawn message is not visible on any of the 300 ticks | visible on 0 ticks, text "YunqiZ destroyed - respawning"
+PASS  2 YunqiZ 30 ticks before: VICTORY is shown
+INFO  3: SETUP YunqiZ at (300, 640), destroyed with 3 enemies left
+PASS  3: YunqiZ destroyed, enemies left, not won
+PASS  3: the respawn message is visible while he is destroyed
+INFO  3: respawn after 120 ticks since the kill (want 120 +- 2)
+PASS  3: respawns after 2.0 s (120 +- 2 ticks) | got 120
+PASS  3: at the spawn point (150.0, 610.0) with full health | (150.0, 610.0), health 100
+PASS  3: the respawn message is hidden after the respawn
+RESULT: 28 passed, 0 failed

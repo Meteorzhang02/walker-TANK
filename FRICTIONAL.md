@@ -729,3 +729,17 @@ How the design went, in order. **Retrospective note:** this log was put together
   destroyed at about the same moment as the last enemy, and "YunqiZ destroyed - respawning" is drawn across the
   VICTORY panel with an empty health bar. Respawn has now met two systems badly: pause (he respawns while paused)
   and the round end (respawn starts after VICTORY). Both go to the run-3 respawn audit. (PA)
+- 2026-12-17, run 3 (respawn audit), headless, `prompt-3-respawn-audit.txt`, `session-3.jsonl`, 69 turns, 14 min.
+  I set the order: measure on unchanged code first and keep those logs, then a regression test that must FAIL on
+  unchanged code (after run 2b's accept-guard test passed without its fix), then fix only the two bugs I had
+  seen, and only measure spawn camping and overlap. Regression test before the fix: 23 passed, 5 failed (rules
+  1 and 2, as required); after: 28/28 at 30/60/144. (PF)
+- The audit corrected me twice: bug B was only the message (he never respawned after VICTORY), and my
+  prediction 1 missed that enemies freeze while he is dead. (PA)
+- Decided not to fix spawn camping or the sprite overlap; reasons in brief R3. (IJ)
+- The agent reported its own slips: an audit counter one tick short after Resume (fixed, the "after" runs
+  rerun; "before" never used it) and one `ls ... | head`, which broke the one-plain-command rule. That command
+  ran even though `head` is not in the allowed list, so the permission list did not block a pipe after an
+  allowed command; to note in the tool-orchestration part of my write-up. (TO)
+- My gate: run-a10-checks.sh CLEAN (respawn_rules 28 at 30/60/144); isolation against the real folder
+  UNCHANGED; the before log has 5 FAIL; only scripts/main.gd changed (22 lines).
