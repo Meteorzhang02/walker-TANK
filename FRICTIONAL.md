@@ -755,3 +755,7 @@ How the design went, in order. **Retrospective note:** this log was put together
   if a respawn is pending (never after VICTORY). test_respawn_message before the fix: 12 passed, 2 failed (the
   message was visible on 60 of 60 paused ticks, so the test reproduces what I saw); after: 14/14 at 30/60/144.
   My gate: run-a10-checks.sh CLEAN; the before log has 2 FAIL; only scripts/main.gd changed (3 lines).
+- 2026-12-17, my check of run 3b in a window (evidence/a10/human-check/08-pause-message-fixed.png): YunqiZ
+  destroyed, Esc at once: only PAUSED and the pause menu, no overlapping text; Resume: the respawn message came
+  back and he reappeared about 2 s later. HUMAN CHECK passed. Respawn's three problems (under pause, message
+  over VICTORY, message over PAUSED) are all fixed, each with a test that failed first and a look in a window.
