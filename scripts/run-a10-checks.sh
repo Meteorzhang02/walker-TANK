@@ -17,7 +17,7 @@ run() {  # run <test.gd> <fps>
 }
 echo "== import";   bash scripts/import-game.sh | tail -3
 echo "== new A10 tests (30/60/144)"
-for t in test_menu.gd test_pause.gd test_victory_keys.gd test_keyboard_aim.gd test_accept_guard.gd; do for f in 30 60 144; do run "$t" "$f"; done; done
+for t in test_menu.gd test_pause.gd test_victory_keys.gd test_keyboard_aim.gd test_accept_guard.gd test_respawn_rules.gd; do for f in 30 60 144; do run "$t" "$f"; done; done
 echo "== save tests (60)"; run test_save_store.gd 60; run test_save_isolation.gd 60
 echo "== A9 AI tests (60)"
 for t in pin r1_notice r2_wall r3_attack r4_lose r5_cover r6_wall_loss r7_stop r8_determinism f2_hysteresis debug r11_unstick; do run "test_ai_$t.gd" 60; done

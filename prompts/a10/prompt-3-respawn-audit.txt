@@ -1,0 +1,72 @@
+Read CLAUDE.md, HANDOFF.md (runs 1, 2, 2b), CHANGE-BRIEF.md (section 6
+prediction 1 and revisions R1, R2; do not edit it), FRICTIONAL.md (the
+A10 entries from the two playtests), scripts/main.gd, scripts/player.gd,
+scripts/enemy.gd, scripts/ai/enemy_fsm.gd, and how YunqiZ is destroyed and
+respawned today (the respawn timer, the "YunqiZ destroyed - respawning"
+message, the spawn point). Read how earlier tests fix the enemy seed, if
+they do.
+
+This run is headless, same rules as run 2: one plain command per call (no
+for loops, pipes, ";", "&&", "$?"); tests only through
+bash scripts/with-scratch.sh bash scripts/run-test.sh <test>.gd <fps> 300 or
+bash scripts/run-a10-checks.sh. First run run-a10-checks.sh; stop if not
+CLEAN (test_respawn_rules shows SKIP, expected). STOP CONDITIONS as in
+run 2. Write a "Run 3 plan" at the top of HANDOFF.md before any edit.
+
+Two bugs were seen by a human in a window:
+ A. YunqiZ respawns while the game is paused (he was destroyed, Esc was
+    pressed at once, he reappeared about 2-3 s later under PAUSED).
+ B. YunqiZ destroyed at about the same moment as the last enemy:
+    "YunqiZ destroyed - respawning" is drawn across the VICTORY panel.
+
+Work in this order. Do not change game code before step 3.
+
+1. AUDIT, on the unchanged code. Write tests/audit_respawn.gd. It measures
+   and prints one table line per measurement; it asserts nothing and exits 0.
+   Use fixed enemy seeds as fixtures (5 seeds if seeding exists; if not,
+   say so and use 5 repeated runs), and run it at 30, 60 and 144:
+   a) pause: destroy YunqiZ (public take_damage), open pause on the next
+      tick, hold 300 paused ticks; print whether he respawned while paused
+      and at which paused tick.
+   b) round end: destroy YunqiZ and the last enemy on the same tick; for 300
+      ticks after, print whether level_won is true, whether YunqiZ
+      respawned after VICTORY, and whether the respawn message is visible.
+   c) spawn camping (brief prediction 1): with an enemy in ATTACK on
+      YunqiZ, destroy him; for 600 ticks print each enemy's state
+      sequence, the ticks from respawn to the first ATTACK on him, whether
+      any shell hits him in his first 60 ticks after respawn, and each
+      enemy's minimum distance to the spawn point.
+   d) overlap: over 1800 ticks of normal play per seed, the minimum
+      distance between any two enemies and how many ticks two enemy
+      bodies overlap (closer than one body width).
+   After running it, copy each log with Read and Write to
+   evidence/a10/audit/before/ (same file names). These are the "before"
+   numbers; never overwrite them.
+2. REGRESSION TEST, also on the unchanged code. Write
+   tests/test_respawn_rules.gd:
+   - under pause for 300 ticks YunqiZ does not respawn; after Resume he
+     respawns after 2.0 s of unpaused time (within 2 ticks);
+   - YunqiZ and the last enemy destroyed on the same tick: level_won is
+     true, YunqiZ does not respawn within 300 ticks, and the respawn
+     message is not visible;
+   - YunqiZ destroyed with enemies left still respawns after 2.0 s (the
+     existing behaviour stays).
+   Run it at 60 BEFORE any fix. The first two must FAIL; if either passes
+   on the unchanged code, stop: the test does not reproduce the bug.
+   Copy that log to evidence/a10/audit/before/ too.
+3. FIX only A and B. A: the respawn wait must not count while the tree is
+   paused (e.g. a timer that pauses with the tree, or counting physics
+   ticks), and it must last the same 2.0 s of game time at 30, 60 and 144.
+   B: the win takes priority: once level_won is set, cancel any pending
+   respawn and hide the respawn message; a YunqiZ destroyed on or after the
+   winning tick stays destroyed. Do not change the FSM, enemy.gd, or
+   anything about spawn camping or overlap: those are only measured, and I
+   decide after reading the numbers.
+4. Rerun tests/audit_respawn.gd at 30, 60, 144 and test_respawn_rules at
+   30, 60, 144, then bash scripts/run-a10-checks.sh. Put a before/after
+   table for a) and b) in HANDOFF.md, and the c) and d) numbers with what
+   they suggest, without fixing them.
+
+Update HANDOFF.md: files changed, results with real output, unverified,
+what I must check by eye. Use Godot 4.7.2 API. Do not open a Godot window.
+Do not commit.
