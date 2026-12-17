@@ -770,3 +770,9 @@ How the design went, in order. **Retrospective note:** this log was put together
   recorded). Played it: the title has no (DEBUG); shaders, particles, animation and sound all work; it shares
   save.json with the editor run (read 57.72, wrote a new best 46.32 at 17:38, after the 17:36 export, which is how
   I know the build wrote it). Claim: export-ready on my machine only; no second machine. (IJ)
+- 2026-12-17, GDD.md: converted my A4 GDD (Word, [BUILT]/[PLANNED]) to the four labels with Claude chat. Before
+  labelling I listed every test's header and grepped the code, so "tested" names a test file on every row and
+  features only in code (0.8 s reload, crack after 2 hits, 0.3 s double-hit rule, burning, camera shake) are
+  "implemented" with the line, not "tested". 36 tested, 22 implemented, 27 proposed, 0 pending. It also records
+  where A4 and the build differ (cover moves on break, not crack; E now aims, not "use pickup"; save holds the
+  best time, not levels and stars). (PA)
