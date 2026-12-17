@@ -759,3 +759,10 @@ How the design went, in order. **Retrospective note:** this log was put together
   destroyed, Esc at once: only PAUSED and the pause menu, no overlapping text; Resume: the respawn message came
   back and he reappeared about 2 s later. HUMAN CHECK passed. Respawn's three problems (under pause, message
   over VICTORY, message over PAUSED) are all fixed, each with a test that failed first and a look in a window.
+- 2026-12-17, export, done by me (no agent): made the Windows Desktop preset in the editor (screenshot with the
+  missing-template errors in evidence/a10/export/), exported the pack as a ZIP with no templates (exit 0),
+  listed it with Python, and ran --export-release with no templates (exit 1, the two template paths named).
+- Reading the first pack listing found 8 development scenes the game never opens (A6 previews including
+  price_scene, gallery, hint_experiment, scratch_standard, asset_room_3d). Checked that no shipped script or
+  scene references them, excluded them with previews/, tools/, docs/, and re-exported: 147 -> 121 files,
+  5 scenes. My prediction 5 only thought about tests and logs. (PA)
