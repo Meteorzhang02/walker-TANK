@@ -1,0 +1,78 @@
+Read CLAUDE.md, HANDOFF.md (from run 1), CHANGE-BRIEF.md (sections 1, 2, 6, 7
+and revision R1; do not edit it), project.godot, scenes/main.tscn,
+scripts/main.gd, scripts/save_store.gd, and find how the game pauses today
+(there is a pause screenshot at design/test/play-04-paused.png) and what
+Esc, P, M and R do now. Also read how tests/test_save_isolation.gd and one
+A9 test instance main.tscn (current_scene or not).
+
+This run is headless: nobody approves anything. Rules:
+- Run each shell command as one plain command: no for loops, pipes, ";",
+  "&&" or "$?". Commands outside the allowed list are denied.
+- Single tests: bash scripts/with-scratch.sh bash scripts/run-test.sh <test>.gd <fps> 300
+  Full batch:   bash scripts/run-a10-checks.sh  (prints one line per run)
+  Import:       bash scripts/import-game.sh
+  Read logs with the Read tool.
+- First run bash scripts/run-a10-checks.sh. If it is not CLEAN (the three
+  new tests show SKIP, which is expected), stop and report.
+- STOP CONDITIONS: if you would deviate from the design below, if a step
+  cannot be done in Godot 4.7.2, or if a command you need is denied, do not
+  improvise: write "STOPPED:" and the reason at the top of HANDOFF.md, leave
+  the files in a state where run-a10-checks.sh is CLEAN, and end.
+
+Before editing any file, write your plan at the top of HANDOFF.md under
+"Run 2 plan" (files and nodes to add or change, what must not change, the
+existing pause and key behaviour you found). Then implement it.
+
+Design:
+1. Start menu: a NEW scene scenes/menu.tscn, set as run/main_scene in
+   project.godot. Buttons Start and Quit. It shows "Best: 74.35 s" or
+   "Best: none yet" by loading SaveStore (read only, never save) with the
+   same path rule as main.gd (test mode -> "" unless a test sets it; put
+   that rule in one place both scenes use). Start changes scene to
+   scenes/main.tscn, so the round starts on main.tscn's first physics tick
+   and the run-1 round-start note in HANDOFF.md is resolved. Quit quits.
+   main.tscn still runs on its own when a test instances it directly, so
+   no earlier test changes.
+2. Pause menu in main.tscn, built on the existing pause: keep its key. If
+   Esc currently quits the game, make Esc open the pause menu instead and
+   say so in HANDOFF.md. Buttons Resume, Restart, Main menu. Opening it
+   pauses the tree; the menu's process_mode lets it run while paused.
+   Restart unpauses and reloads main.tscn (every enemy back to its
+   starting state, round time reset). Main menu unpauses and changes to
+   menu.tscn. Restart and Main menu must work when main.tscn is the
+   current_scene, as in the real game; tests that use them set
+   current_scene the same way the game does.
+3. VICTORY screen: add Play again and Main menu buttons, so a round can be
+   finished and restarted from the keyboard.
+4. Every button: keyboard focus with the default ui_up/ui_down/ui_accept
+   actions; the first button gets focus when its screen opens, with
+   grab_focus.call_deferred(); every button sets accessibility_name to a
+   plain description (e.g. "Start the round"). Check that
+   accessibility_name exists in 4.7.2 before using it; if unsure, say so in
+   HANDOFF.md and leave it out rather than guess.
+
+Tests (drive the UI only with Input.parse_input_event of InputEventAction
+for ui_accept, ui_down, ui_up and the game's pause action; read focus with
+get_viewport().gui_get_focus_owner(); read enemies only through the public
+properties in CHANGE-BRIEF.md section 2):
+- tests/test_menu.gd: one frame after menu.tscn opens, focus is on Start;
+  ui_down moves it to Quit; every button has a non-empty
+  accessibility_name; with an injected save file holding 74.35 the label
+  shows it, with no file it shows "none yet"; ui_accept on Start loads
+  main.tscn; the menu never writes the save file (byte-identical).
+- tests/test_pause.gd (CHANGE-BRIEF F3): open pause; focus is on Resume;
+  for 300 physics ticks of paused time every enemy's state and position
+  are unchanged and no new shell exists; an enemy that saw YunqiZ just
+  before pausing is still CHASE or ATTACK after resuming (LOSE_TIME did not
+  run during the pause); Restart gives an unpaused tree, every enemy in
+  PATROL at its start, round time 0; Main menu loads menu.tscn unpaused.
+- tests/test_victory_keys.gd: after VICTORY, focus is on Play again;
+  ui_accept reloads main.tscn unpaused.
+
+When done, run bash scripts/run-a10-checks.sh and paste its full output
+into HANDOFF.md. Update HANDOFF.md: files changed, results, what is
+unverified, and what I must check by eye in a window (focus highlight
+visible, text readable, the VICTORY time and best). Use Godot 4.7.2 API.
+Do not open a Godot window. Do not commit. Do not touch
+scripts/ai/enemy_fsm.gd, enemy.gd, tank.gd, cover.gd, save_store.gd's load
+and save rules, or any earlier test.
