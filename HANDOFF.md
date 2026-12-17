@@ -1,3 +1,76 @@
+# STOPPED: run 2b (keyboard aim): the design binds Left/Right arrows to turret_left/turret_right, but those keys already move the tank
+
+Prompt: `prompts/a10/prompt-2b-keyboard.txt`. Nothing outside this file was edited. The starting
+`bash scripts/run-a10-checks.sh` was **CLEAN** (test_keyboard_aim / test_accept_guard SKIP as expected; menu 17, pause 33,
+victory_keys 13 at 30/60/144; save 57 / 5; 12 AI tests same counts as run 2; `BASELINE: 0 of 21 runs differ`).
+The tree is unchanged, so it is still CLEAN.
+
+## Why I stopped
+
+Design item 1 says to bind `turret_left` / `turret_right` to **the Left/Right arrow keys** and Q/E. But the arrows are
+already bound to movement:
+
+- `scripts/main.gd` line 149: `_add_keys("move_left", [KEY_A, KEY_LEFT])`
+- `scripts/main.gd` line 150: `_add_keys("move_right", [KEY_D, KEY_RIGHT])`
+- `README.md` lines 45, 115, 214, 300 say "WASD / arrows move".
+
+If I follow the design as written, one Left-arrow press fires both `move_left` and `turret_left`. Godot allows that, but:
+
+1. **Aiming moves the tank.** Left arrow drives the tank left and turns the turret together.
+2. **Keyboard-only play breaks with WASD + arrows**, which is exactly how the requested hint text ("WASD move … Left/Right
+   aim") tells people to play. While holding D and pressing Left to aim, `Input.get_vector("move_left", "move_right", …)`
+   in `player.gd` line 11 sees both left and right, so the x part is 0 and **the tank stops**. Holding A + Left speeds
+   nothing up, but it makes the turret turn whenever the player steers.
+3. The requested hint ("WASD move  mouse or Left/Right aim …") would conflict with the README ("WASD / arrows move").
+
+Every fix goes against an instruction, so the choice is yours, not mine:
+
+- (a) Remove `KEY_LEFT` / `KEY_RIGHT` from `move_left` / `move_right`, so arrows only aim (and maybe Up/Down too, for
+  consistency). This changes existing bindings: CLAUDE.md "Unchanged: … input bindings that exist", and the prompt allows
+  only "the two new input actions".
+- (b) Bind `turret_left` / `turret_right` to **Q/E only** and change the hint to "Q / E aim". This changes design item 1
+  and the hint text in item 4.
+- (c) Keep both bindings on the arrows on purpose and accept points 1–2. Item 1 as written, with a known playability bug.
+
+**My recommendation:** (b). It leaves every existing binding alone, and Q/E sit next to WASD for a one-hand layout.
+(a) is the better layout if you are willing to change the existing arrow bindings, and the README controls table would
+change with it.
+
+## Other findings (no decision needed, for the next run)
+
+- **Aim today:** `scripts/player.gd` line 12 sets `aim_angle` straight from the mouse each physics tick
+  (`(get_global_mouse_position() - (global_position + TURRET_OFFSET)).angle()`). The turret snaps; **there is no turn
+  speed** in `player.gd` or `tank.gd`, so design item 1's fallback applies: 180°/s from physics `delta`.
+- `aim_angle` is already a public var on `tank.gd` (line 38). A test can read it, so no new property is needed.
+  The shell direction is `_shot_dir = aim_vec()` captured in `try_fire()` (`tank.gd` line 236), and the shell's `dir`
+  can be read from the shell node under `World/FX`.
+- **Fire:** `fire` = Space (`main.gd` line 153) plus LMB (lines 154–157). Godot's default `ui_accept` also has Space
+  (and Enter), which causes playtest problem 2.
+- **Time format:** `main.gd` `_fmt_time()` (line 512–513) gives `"%d:%05.2f"` → "0:57.72"; `menu.gd` `best_text()`
+  line 69 gives `"%.2f s"`. Item 3 only needs `_fmt_time` changed to `"%.2f s"`.
+- Q and E are not bound to anything today (grepped `_setup_input`).
+
+## Run 2b plan (to carry out once the binding is decided)
+
+1. `scripts/main.gd` `_setup_input()`: `_add_keys("turret_left", [...])`, `_add_keys("turret_right", [...])` (keys as
+   decided). Nothing in `project.godot`. Hint text per item 4. `_fmt_time` → `"%.2f s"`. Accept guard: when VICTORY or the
+   pause menu opens, if `Input.is_action_pressed("ui_accept")`, set a `_accept_armed = false` flag, and in `_input`
+   (which runs before the GUI) mark `ui_accept` events handled (`get_viewport().set_input_as_handled()`) until a
+   `ui_accept` release has been seen. Then the next fresh press reaches the focused button. `menu.gd` is not touched.
+2. `scripts/player.gd` (aim only): `const KEY_TURN_SPEED := deg_to_rad(180.0)`; `var _aim_by_keys := false`;
+   `_unhandled_input`/`_input` sets `_aim_by_keys = false` on `InputEventMouseMotion`; in `_think(delta)`,
+   `turn := Input.get_axis("turret_left", "turret_right")`. If not 0: `_aim_by_keys = true`,
+   `aim_angle = wrapf(aim_angle + turn * KEY_TURN_SPEED * delta, -PI, PI)`; else if not `_aim_by_keys`: mouse aim as
+   today. Clockwise on screen = +angle (y down), so turret_right adds.
+3. Tests `tests/test_keyboard_aim.gd`, `tests/test_accept_guard.gd` as in the prompt (input only by
+   `Input.parse_input_event`; read `player.aim_angle`, shell `dir`, `victory_panel` / `pause_menu` visibility, scene
+   change).
+4. README controls line(s) updated to match the decided keys.
+
+Must not change: enemy_fsm.gd, enemy.gd, tank.gd, cover.gd, save_store.gd, menu.gd's button behaviour, earlier tests.
+
+---
+
 # Run 2 plan (menus) — written before any edit
 
 Prompt: `prompts/a10/prompt-2-menus.txt`. Starting check: `bash scripts/run-a10-checks.sh` → `OVERALL: CLEAN`
