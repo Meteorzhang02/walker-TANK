@@ -688,3 +688,16 @@ How the design went, in order. **Retrospective note:** this log was put together
   does not keep the enemy seed, which made my brief wrong (R2).
 - My gate: reran run-a10-checks.sh myself (CLEAN), test_save_isolation against the real folder (5/5,
   REAL SAVE FOLDER UNCHANGED), read the project.godot diff (one line, run/main_scene).
+- 2026-12-16, my playtest in a window (Godot 4.7.2, Windows 11), screenshots in evidence/a10/human-check/:
+  menu shows "Best: none yet" with a visible focus box on Start; Up/Down moves focus; Esc opens the pause menu
+  under PAUSED with focus on Resume; won a round in 57.72 s, VICTORY shows Time, Best and NEW BEST! with focus on
+  Play again; Main menu shows "Best: 57.72 s"; quit, relaunched: still "Best: 57.72 s". The real save.json is
+  {"version":1,"best_time_s":57.7166666666667}, with no .tmp or .corrupt.json left behind. HUMAN CHECK passed.
+- Found by playing, which no test could: I cannot aim without the mouse (WASD move, mouse aim, LMB or Space fire),
+  so "play using only the keyboard" fails. Also: Space fires AND selects in menus, so holding Space on the last kill
+  may press Play again before I read my time; VICTORY shows "0:57.72" but the menu "57.72 s". All three go to run 2b. (PA)
+- Confirmed by eye the agent's lead from reading the code: YunqiZ respawns while the game is paused (I let him be
+  destroyed, pressed Esc at once, waited about 3 s, and he reappeared). Goes to the run-3 respawn audit. (PA)
+- Noticed two enemy tanks overlapping beside a wall in the pause screenshot; may be normal, to look at in run 3.
+- The real folder now has save.json from this playtest, so later isolation checks compare with a new snapshot,
+  evidence/a10/real-userdir-after-playtest.txt (check-real-save.sh takes it as an argument).
