@@ -298,7 +298,8 @@ godot --headless --path . -s res://tests/test_sound_triggers.gd
 | Input | Action |
 |---|---|
 | WASD / arrow keys | Move (the hull faces the movement direction) |
-| Mouse | Aim the turret |
+| Mouse | Aim the turret (moving the mouse gives the aim back to the mouse) |
+| Q / E | Turn the turret left / right (180° per second; keyboard-only aim) |
 | Left mouse button / Space | Fire (0.8 s reload) |
 | Esc / P | Pause |
 | **M** | Mute / unmute music |

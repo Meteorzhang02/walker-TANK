@@ -701,3 +701,20 @@ How the design went, in order. **Retrospective note:** this log was put together
 - Noticed two enemy tanks overlapping beside a wall in the pause screenshot; may be normal, to look at in run 3.
 - The real folder now has save.json from this playtest, so later isolation checks compare with a new snapshot,
   evidence/a10/real-userdir-after-playtest.txt (check-real-save.sh takes it as an argument).
+- 2026-12-16, run 2b (keyboard aim), headless. First attempt (`prompt-2b-keyboard.txt`, `session-2b.jsonl`,
+  13 turns) STOPPED before any code: my design bound turret aim to the Left/Right arrows, which already move
+  the tank, so Left would move and aim at once and D+Left would stop the tank. The stop condition I wrote into
+  the prompt caught my own design error; the agent gave three options and I chose Q/E only (no existing binding
+  changes). (PF, TO)
+- Second attempt (`prompt-2b-keyboard-v2.txt`, `session-2b-v2.jsonl`, 47 turns): Q/E turn the turret at
+  180 deg/s from physics delta (the turret had no turn speed; mouse aim snaps), last input wins, time format
+  "57.72 s" on VICTORY, key hint and README updated. test_keyboard_aim 11 at 30/60/144 (+180.000 / -180.000 deg
+  in 1 s, shell 0.000 deg off the turret).
+- The agent reported that test_accept_guard passed 14/14 BEFORE it wrote the guard: in 4.7.2 a ui_accept held
+  from before VICTORY or pause opens does not press the focused button. So my "Space conflict" from the playtest
+  may not exist, and the test cannot show the guard is needed. To check by holding Space through the last kill
+  in a window, then keep or remove the guard. (PA)
+- The run also showed Godot imported my evidence screenshots (*.png.import), which would have been exported;
+  added evidence/.gdignore, as design/ already has.
+- My gate: run-a10-checks.sh CLEAN; isolation against the real folder UNCHANGED versus the after-playtest
+  snapshot (my 57.72 s save untouched); read the player.gd diff: aim only, the move line unchanged.

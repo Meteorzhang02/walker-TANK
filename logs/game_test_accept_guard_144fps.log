@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60
+PASS  V: Space is held (fire and ui_accept pressed) before VICTORY
+PASS  V: VICTORY reached while Space is held
+INFO  V: after 30 held ticks: focus PlayAgainButton, presses { &"PlayAgainButton": 0, &"VictoryMainMenuButton": 0 }
+PASS  V: focus is on Play again (so a press would reach it) | focus PlayAgainButton
+PASS  V: Space held from before VICTORY for 30 ticks does not activate Play again | { &"PlayAgainButton": 0, &"VictoryMainMenuButton": 0 }
+PASS  V: releasing that Space does not activate Play again either | { &"PlayAgainButton": 0, &"VictoryMainMenuButton": 0 }
+INFO  V: victory text: Enemy tanks destroyed: 3 / 3 / Time: 1.02 s / Best: 1.02 s   NEW BEST! /  / Enter: choose   R: play again
+PASS  V: VICTORY text has "Time: " and " s" and no "0:"
+PASS  V: VICTORY shows "Time: 1.02 s" (round_time_s 1.0167)
+PASS  V: a fresh Space press + release activates Play again (new main.tscn) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0 }
+PASS  P: Space is held before pausing
+PASS  P: the pause action pauses the tree while Space is held (after 1 ticks)
+INFO  P: after 30 held ticks: focus ResumeButton, presses { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 0, &"RestartButton": 0, &"MainMenuButton": 0 }
+PASS  P: focus is on Resume | focus ResumeButton
+PASS  P: Space held from before the pause menu for 30 ticks does not activate Resume (still paused) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 0, &"RestartButton": 0, &"MainMenuButton": 0 }
+PASS  P: releasing that Space does not activate Resume either (still paused) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 0, &"RestartButton": 0, &"MainMenuButton": 0 }
+PASS  P: a fresh Space press + release activates Resume (unpaused, menu hidden) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 1, &"RestartButton": 0, &"MainMenuButton": 0 }
+RESULT: 14 passed, 0 failed

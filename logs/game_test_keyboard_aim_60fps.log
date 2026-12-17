@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60
+PASS  turret_left / turret_right are not bound before main loads (no project.godot change)
+INFO  SETUP: ai_seed 2610; enemies frozen; YunqiZ at (150.0, 610.0)
+INFO  bindings: turret_left=["Q"], turret_right=["E"]
+PASS  turret_left is Q only, turret_right is E only
+INFO  KEY_TURN_SPEED = 3.141593 rad/s (180.00 deg/s)
+PASS  1: mouse motion to A (up) aims the turret at A (aim -1.5708, want -1.5708)
+INFO  2: turret_right turned 180.000 deg in 60 ticks (aim now 1.5708)
+PASS  2: turret_right held 1.0 s turns clockwise by 180.0 deg (got 180.000, tol 2.0)
+PASS  2: the turret is under keyboard control
+INFO  3: turret_left turned -180.000 deg in 60 ticks (aim now -1.5708)
+PASS  3: turret_left held 1.0 s turns counter-clockwise by -180.0 deg (got -180.000, tol 2.0)
+INFO  4: turret_right 0.5 s turned 90.000 deg; aim -0.0000, 90.0 deg from A
+PASS  4: 30 ticks with the mouse still at A and no motion: aim unchanged (-0.0000 -> -0.0000), A is 90.0 deg away
+PASS  5: a mouse motion event to B gives control back: aim follows B (aim -0.9273, want -0.9273), aim_by_keys false
+INFO  6: turret_right 20 ticks turned 60.000 deg; aim 0.1199
+PASS  6: the fire action after keyboard aim spawns a shell | shells 0 -> 1
+PASS  6: the shell travels along the turret (dir 0.1199 rad, turret 0.1199 rad, off 0.000 deg, tol 5.0)
+PASS  6: the turret did not move while firing (0.1199 -> 0.1199)
+RESULT: 11 passed, 0 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

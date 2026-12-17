@@ -20,3 +20,7 @@ PASS  view on vs off: state sequences of all 3 enemies equal on every tick | exp
 PASS  view on vs off: positions of all enemies and YunqiZ within 0.01 px on every tick | expected max deviation <= 0.01, got 0.000000 px
 PASS  view on vs off: positions within 0.01 px at tick 600 | expected <= 0.01, got 0.000000 px
 RESULT: 15 passed, 0 failed
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

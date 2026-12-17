@@ -68,6 +68,9 @@ var again_btn: Button               # A10 run 2: VICTORY screen buttons
 var victory_menu_btn: Button
 var music_btn: Button
 var sfx_btn: Button
+## A10 run 2b accept guard: true while a ui_accept press that began before VICTORY / the pause menu opened is
+## still held. While true, main._input() (before the GUI) swallows every ui_accept event; its release clears it.
+var _accept_blocked := false
 
 
 func _ready() -> void:
@@ -150,6 +153,8 @@ func _setup_input() -> void:
 	_add_keys("move_right", [KEY_D, KEY_RIGHT])
 	_add_keys("move_up", [KEY_W, KEY_UP])
 	_add_keys("move_down", [KEY_S, KEY_DOWN])
+	_add_keys("turret_left", [KEY_Q])   # A10 run 2b: keyboard aim (Q / E only; the arrows already move)
+	_add_keys("turret_right", [KEY_E])
 	_add_keys("fire", [KEY_SPACE])
 	if InputMap.action_get_events("fire").size() == 1:
 		var mb := InputEventMouseButton.new()
@@ -292,6 +297,19 @@ func _process(delta: float) -> void:
 		camera.offset = Vector2.ZERO
 
 
+## Accept guard: a stale ui_accept (pressed before the screen opened) never reaches a button. Only ui_accept is
+## touched; the game reads "fire" by polling Input, which set_input_as_handled() does not change.
+func _input(event: InputEvent) -> void:
+	if _accept_blocked and event.is_action("ui_accept", true):
+		if not event.is_pressed():
+			_accept_blocked = false
+		get_viewport().set_input_as_handled()
+
+
+func _block_stale_accept() -> void:
+	_accept_blocked = Input.is_action_pressed("ui_accept")
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and not level_won:
 		_set_paused(not paused)
@@ -310,7 +328,10 @@ func _set_paused(p: bool) -> void:
 	pause_label.visible = p
 	pause_menu.visible = p
 	if p:
+		_block_stale_accept()
 		resume_btn.grab_focus.call_deferred()
+	else:
+		_accept_blocked = false
 
 
 ## Restart (pause menu, VICTORY "Play again", R after VICTORY): a fresh main.tscn, so every enemy starts
@@ -403,7 +424,7 @@ func _build_ui() -> void:
 	sfx_btn.pressed.connect(_toggle_bus.bind("SFX"))
 	right.add_child(sfx_btn)
 	var hint := Label.new()
-	hint.text = "WASD move   mouse aim   LMB / Space fire   Esc pause   M music   N sound"
+	hint.text = "WASD move  mouse or Q / E aim  LMB / Space fire  Esc pause  M music  N sound"
 	hint.position = Vector2(16, 690)
 	hint.modulate = Color(1, 1, 1, 0.7)
 	ui.add_child(hint)
@@ -506,8 +527,10 @@ func _show_victory() -> void:
 		enemies.size(), enemies.size(), _fmt_time(maxf(round_time_s, 0.0)), best_text,
 		"   NEW BEST!" if new_best else ""]
 	victory_panel.visible = true
+	_block_stale_accept()
 	again_btn.grab_focus.call_deferred()
 
 
+## Seconds with two decimals, "57.72 s": the same format as the start menu's "Best: 57.72 s".
 func _fmt_time(s: float) -> String:
-	return "%d:%05.2f" % [int(s) / 60, fmod(s, 60.0)]
+	return "%.2f s" % s

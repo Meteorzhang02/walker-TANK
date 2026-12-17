@@ -1,7 +1,7 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
 INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
-PASS  setup: the yard has one enemy and three intact walls at [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)] | got 1 enemies, walls [@StaticBody2D@15:<StaticBody2D#33906755109>, @StaticBody2D@18:<StaticBody2D#34628175407>, @StaticBody2D@21:<StaticBody2D#34745615923>]
+PASS  setup: the yard has one enemy and three intact walls at [(400.0, 250.0), (600.0, 250.0), (840.0, 250.0)] | got 1 enemies, walls [@StaticBody2D@15:<StaticBody2D#33940309543>, @StaticBody2D@18:<StaticBody2D#34661729841>, @StaticBody2D@21:<StaticBody2D#34779170357>]
 INFO  expected far-side points: W1 (379.196, 211.2289), W2 (597.8562, 206.0523), W3 (860.804, 211.2289)
 PASS  setup: e0 health 25/75 (<= 40 %) after two take_damage(25) | expected 25 of 75, got 25 of 75
 PASS  R6 setup: e0 takes cover behind W2, the nearest wall (stopped within 16 px of its far side within 6 s) | expected a stop near (597.8562, 206.0523), got e0 at (598.1155, 190.8176), cover point (597.8562, 206.0523)
@@ -24,7 +24,7 @@ PASS  R6 precondition: YunqiZ beyond 420 px on every tick, so never seen; and e0
 PASS  R6(h) never a broken wall: after each break + one decision tick, no TAKE_COVER tick uses that wall's point | expected none, got []
 INFO  cover picks in order: W2 > W1 > W3
 RESULT: 17 passed, 0 failed
-WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 16 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

@@ -1,42 +1,12 @@
-# STOPPED: run 2b (keyboard aim): the design binds Left/Right arrows to turret_left/turret_right, but those keys already move the tank
+Run 2b first attempt stopped on the arrow-key conflict; the human chose option (b): `turret_left` / `turret_right` on Q / E only (`prompts/a10/prompt-2b-keyboard-v2.txt`).
 
-Prompt: `prompts/a10/prompt-2b-keyboard.txt`. Nothing outside this file was edited. The starting
-`bash scripts/run-a10-checks.sh` was **CLEAN** (test_keyboard_aim / test_accept_guard SKIP as expected; menu 17, pause 33,
-victory_keys 13 at 30/60/144; save 57 / 5; 12 AI tests same counts as run 2; `BASELINE: 0 of 21 runs differ`).
-The tree is unchanged, so it is still CLEAN.
+# Run 2b plan (keyboard aim, accept guard, time format) — written before any code edit
 
-## Why I stopped
+Prompt: `prompts/a10/prompt-2b-keyboard-v2.txt`. Starting `bash scripts/run-a10-checks.sh` (this session, before any
+edit): **OVERALL: CLEAN** (menu 17, pause 33, victory_keys 13 at 30/60/144; test_keyboard_aim / test_accept_guard SKIP
+as expected; save 57 / 5; 12 AI tests same counts as run 2; `BASELINE: 0 of 21 runs differ`).
 
-Design item 1 says to bind `turret_left` / `turret_right` to **the Left/Right arrow keys** and Q/E. But the arrows are
-already bound to movement:
-
-- `scripts/main.gd` line 149: `_add_keys("move_left", [KEY_A, KEY_LEFT])`
-- `scripts/main.gd` line 150: `_add_keys("move_right", [KEY_D, KEY_RIGHT])`
-- `README.md` lines 45, 115, 214, 300 say "WASD / arrows move".
-
-If I follow the design as written, one Left-arrow press fires both `move_left` and `turret_left`. Godot allows that, but:
-
-1. **Aiming moves the tank.** Left arrow drives the tank left and turns the turret together.
-2. **Keyboard-only play breaks with WASD + arrows**, which is exactly how the requested hint text ("WASD move … Left/Right
-   aim") tells people to play. While holding D and pressing Left to aim, `Input.get_vector("move_left", "move_right", …)`
-   in `player.gd` line 11 sees both left and right, so the x part is 0 and **the tank stops**. Holding A + Left speeds
-   nothing up, but it makes the turret turn whenever the player steers.
-3. The requested hint ("WASD move  mouse or Left/Right aim …") would conflict with the README ("WASD / arrows move").
-
-Every fix goes against an instruction, so the choice is yours, not mine:
-
-- (a) Remove `KEY_LEFT` / `KEY_RIGHT` from `move_left` / `move_right`, so arrows only aim (and maybe Up/Down too, for
-  consistency). This changes existing bindings: CLAUDE.md "Unchanged: … input bindings that exist", and the prompt allows
-  only "the two new input actions".
-- (b) Bind `turret_left` / `turret_right` to **Q/E only** and change the hint to "Q / E aim". This changes design item 1
-  and the hint text in item 4.
-- (c) Keep both bindings on the arrows on purpose and accept points 1–2. Item 1 as written, with a known playability bug.
-
-**My recommendation:** (b). It leaves every existing binding alone, and Q/E sit next to WASD for a one-hand layout.
-(a) is the better layout if you are willing to change the existing arrow bindings, and the README controls table would
-change with it.
-
-## Other findings (no decision needed, for the next run)
+## Findings from reading the code (first attempt, rechecked)
 
 - **Aim today:** `scripts/player.gd` line 12 sets `aim_angle` straight from the mouse each physics tick
   (`(get_global_mouse_position() - (global_position + TURRET_OFFSET)).angle()`). The turret snaps; **there is no turn
@@ -50,24 +20,163 @@ change with it.
   line 69 gives `"%.2f s"`. Item 3 only needs `_fmt_time` changed to `"%.2f s"`.
 - Q and E are not bound to anything today (grepped `_setup_input`).
 
-## Run 2b plan (to carry out once the binding is decided)
+## Run 2b plan (option (b), Q / E only)
 
-1. `scripts/main.gd` `_setup_input()`: `_add_keys("turret_left", [...])`, `_add_keys("turret_right", [...])` (keys as
-   decided). Nothing in `project.godot`. Hint text per item 4. `_fmt_time` → `"%.2f s"`. Accept guard: when VICTORY or the
-   pause menu opens, if `Input.is_action_pressed("ui_accept")`, set a `_accept_armed = false` flag, and in `_input`
-   (which runs before the GUI) mark `ui_accept` events handled (`get_viewport().set_input_as_handled()`) until a
-   `ui_accept` release has been seen. Then the next fresh press reaches the focused button. `menu.gd` is not touched.
-2. `scripts/player.gd` (aim only): `const KEY_TURN_SPEED := deg_to_rad(180.0)`; `var _aim_by_keys := false`;
-   `_unhandled_input`/`_input` sets `_aim_by_keys = false` on `InputEventMouseMotion`; in `_think(delta)`,
-   `turn := Input.get_axis("turret_left", "turret_right")`. If not 0: `_aim_by_keys = true`,
-   `aim_angle = wrapf(aim_angle + turn * KEY_TURN_SPEED * delta, -PI, PI)`; else if not `_aim_by_keys`: mouse aim as
-   today. Clockwise on screen = +angle (y down), so turret_right adds.
-3. Tests `tests/test_keyboard_aim.gd`, `tests/test_accept_guard.gd` as in the prompt (input only by
-   `Input.parse_input_event`; read `player.aim_angle`, shell `dir`, `victory_panel` / `pause_menu` visibility, scene
-   change).
-4. README controls line(s) updated to match the decided keys.
+1. `scripts/main.gd`:
+   - `_setup_input()`: `_add_keys("turret_left", [KEY_Q])`, `_add_keys("turret_right", [KEY_E])`. No other binding changes;
+     nothing in `project.godot`.
+   - HUD hint → `"WASD move  mouse or Q / E aim  LMB / Space fire  Esc pause  M music  N sound"` (text from the prompt).
+   - `_fmt_time` → `"%.2f s"`, so VICTORY shows "Time: 57.72 s" / "Best: 57.72 s" like the menu.
+   - Accept guard: `_accept_blocked`. Set in `_show_victory()` and in `_set_paused(true)` to
+     `Input.is_action_pressed("ui_accept")` (cleared on unpause). `_input()` (main is PROCESS_MODE_ALWAYS; `_input` runs
+     before the GUI) marks every `ui_accept` event handled while blocked (press, key echo, release); the release clears the
+     block. A fresh press after that reaches the focused button. `menu.gd` / `menu.tscn` untouched.
+2. `scripts/player.gd` (aim only): `const KEY_TURN_SPEED := deg_to_rad(180.0)` (no turn speed exists today);
+   `_aim_by_keys := false`, read-only public `aim_by_keys` for logs; `_input()` sets `_aim_by_keys = false` on any
+   `InputEventMouseMotion`. In `_think(delta)`: `turn := Input.get_axis("turret_left", "turret_right")`; if not 0,
+   `_aim_by_keys = true` and `aim_angle = wrapf(aim_angle + turn * KEY_TURN_SPEED * delta, -PI, PI)`; else if not
+   `_aim_by_keys`, mouse aim exactly as today. turret_right adds (clockwise on screen, y down). Fire unchanged.
+   `tank.gd` untouched (`aim_angle` is already public).
+3. `tests/test_keyboard_aim.gd` (enemies frozen as in `test_cover_hit_burst_state.gd`, SETUP printed; input only by
+   `Input.parse_input_event`; reads `player.aim_angle`, shell `dir`): mouse motion to a far point A → aim follows A; hold
+   turret_right for 60 physics ticks (1.0 s), summing per-tick `angle_difference` → +180° ± 2°; same for turret_left →
+   −180° ± 2°; after release, 30 ticks with no motion → aim unchanged (A is ignored); a motion event to far point B → aim
+   follows B; turret_right briefly again, then `fire` → new shell `dir` within 5° of `aim_angle`.
+4. `tests/test_accept_guard.gd`: the press is a real Space `InputEventKey` (Space is both `fire` and `ui_accept`), held from
+   before the screen opens, with OS-style key-repeat echo events every 2 frames; 30 ticks → Play again / Resume not
+   activated; release, fresh press + release → activated. VICTORY text has "Time: ", " s", no "0:". I will run this test
+   once **before** adding the guard, to see whether 4.7.2 actually activates the button without it, and report the result.
+5. README: the Controls table (Mouse / Q / E rows). Older dated sections ("As before: …") are history, not changed.
 
-Must not change: enemy_fsm.gd, enemy.gd, tank.gd, cover.gd, save_store.gd, menu.gd's button behaviour, earlier tests.
+Must not change: enemy_fsm.gd, enemy.gd, tank.gd, cover.gd, save_store.gd, menu.gd's button behaviour, project.godot,
+earlier tests (A10 included).
+
+# HANDOFF — A10 run 2b: keyboard aim, accept guard, time format
+
+Implemented as planned above. No stop condition hit. Nothing is committed.
+
+## The finding you most need: test_accept_guard cannot fail in 4.7.2, guard or no guard
+
+I ran `test_accept_guard.gd` at 60 **before writing the guard** (only the time format and keyboard aim were in place):
+`RESULT: 14 passed, 0 failed`. Every "not activated" check passed with no guard, e.g.
+
+```
+INFO  V: after 30 held ticks: focus PlayAgainButton, presses { &"PlayAgainButton": 0, &"VictoryMainMenuButton": 0 }
+PASS  V: Space held from before VICTORY for 30 ticks does not activate Play again
+PASS  V: releasing that Space does not activate Play again either
+PASS  P: Space held from before the pause menu for 30 ticks does not activate Resume (still paused)
+PASS  P: releasing that Space does not activate Resume either (still paused)
+```
+
+(That log was later overwritten by the batch run; the lines above are copied from this session's output.) So in
+Godot 4.7.2, with a real Space key-down before the screen opens, key-repeat echo events every 2 frames while it is
+held, then a key-up, the focused button is **not** activated: the echoes and a release without a press on that
+button do nothing. Playtest problem 2 was written as "**may** press Play again" (FRICTIONAL.md); headless, I could
+not make it happen. The guard is built as designed and does no harm (the fresh-press checks show it does not swallow
+a real press), but **no test shows that it is needed**, and the "not activated" checks would pass if it were deleted.
+Not verified: whether a real keyboard in a window (OS key repeat, focus timing) behaves differently. Your own
+playtest is the only evidence for the problem; please retry it by hand with the build (hold Space through the last kill).
+
+## Files changed
+
+| File | Change |
+|---|---|
+| `scripts/main.gd` | `_setup_input()`: `turret_left` = Q, `turret_right` = E (via `_add_keys`; `project.godot` untouched). HUD hint → `"WASD move  mouse or Q / E aim  LMB / Space fire  Esc pause  M music  N sound"`. `_fmt_time()` → `"%.2f s"`. Accept guard: `_accept_blocked`, `_input()` (swallows `ui_accept` events while blocked, the release clears it), `_block_stale_accept()` called in `_show_victory()` and `_set_paused(true)`; unpausing clears it. |
+| `scripts/player.gd` | aim only: `KEY_TURN_SPEED` = 180°/s (there was no turn speed; mouse aim snaps), `_aim_by_keys` + read-only `aim_by_keys`, `_input()` hands aim back to the mouse on any `InputEventMouseMotion`; in `_think(delta)` Q/E turn `aim_angle` by `speed * delta` (wrapped to ±π), else mouse aim exactly as before unless keyboard has control. Movement and fire lines unchanged. Header comment updated. |
+| `README.md` | Controls table: Mouse row note, new "Q / E" row. The older dated sections ("As before: …", lines 45, 115, 214, 337) are history and were left. |
+| `tests/test_keyboard_aim.gd` (new, + `.uid`) | 11 checks, below. |
+| `tests/test_accept_guard.gd` (new, + `.uid`) | 14 checks, below. |
+| `HANDOFF.md` | this section and the plan. |
+
+Not touched: `tank.gd`, `enemy.gd`, `enemy_fsm.gd`, `cover.gd`, `save_store.gd`, `menu.gd` / `menu.tscn`, `project.godot`,
+`shaders/`, `CHANGE-BRIEF.md`, every earlier test, `teach/`.
+
+## Tests (identical counts at 30, 60, 144)
+
+- `test_keyboard_aim.gd` (11): actions not in the InputMap before main loads (so not in `project.godot`); bound to Q only /
+  E only; mouse motion to A (straight up) → aim −90.00°; turret_right held 60 ticks → **+180.000°** (60 turning ticks),
+  turret_left → **−180.000°**, tolerance 2°; turret_right 0.5 s → aim 0°, then 30 ticks with the mouse still at A: aim
+  unchanged, `aim_by_keys` true; motion to B → aim −0.9273 (follows B), `aim_by_keys` false; turret_right 20 ticks then
+  `fire` → shell `dir` 0.000° off the turret (tol 5°). SETUP: `ai_seed` 2610, enemies frozen (KEEP_ACTIVE + DISABLED,
+  as `test_cover_hit_burst_state.gd`). Step 4 would fail if the mouse position were used whenever no key is held (A is
+  90° away); step 5 would fail if motion did not hand control back.
+- `test_accept_guard.gd` (14): V: Space held before VICTORY (fire and ui_accept pressed) → 30 ticks with echoes: focus on
+  Play again, no button `pressed`, same scene; key-up → still none; VICTORY text `"… Time: 1.05 s / Best: 1.05 s   NEW BEST!
+  …"` has "Time: ", " s", no "0:", and equals `"Time: %.2f s" % round_time_s`; fresh press + release → Play again pressed
+  once, new main. P: in that new main, Space held before `pause` → paused, focus on Resume, 30 ticks with echoes → still
+  paused, no button pressed; key-up → still paused; fresh press + release → Resume pressed once, unpaused, menu hidden.
+  See the finding above: the "not activated" checks pass without the guard too.
+
+## Final `bash scripts/run-a10-checks.sh` output (full)
+
+```
+== import
+[  83% ] [90m[1mloading_editor_layout[22m | 编辑器布局就绪。[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+== new A10 tests (30/60/144)
+test_menu.gd @ 30: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 144: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_pause.gd @ 30: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 60: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 144: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_victory_keys.gd @ 30: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 60: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 144: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_keyboard_aim.gd @ 30: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 60: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 144: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_accept_guard.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+== save tests (60)
+test_save_store.gd @ 60: exit=0 errs=0 RESULT: 57 passed, 0 failed
+test_save_isolation.gd @ 60: exit=0 errs=0 RESULT: 5 passed, 0 failed
+== A9 AI tests (60)
+test_ai_pin.gd @ 60: exit=0 errs=0 RESULT: 56 passed, 0 failed
+test_ai_r1_notice.gd @ 60: exit=0 errs=0 RESULT: 48 passed, 0 failed
+test_ai_r2_wall.gd @ 60: exit=0 errs=0 RESULT: 9 passed, 0 failed
+test_ai_r3_attack.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_ai_r4_lose.gd @ 60: exit=0 errs=0 RESULT: 26 passed, 0 failed
+test_ai_r5_cover.gd @ 60: exit=0 errs=0 RESULT: 25 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_ai_r7_stop.gd @ 60: exit=0 errs=0 RESULT: 51 passed, 0 failed
+test_ai_r8_determinism.gd @ 60: exit=0 errs=0 RESULT: 7 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 60: exit=0 errs=0 RESULT: 19 passed, 0 failed
+test_ai_debug.gd @ 60: exit=0 errs=0 RESULT: 15 passed, 0 failed
+test_ai_r11_unstick.gd @ 60: exit=0 errs=0 RESULT: 24 passed, 0 failed
+== baseline
+BASELINE: 0 of 21 runs differ
+== OVERALL: CLEAN
+```
+
+Other commands run: `bash scripts/run-a10-checks.sh` at the start (CLEAN, two SKIPs), `bash scripts/import-game.sh`,
+single runs of `test_accept_guard.gd` 60 (before the guard, 14 passed) and `test_keyboard_aim.gd` 60 (11 passed),
+`git status --short --untracked-files=all`. The new logs have only the known exit lines (`ObjectDB instances were
+leaked at exit`, `3 resources still in use at exit`).
+
+## New untracked files to commit
+
+`tests/test_keyboard_aim.gd` + `.uid`, `tests/test_accept_guard.gd` + `.uid`, the six
+`logs/game_test_{keyboard_aim,accept_guard}_{30,60,144}fps.log`, and `prompts/a10/session-2b-v2.jsonl` (was already
+untracked at the start). Many committed `logs/game_*.log` show as modified because the batch reruns overwrite them.
+
+## Unverified / for the human (by eye, in a window)
+
+- **Keyboard-only round from the menu to Quit:** menu (Up/Down, Enter/Space) → Start → WASD move, Q/E aim, Space fire →
+  Esc → Resume → win → Play again → … → Main menu → Quit, without touching the mouse.
+- **Aim feel:** 180°/s is the prompt's fallback, not a tuned value (Q/E from one end to the other takes 1 s). Whether it is
+  too slow to track a moving enemy, and whether the 8-facing turret sprite (`tank.gd` `_slot_for`) makes the turn look
+  stepped, can only be judged by playing.
+- **Mouse hand-back:** any mouse motion, even a 1 px bump of a resting mouse or a touchpad, gives the aim back to the mouse
+  and snaps the turret to the cursor. Check that it does not happen by accident during keyboard play.
+- **Accept guard in a real window:** hold Space through the last kill and keep holding: does Play again ever activate
+  (with or without the guard)? See the finding above. Edge case from reading the code (not run): if the key-up of a
+  stale press is lost (e.g. the window loses focus while Space is held), the next fresh press is swallowed and the one
+  after it works.
+- The new HUD hint fits on one line at 1280×720 (it is longer than before; not seen on screen).
+- Unchanged and still open from run 2: YunqiZ respawns during pause (`create_timer`), for the run-3 audit.
 
 ---
 
