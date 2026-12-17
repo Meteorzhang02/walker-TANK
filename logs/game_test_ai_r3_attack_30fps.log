@@ -21,7 +21,3 @@ PASS  R3(i) no press on any engaged tick behind the wall | expected none, got k=
 PASS  R3(j) R3(i) is not vacuous: on >= 30 engaged ticks behind the wall e0 was reloaded, within 700 px and aimed within 0.15 rad | expected >= 30 such ticks, got 111
 INFO  state sequence: PATROL > ATTACK > CHASE > PATROL
 RESULT: 14 passed, 0 failed
-WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

@@ -8,6 +8,8 @@ const EnemyScript := preload("res://scripts/enemy.gd")
 const ShellScript := preload("res://scripts/shell.gd")
 const CoverScript := preload("res://scripts/cover.gd")
 const AudioScript := preload("res://scripts/audio.gd")
+const SaveStoreScript := preload("res://scripts/save_store.gd")
+const SAVE_PATH := "user://save.json"
 
 const SPAWN := Vector2(150, 610)
 const ENEMY_SPAWNS := [Vector2(1120, 140), Vector2(1090, 580), Vector2(660, 130)]
@@ -32,7 +34,16 @@ var level_won := false
 var ai_seed := -1                    # A9: -1 = random enemies; tests set it before adding main (brief §4.3)
 var paused := false
 var _shake := 0.0
-var _elapsed := 0.0
+## A10 (CHANGE-BRIEF.md section 3). A test may set save_path before main enters the tree; null means the
+## default: "" (save nothing) in test mode, SAVE_PATH otherwise.
+var save_path = null
+var save_store
+var save_status := -1
+## This round's time in seconds: physics ticks from the round start to the third enemy destroyed,
+## divided by physics_ticks_per_second; -1.0 until the round is won. Written only by main.
+var round_time_s := -1.0
+var new_best := false
+var _round_ticks := 0                # round start = the first physics tick (the menu run will move it)
 
 var health_bar: ProgressBar
 var _hp_fill: StyleBoxFlat
@@ -47,6 +58,12 @@ var sfx_btn: Button
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	save_store = SaveStoreScript.new()
+	if save_path != null:
+		save_store.path = save_path
+	else:
+		save_store.path = "" if _is_test_session() else SAVE_PATH
+	save_status = save_store.load()
 	_setup_input()
 	audio = AudioScript.new()
 	audio.name = "Audio"
@@ -251,9 +268,19 @@ func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 
 
+## Test mode: every test extends SceneTree (so the tree has a script), or the process was started with
+## --script / -s.
+func _is_test_session() -> bool:
+	var args := OS.get_cmdline_args()
+	return get_tree().get_script() != null or args.has("--script") or args.has("-s")
+
+
+func _physics_process(_delta: float) -> void:
+	if not get_tree().paused and not level_won:
+		_round_ticks += 1
+
+
 func _process(delta: float) -> void:
-	if not paused and not level_won:
-		_elapsed += delta
 	if _shake > 0.05:
 		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
 		_shake = maxf(0.0, _shake - delta * 18.0)
@@ -309,6 +336,9 @@ func _on_enemy_destroyed(_tank) -> void:
 	_update_hud()
 	if remaining == 0 and not level_won:
 		level_won = true
+		round_time_s = float(_round_ticks) / float(Engine.physics_ticks_per_second)
+		if _round_ticks > 0:  # a best must be > 0 (CHANGE-BRIEF section 3)
+			new_best = save_store.offer(round_time_s)
 		player.controls_enabled = false
 		audio.music_stop()
 		audio.play("victory")
@@ -417,6 +447,13 @@ func _update_hud() -> void:
 
 
 func _show_victory() -> void:
-	var secs := int(_elapsed)
-	victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: %d:%02d\n\nPress R to play again" % [enemies.size(), enemies.size(), secs / 60, secs % 60]
+	var best = save_store.best_time_s
+	var best_text := "-" if best == null else _fmt_time(best)
+	victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: %s\nBest: %s%s\n\nPress R to play again" % [
+		enemies.size(), enemies.size(), _fmt_time(maxf(round_time_s, 0.0)), best_text,
+		"   NEW BEST!" if new_best else ""]
 	victory_panel.visible = true
+
+
+func _fmt_time(s: float) -> String:
+	return "%d:%05.2f" % [int(s) / 60, fmod(s, 60.0)]

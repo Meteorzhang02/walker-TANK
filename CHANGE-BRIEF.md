@@ -119,4 +119,11 @@ Each run ends by writing `HANDOFF.md`; each next run starts by reading it and re
 
 ## Revisions
 
-(none yet)
+### R1 — 2026-12-16, after run 1 (persistence)
+
+- **Prediction 3 was wrong.** A fresh import created `.uid` files for 17 scripts from A6–A9 that were never committed (`enemy_fsm`, `ai_debug_draw`, the 12 `test_ai_*` tests, `cost_ai`, `test_anim_edges`, `print_user_dir`). They are committed with run 1; the clean-clone check must show `git status --short` empty.
+- **F1 did not happen:** `DirAccess.rename_absolute` replaces an existing `save.json` on Windows (two saves in a row read back the second value).
+- **F2 did not happen:** `APPDATA` moves `user://` on Windows (`evidence/a10/appdata-backstop.txt`).
+- **Test mode** is detected by either signal, a script on the SceneTree or `--script`/`-s` in the command line; both fired in `test_save_isolation.gd`. Added after reading the agent's plan, which relied on the command line alone.
+- **Added a test** that a file with `version: 2` and an invalid `best_time_s` returns NEWER, not CORRUPT, and stays byte-identical: the only case that proves version is read first.
+- **Prediction 2 held:** `test_sound_triggers`, `test_ai_pin` and `test_ai_r7_stop` reach VICTORY; in test mode their path is empty and no `save.json` appears.

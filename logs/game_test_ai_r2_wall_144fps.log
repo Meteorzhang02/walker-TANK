@@ -13,7 +13,3 @@ PASS  R2(c) e0 leaves PATROL after the wall breaks | expected a switch within 2 
 PASS  R2(d) the state after the wall breaks is CHASE (360 px: beyond ATTACK_RANGE, within SIGHT_RANGE) | expected CHASE, got CHASE at k=198
 PASS  R2(e) h < switch <= h + 1 + 6 (one decision tick from the tick after the fourth hit) | expected switch in [193, 199], got k=198
 RESULT: 9 passed, 0 failed
-WARNING: 9 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 3 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

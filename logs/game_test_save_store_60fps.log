@@ -1,0 +1,143 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  user data dir: D:/CSYE7270/assignment2/scratch-appdata/Godot/app_userdata/walker-TANK
+PASS  setup: user://test-saves/ cleaned
+PASS  round trip: fresh load is MISSING, best null | status MISSING best <null>
+PASS  round trip: offer(74.35) is a new best
+PASS  round trip: save.json exists, no save.json.tmp left
+PASS  round trip: file has version 1 and best_time_s 74.35 | file: {"version":1,"best_time_s":74.35}
+PASS  round trip: a new store loads LOADED, best 74.35 | status LOADED best 74.35
+PASS  F1: offer(60.0) after 80.0 is a new best
+PASS  F1: two saves in a row read back the second value (60.0) | status LOADED best 60.0 file {"version":1,"best_time_s":60.0}
+PASS  F1: no save.json.tmp left after the second save
+PASS  F1: offer(70.0) is not a new best
+PASS  F1: file unchanged after a worse offer
+PASS  missing: MISSING, best null | status MISSING
+PASS  missing: load created no file | files []
+PASS  valid_null: LOADED, best <null> | status LOADED best <null>
+PASS  valid_version_float: LOADED, best 20.5 | status LOADED best 20.5
+PASS  valid_extra_field: LOADED, best 20.5 | status LOADED best 20.5
+WARNING: save: user://test-saves/not_json/save.json is corrupt (not valid JSON (line 0: Expected key)); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:54)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt not_json: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt not_json: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt not_json: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/not_object/save.json is corrupt (not a JSON object); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:57)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt not_object: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt not_object: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt not_object: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/version_missing/save.json is corrupt (version missing); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:61)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt version_missing: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt version_missing: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt version_missing: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/version_string/save.json is corrupt (version is not an integer); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:64)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt version_string: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt version_string: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt version_string: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/version_fraction/save.json is corrupt (version is not an integer); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:64)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt version_fraction: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt version_fraction: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt version_fraction: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/version_zero/save.json is corrupt (version 0 is not a known version); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:71)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt version_zero: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt version_zero: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt version_zero: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/best_string/save.json is corrupt (best_time_s has the wrong type); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:87)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt best_string: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt best_string: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt best_string: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/best_negative/save.json is corrupt (best_time_s is not a finite number > 0); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:84)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt best_negative: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt best_negative: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt best_negative: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+WARNING: save: user://test-saves/best_zero/save.json is corrupt (best_time_s is not a finite number > 0); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:84)
+       [2] _run (res://tests/test_save_store.gd:154)
+PASS  corrupt best_zero: CORRUPT, best null | status CORRUPT best <null>
+PASS  corrupt best_zero: save.corrupt.json is a byte copy, save.json untouched by load
+PASS  corrupt best_zero: this session may write (offer 30.0 is saved) | file {"version":1,"best_time_s":30.0}
+PASS  bad reload: first load LOADED, best 50.0
+WARNING: save: user://test-saves/bad_reload/save.json is corrupt (best_time_s is not a finite number > 0); defaults
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] _corrupt (res://scripts/save_store.gd:140)
+       [1] load (res://scripts/save_store.gd:84)
+       [2] _run (res://tests/test_save_store.gd:170)
+PASS  bad reload: second load CORRUPT, live best still 50.0 | status CORRUPT best 50.0
+WARNING: save is from a newer version; it will not be changed
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] load (res://scripts/save_store.gd:68)
+       [1] _run (res://tests/test_save_store.gd:182)
+PASS  newer: NEWER (version read before any other field), best null | status NEWER best <null>
+PASS  newer: offer(1.0) is a new best in memory
+PASS  newer: save.json byte-identical after a better offer
+PASS  newer: no save.json.tmp and no save.corrupt.json | files ["save.json"]
+WARNING: save is from a newer version; it will not be changed
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] load (res://scripts/save_store.gd:68)
+       [1] _run (res://tests/test_save_store.gd:182)
+PASS  newer_bad_field: NEWER (version read before any other field), best null | status NEWER best <null>
+PASS  newer_bad_field: offer(1.0) is a new best in memory
+PASS  newer_bad_field: save.json byte-identical after a better offer
+PASS  newer_bad_field: no save.json.tmp and no save.corrupt.json | files ["save.json"]
+PASS  unwritable: load MISSING | status MISSING
+WARNING: save: cannot open user://test-saves/unwritable/blocker/save.json.tmp for writing (error 7); best kept in memory for this session
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] save (res://scripts/save_store.gd:116)
+       [1] offer (res://scripts/save_store.gd:102)
+       [2] _run (res://tests/test_save_store.gd:200)
+PASS  unwritable: offer(10.0) is a new best, kept in memory | best 10.0
+WARNING: save: cannot open user://test-saves/unwritable/blocker/save.json.tmp for writing (error 7); best kept in memory for this session
+   at: push_warning (core/variant/variant_utility.cpp:1033)
+   GDScript backtrace (most recent call first):
+       [0] save (res://scripts/save_store.gd:116)
+       [1] offer (res://scripts/save_store.gd:102)
+       [2] _run (res://tests/test_save_store.gd:202)
+PASS  unwritable: offer(5.0) again, no crash, best 5.0
+PASS  unwritable: no save file, blocker file unchanged
+RESULT: 57 passed, 0 failed

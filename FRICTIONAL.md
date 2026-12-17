@@ -657,3 +657,18 @@ How the design went, in order. **Retrospective note:** this log was put together
   last changed Nov 21 and Nov 6). They are pipeline caches rewritten whenever a window renders, so
   they would fail the check after my own playtest for a reason unrelated to saving. Excluded vulkan/ too.
   scripts/check-real-save.sh now compares everything else; before any save code it reports 0 files. (PA)
+- 2026-12-16, run 1 (persistence), Claude Code, interactive, prompt `prompts/a10/prompt-1-save.txt`.
+  Read its plan before approving and changed two things: test mode by either a script on the SceneTree or
+  `--script` in the command line (its plan used the command line alone, and it said it did not know whether
+  4.7.2 includes `--script` there); and a new case, `version: 2` with `best_time_s: "abc"`, which must return
+  NEWER: Module 15's agent checked other fields before version and overwrote a newer file. Accepted its five
+  decisions (keep the live best on a failed reload, UNREADABLE blocks writes, version <= 0 corrupt, 1.0 counts
+  as 1, extra fields ignored). (PF)
+- Agent result: test_save_store 57/57, test_save_isolation 5/5, baseline 0 of 21 differ, 12 AI tests at 30/60/144
+  unchanged. Not tested: UNREADABLE and a failed rename; not seen: the VICTORY text (headless draws nothing).
+- My gate: reran save_store (57/57), the baseline (0 of 21 differ) and cost_ai (exit 0) myself; ran
+  test_save_isolation WITHOUT the wrapper against my real folder: 5/5, both test-mode signals true;
+  check-real-save.sh: REAL SAVE FOLDER UNCHANGED.
+- The import created .uid files for 17 earlier scripts that were never committed, so my prediction 3 was wrong.
+  The agent reported it; I committed them. (PA)
+- GDD.md is not in the repository: my A4 GDD was a Word file (walker-TANK_GDD.docx). To be converted to GDD.md.
