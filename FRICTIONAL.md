@@ -743,3 +743,10 @@ How the design went, in order. **Retrospective note:** this log was put together
   allowed command; to note in the tool-orchestration part of my write-up. (TO)
 - My gate: run-a10-checks.sh CLEAN (respawn_rules 28 at 30/60/144); isolation against the real folder
   UNCHANGED; the before log has 5 FAIL; only scripts/main.gd changed (22 lines).
+- 2026-12-17, my check of run 3 in a window: YunqiZ destroyed, Esc at once, waited about 5 s: he stayed a wreck
+  under PAUSED; after Resume he reappeared about 2 s later. Bug A fixed, HUMAN CHECK passed. Did not try to
+  reproduce bug B by hand (a same-tick death and last kill); test_respawn_rules covers it.
+- New, found by looking (evidence/a10/human-check/07-pause-no-respawn-message-overlap.png): "YunqiZ destroyed -
+  respawning" and "PAUSED (Esc / P to resume)" are drawn in the same place and neither can be read. Before the
+  fix he respawned during the pause, so the two never showed together; the agent's report said the message would
+  sit "under PAUSED", but in the window they overlap. Fixing it in run 3b because this screen will be in the film. (PA)

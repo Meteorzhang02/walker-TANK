@@ -1,0 +1,35 @@
+Read CLAUDE.md, HANDOFF.md (run 3 at the top), and scripts/main.gd: how the
+"YunqiZ destroyed - respawning" message and the PAUSED label are shown and
+hidden.
+
+A human check in a window found one problem
+(evidence/a10/human-check/07-pause-no-respawn-message-overlap.png): when
+YunqiZ is destroyed and the game is paused before he respawns, the respawn
+message and "PAUSED (Esc / P to resume)" are drawn in the same place, so
+neither can be read.
+
+This run is headless, same rules as run 2: one plain command per call (no
+for loops, pipes, ";", "&&", "$?"); tests only through
+bash scripts/with-scratch.sh bash scripts/run-test.sh <test>.gd <fps> 300 or
+bash scripts/run-a10-checks.sh. First run run-a10-checks.sh; stop if not
+CLEAN (test_respawn_message shows SKIP, expected). STOP CONDITIONS as in
+run 2. Write a "Run 3b plan" at the top of HANDOFF.md before any edit.
+
+Fix, in scripts/main.gd only: while the game is paused, the respawn message
+is hidden; on Resume it shows again if YunqiZ is still waiting to respawn;
+it hides when he respawns, and never shows after VICTORY (run 3's rule
+stays). Change nothing else: not the PAUSED label's position or text, not
+the respawn countdown.
+
+Test: tests/test_respawn_message.gd. Write it and run it at 60 BEFORE the
+fix; the paused check must FAIL on the unchanged code (if it passes, stop:
+it does not reproduce the problem). Copy that log with Read and Write to
+evidence/a10/audit/before/. Checks: destroy YunqiZ (public take_damage):
+message visible; open pause: message hidden and PAUSED visible; hold 60
+paused ticks: still hidden; Resume: message visible again; after he
+respawns: hidden. Read visibility only through the nodes' public `visible`.
+
+Then fix, run test_respawn_message at 30, 60, 144, test_respawn_rules at
+60, and bash scripts/run-a10-checks.sh. Update HANDOFF.md with the plan,
+the before/after result, the full batch output, and what to check by eye.
+Use Godot 4.7.2 API. Do not open a Godot window. Do not commit.
