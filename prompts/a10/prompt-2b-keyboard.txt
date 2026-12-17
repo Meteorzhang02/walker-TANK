@@ -1,0 +1,63 @@
+Read CLAUDE.md, HANDOFF.md (runs 1 and 2), CHANGE-BRIEF.md revision R2 (do
+not edit the brief), scripts/main.gd, scripts/menu.gd, and the player tank's
+script(s): find how the turret follows the mouse today, its turn speed, and
+how the fire action (LMB and Space) is defined.
+
+A human playtest found three problems (FRICTIONAL.md, 2026-12-16 playtest):
+1. The turret can only be aimed with the mouse, so the game cannot be played
+   with the keyboard only.
+2. Space is both "fire" and ui_accept, so a Space held for the last kill can
+   press "Play again" on the VICTORY screen before the player reads it.
+3. VICTORY shows "Time: 0:57.72", the menu "Best: 57.72 s".
+
+This run is headless, with the same rules as run 2: one plain command per
+call (no for loops, pipes, ";", "&&", "$?"); tests only through
+bash scripts/with-scratch.sh bash scripts/run-test.sh <test>.gd <fps> 300 or
+bash scripts/run-a10-checks.sh; first run run-a10-checks.sh and stop if it is
+not CLEAN (two new tests show SKIP, expected). STOP CONDITIONS as in run 2:
+write "STOPPED:" and the reason at the top of HANDOFF.md instead of
+improvising. Write a "Run 2b plan" at the top of HANDOFF.md before any edit.
+
+Design:
+1. Keyboard aim: new input actions turret_left and turret_right, bound to
+   the Left/Right arrow keys and Q/E. They turn the turret at the turret's
+   existing turn speed (if it has none, 180 degrees per second), counted
+   from physics delta so it is the same at 30, 60 and 144 fps. Mouse aim
+   stays. Last input wins: pressing turret_left/right puts the turret under
+   keyboard control and the mouse position is ignored until the mouse moves
+   again; a mouse motion event gives control back to the mouse. Fire is
+   unchanged (LMB and Space).
+2. Accept guard: on the VICTORY screen and the pause menu, a ui_accept press
+   that began before the screen opened must not activate a button; the
+   button activates only on a fresh press after the screen opened. Do this
+   without changing how menu.tscn's buttons behave.
+3. Time format: VICTORY shows "Time: 57.72 s" and "Best: 57.72 s" (seconds,
+   two decimals), the same format as the menu.
+4. Update the on-screen key hint ("WASD move  mouse or Left/Right aim  LMB /
+   Space fire  Esc pause  M music  N sound") and the README's controls
+   section if it lists keys.
+
+You may change the player tank's script for the aim only; add a read-only
+public property for the turret angle if tests need one. Do not touch
+scripts/ai/enemy_fsm.gd, enemy.gd, cover.gd, save_store.gd's load and save
+rules, project.godot except the two new input actions if they must live
+there, or any earlier test (A10 tests included).
+
+Tests (input only through Input.parse_input_event; read only public
+properties):
+- tests/test_keyboard_aim.gd: holding turret_right for 1.0 s of physics
+  time turns the turret clockwise by the turn speed x 1.0 s (within 2
+  degrees), turret_left the other way, at 30, 60 and 144; after keyboard
+  aim, a mouse position far away does not move the turret until an
+  InputEventMouseMotion arrives, and then it follows the mouse; the fire
+  action after keyboard aim spawns a shell travelling along the turret
+  direction (within 5 degrees).
+- tests/test_accept_guard.gd: with ui_accept held from before VICTORY
+  appears, Play again is NOT activated after 30 ticks; after release and a
+  new press it is. The same for Resume on the pause menu. VICTORY text
+  contains "Time: " and " s" and no "0:".
+
+When done, run bash scripts/run-a10-checks.sh and paste its full output into
+HANDOFF.md, then update HANDOFF.md (files changed, results, unverified, what
+I must check by eye: keyboard-only round from menu to Quit, aim feel). Use
+Godot 4.7.2 API. Do not open a Godot window. Do not commit.
