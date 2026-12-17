@@ -766,3 +766,7 @@ How the design went, in order. **Retrospective note:** this log was put together
   price_scene, gallery, hint_experiment, scratch_standard, asset_room_3d). Checked that no shipped script or
   scene references them, excluded them with previews/, tools/, docs/, and re-exported: 147 -> 121 files,
   5 scenes. My prediction 5 only thought about tests and logs. (PA)
+- 2026-12-17, installed only the Windows x86_64 templates and exported the release build myself (exit 0, SHA-256
+  recorded). Played it: the title has no (DEBUG); shaders, particles, animation and sound all work; it shares
+  save.json with the editor run (read 57.72, wrote a new best 46.32 at 17:38, after the 17:36 export, which is how
+  I know the build wrote it). Claim: export-ready on my machine only; no second machine. (IJ)

@@ -150,3 +150,10 @@ Each run ends by writing `HANDOFF.md`; each next run starts by reading it and re
 - **Prediction 4 held:** with no templates installed, `--export-pack` exited 0 and wrote a pack; `--export-release` exited 1 with "Cannot export project with preset "Windows Desktop" due to configuration errors", naming the missing `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` under `export_templates/4.7.2.stable/`, and wrote no .exe (`evidence/a10/export/04-export-release-no-templates.log`).
 - **Prediction 5 held, and was incomplete:** tests/, logs/, prompts/, evidence/ shipped 0 files (excluded); teach/ (own project.godot) and design/ (.gdignore) shipped 0. But reading the first listing (`03a-pack-listing-first.txt`, 147 files) showed development scenes I had not thought about: the four A6 previews (`price_scene`, `shoot_preview`, two effect previews) and `gallery`, `hint_experiment`, `scratch_standard`, `asset_room_3d`. None is opened by the game (only menu.tscn and main.tscn are) and the game code does not reference them, so they are now excluded with tools/ and docs/. Final listing (`03b-pack-listing-final.txt`): 121 files, 5 scenes (menu, main, ai_cover_yard, two effects).
 - The pack is exported as a ZIP rather than a .pck, so its contents can be listed with Python's zipfile.
+
+### R5 — 2026-12-17, export with templates
+
+- Installed only the Windows x86_64 templates (the 4.7.2 manager lets me pick one platform). `--export-release` exited 0 with no ERROR or WARNING: `walker-TANK.exe` (109 MB) and `walker-TANK.pck` (7.3 MB), SHA-256 in `evidence/a10/export/07-build-sha256.txt`, source 67162a9.
+- I played the exported build: no `(DEBUG)` in the title, shaders, particles, animation, sound, FSM and menus all worked; it wrote a new best (46.32 s) to the same save.json as the editor run.
+- **State claimed: export-ready on my own machine only.** The A8 pitch item "run on a second machine" is changed, not delivered. The pitch item "a log of what changed between the editor and the exported build" is delivered: `evidence/a10/export/EDITOR-VS-EXPORT.md`.
+- Later isolation checks compare with `evidence/a10/real-userdir-after-export.txt`.
