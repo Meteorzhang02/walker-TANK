@@ -38,3 +38,6 @@ prompts/a9/session-8.jsonl
 youtube/**/mp3/
 youtube/**/clips/
 youtube/**/_superseded/
+
+# exported builds, kept out of Git
+build/
