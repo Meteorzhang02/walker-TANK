@@ -24,7 +24,3 @@ PASS  R6 precondition: YunqiZ beyond 420 px on every tick, so never seen; and e0
 PASS  R6(h) never a broken wall: after each break + one decision tick, no TAKE_COVER tick uses that wall's point | expected none, got []
 INFO  cover picks in order: W2 > W1 > W3
 RESULT: 17 passed, 0 failed
-WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)

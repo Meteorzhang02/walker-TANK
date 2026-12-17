@@ -17,7 +17,7 @@ PASS  R2: ui_down moves focus to Main menu | focus owner VictoryMainMenuButton
 PASS  R2: ui_accept on Main menu loads scenes/menu.tscn
 PASS  R2: the tree is unpaused on the menu
 RESULT: 13 passed, 0 failed
-WARNING: 10 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 4 resources still in use at exit (run with --verbose for details).
+ERROR: 2 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

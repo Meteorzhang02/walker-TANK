@@ -750,3 +750,8 @@ How the design went, in order. **Retrospective note:** this log was put together
   respawning" and "PAUSED (Esc / P to resume)" are drawn in the same place and neither can be read. Before the
   fix he respawned during the pause, so the two never showed together; the agent's report said the message would
   sit "under PAUSED", but in the window they overlap. Fixing it in run 3b because this screen will be in the film. (PA)
+- 2026-12-17, run 3b (pause message), headless, `prompt-3b-pause-message.txt`, `session-3b.jsonl`, 21 turns,
+  3 min. One line in `_set_paused()`: the respawn message is hidden while paused and shown again on Resume only
+  if a respawn is pending (never after VICTORY). test_respawn_message before the fix: 12 passed, 2 failed (the
+  message was visible on 60 of 60 paused ticks, so the test reproduces what I saw); after: 14/14 at 30/60/144.
+  My gate: run-a10-checks.sh CLEAN; the before log has 2 FAIL; only scripts/main.gd changed (3 lines).

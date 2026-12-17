@@ -19,3 +19,7 @@ PASS  P: Space held from before the pause menu for 30 ticks does not activate Re
 PASS  P: releasing that Space does not activate Resume either (still paused) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 0, &"RestartButton": 0, &"MainMenuButton": 0 }
 PASS  P: a fresh Space press + release activates Resume (unpaused, menu hidden) | { &"PlayAgainButton": 1, &"VictoryMainMenuButton": 0, &"ResumeButton": 1, &"RestartButton": 0, &"MainMenuButton": 0 }
 RESULT: 14 passed, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

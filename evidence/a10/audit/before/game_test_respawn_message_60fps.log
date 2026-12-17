@@ -1,0 +1,26 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, seed 3101, hold 60 paused ticks
+PASS  precondition: YunqiZ alive, not won, not paused
+INFO  SETUP YunqiZ destroyed by take_damage(100000) at (150.0, 610.0), 3 enemies left
+PASS  destroyed: the respawn message is visible | dead true, message.visible true, text "YunqiZ destroyed - respawning"
+INFO  tree paused after 1 physics tick(s)
+PASS  the pause action paused the tree
+FAIL  paused: the respawn message is hidden | message.visible true, text "YunqiZ destroyed - respawning"
+PASS  paused: PAUSED is visible
+PASS  the tree stayed paused for 60 ticks | 0 unpaused
+FAIL  paused 60 ticks: the respawn message is hidden on every tick | visible on 60 of 60 ticks
+PASS  paused 60 ticks: YunqiZ is still destroyed | alive on 0 ticks
+INFO  tree resumed after 1 physics tick(s)
+PASS  the pause action resumed the tree
+PASS  resumed: YunqiZ is still waiting to respawn
+PASS  resumed: the respawn message is visible again | message.visible true
+PASS  resumed: PAUSED is hidden
+INFO  respawned 119 ticks after Resume
+PASS  after Resume: the message stays visible until the respawn | hidden on 0 ticks while dead
+PASS  after the respawn: the respawn message is hidden | respawn tick 119, message.visible false
+RESULT: 12 passed, 2 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

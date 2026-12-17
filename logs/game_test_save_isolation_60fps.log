@@ -1,14 +1,14 @@
 Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 
-INFO  user data dir: C:/Users/HP/AppData/Roaming/Godot/app_userdata/walker-TANK
+INFO  user data dir: D:/CSYE7270/assignment2/scratch-appdata/Godot/app_userdata/walker-TANK
 INFO  test-mode signal 1: get_script() != null on the SceneTree = true
 INFO  test-mode signal 2: OS.get_cmdline_args() = ["--script", "res://tests/test_save_isolation.gd"]; has "--script" = true, has "-s" = false
-INFO  before: user://save.json 44 bytes
+INFO  before: user://save.json missing
 INFO  before: user://save.json.tmp missing
 INFO  before: user://save.corrupt.json missing
 PASS  VICTORY reached (level_won)
 PASS  round_time_s within 120 +- 2 physics ticks [1.9667, 2.0333] s | round_time_s 1.983333 (= 119.00 ticks)
-PASS  user://save.json unchanged (44 bytes) | after: 44 bytes
+PASS  user://save.json unchanged (missing) | after: missing
 PASS  user://save.json.tmp unchanged (missing) | after: missing
 PASS  user://save.corrupt.json unchanged (missing) | after: missing
 RESULT: 5 passed, 0 failed

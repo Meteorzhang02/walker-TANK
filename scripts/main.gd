@@ -337,6 +337,9 @@ func _set_paused(p: bool) -> void:
 	audio.music_set_paused(p)
 	pause_label.visible = p
 	pause_menu.visible = p
+	# A10 run 3b: the respawn message shares the PAUSED label's place, so it is hidden while paused and shown
+	# again on Resume only if a respawn is still pending (the win clears _respawn_left, so never after VICTORY).
+	message.visible = (not p) and _respawn_left > 0 and not level_won
 	if p:
 		_block_stale_accept()
 		resume_btn.grab_focus.call_deferred()

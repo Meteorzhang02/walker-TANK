@@ -1,3 +1,165 @@
+# Run 3b plan (respawn message under PAUSED) — written before any edit
+
+Prompt: `prompts/a10/prompt-3b-pause-message.txt`. Starting `bash scripts/run-a10-checks.sh` (this session, before any
+edit): **OVERALL: CLEAN** (menu 17, pause 33, victory_keys 13, keyboard_aim 11, accept_guard 14, respawn_rules 28 at
+30/60/144; `test_respawn_message.gd` SKIP ×3 as expected; save 57 / 5; 12 AI tests same counts; `BASELINE: 0 of 21 runs
+differ`).
+
+**What the code does today (read):** `message` and `pause_label` are both made by `_center_label()` (`main.gd`), at the
+same rect (0, 320, 1280 × 60), so they draw on top of each other. `message` is shown in `_on_player_destroyed()` and
+hidden in `_respawn_player()` and in the win branch of `_on_enemy_destroyed()`. `_set_paused(p)` shows/hides
+`pause_label` and `pause_menu` but never touches `message`. Since run 3 the respawn wait (`_respawn_left`) does not
+count while paused, so the message stays up for the whole pause, under/over "PAUSED (Esc / P to resume)".
+
+**Steps:**
+1. `tests/test_respawn_message.gd` (new): main.tscn as in the game (`add_child`, `current_scene`, `ai_seed` 3101 before
+   `add_child`); YunqiZ destroyed by public `take_damage(100000)` (SETUP, printed); pause/Resume only by the injected
+   `pause` action. Reads only `main.message.visible`, `main.pause_label.visible`, `player.is_dead`, the tree's paused
+   flag. Checks: destroyed → message visible; pause → message hidden, PAUSED visible; 60 paused ticks → message hidden
+   on every tick, still dead; Resume → message visible, PAUSED hidden; after the respawn → message hidden.
+2. Run it at 60 on the unchanged code; the paused checks must FAIL (else STOP). Copy the log with Read/Write to
+   `evidence/a10/audit/before/game_test_respawn_message_60fps.log`.
+3. Fix in `scripts/main.gd` only, in `_set_paused(p)`: `message.visible = (not p) and _respawn_left > 0 and not
+   level_won` — hidden while paused; on Resume shown again only if a respawn is still pending; the win (which sets
+   `_respawn_left = 0` and cannot be paused after) keeps it hidden. `_respawn_player()` still hides it. Nothing else:
+   not the PAUSED label's position or text, not the countdown.
+4. Run `test_respawn_message` at 30/60/144, `test_respawn_rules` at 60, then `run-a10-checks.sh`.
+
+Must not change: `pause_label` text/position, `_respawn_left` countdown, `enemy.gd`, `enemy_fsm.gd`, `tank.gd`,
+`player.gd`, earlier tests and their counts, `CHANGE-BRIEF.md`, `shaders/`.
+
+# HANDOFF — A10 run 3b: respawn message hidden under PAUSED
+
+Done as planned. No stop condition was hit and nothing is committed. The gate held: on the unchanged code
+`test_respawn_message` at 60 gave `RESULT: 12 passed, 2 failed`. Both failures were the paused checks.
+
+## Files changed
+
+| File | Change |
+|---|---|
+| `scripts/main.gd` | `_set_paused(p)`: one line, `message.visible = (not p) and _respawn_left > 0 and not level_won`, plus a comment. Nothing else changed: the PAUSED label's text and position, the countdown, `_on_player_destroyed`, `_respawn_player` and the win branch are untouched. |
+| `tests/test_respawn_message.gd` (new, + `.uid` from the batch's import) | 14 checks (below). It was already listed in `run-a10-checks.sh`. |
+| `evidence/a10/audit/before/game_test_respawn_message_60fps.log` (new) | the "before" run, copied with Read/Write right after it ran. |
+| `HANDOFF.md` | the plan above and this section. |
+
+## Before / after (`test_respawn_message`)
+
+Before the fix (60):
+```
+PASS  destroyed: the respawn message is visible | dead true, message.visible true, text "YunqiZ destroyed - respawning"
+FAIL  paused: the respawn message is hidden | message.visible true, text "YunqiZ destroyed - respawning"
+PASS  paused: PAUSED is visible
+FAIL  paused 60 ticks: the respawn message is hidden on every tick | visible on 60 of 60 ticks
+PASS  resumed: the respawn message is visible again | message.visible true
+PASS  after the respawn: the respawn message is hidden | respawn tick 119, message.visible false
+RESULT: 12 passed, 2 failed
+```
+After the fix: `RESULT: 14 passed, 0 failed` at 30, 60 and 144 (`visible on 0 of 60 ticks`). The respawn came 119 ticks
+after Resume at every fps, because the kill tick and the tick that requested the pause had already run unpaused.
+`test_respawn_rules` at 60: `28 passed, 0 failed` (rule 1 `got 120`, rule 3 `got 120`, unchanged).
+
+The 14 checks:
+- precondition;
+- destroyed → message visible;
+- pause action pauses the tree;
+- paused → message hidden;
+- PAUSED visible;
+- tree paused for all 60 ticks;
+- message hidden on all 60 paused ticks;
+- YunqiZ still destroyed;
+- Resume unpauses;
+- still waiting to respawn;
+- message visible again;
+- PAUSED hidden;
+- message visible on every tick until the respawn;
+- message hidden after the respawn.
+
+Fixture: seed 3101, YunqiZ at SPAWN (150, 610), destroyed after 30 ticks by `take_damage(100000)`. Pause and Resume came
+only from the injected `pause` action. The test reads only `message.visible`, `pause_label.visible`, `player.is_dead` and
+the tree's `paused`.
+
+## Final `bash scripts/run-a10-checks.sh` output (full)
+
+```
+== import
+[  83% ] [90m[1mloading_editor_layout[22m | 编辑器布局就绪。[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+== new A10 tests (30/60/144)
+test_menu.gd @ 30: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 144: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_pause.gd @ 30: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 60: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 144: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_victory_keys.gd @ 30: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 60: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 144: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_keyboard_aim.gd @ 30: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 60: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 144: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_accept_guard.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_rules.gd @ 30: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 60: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 144: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_message.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_message.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_message.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+== save tests (60)
+test_save_store.gd @ 60: exit=0 errs=0 RESULT: 57 passed, 0 failed
+test_save_isolation.gd @ 60: exit=0 errs=0 RESULT: 5 passed, 0 failed
+== A9 AI tests (60)
+test_ai_pin.gd @ 60: exit=0 errs=0 RESULT: 56 passed, 0 failed
+test_ai_r1_notice.gd @ 60: exit=0 errs=0 RESULT: 48 passed, 0 failed
+test_ai_r2_wall.gd @ 60: exit=0 errs=0 RESULT: 9 passed, 0 failed
+test_ai_r3_attack.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_ai_r4_lose.gd @ 60: exit=0 errs=0 RESULT: 26 passed, 0 failed
+test_ai_r5_cover.gd @ 60: exit=0 errs=0 RESULT: 25 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_ai_r7_stop.gd @ 60: exit=0 errs=0 RESULT: 51 passed, 0 failed
+test_ai_r8_determinism.gd @ 60: exit=0 errs=0 RESULT: 7 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 60: exit=0 errs=0 RESULT: 19 passed, 0 failed
+test_ai_debug.gd @ 60: exit=0 errs=0 RESULT: 15 passed, 0 failed
+test_ai_r11_unstick.gd @ 60: exit=0 errs=0 RESULT: 24 passed, 0 failed
+== baseline
+BASELINE: 0 of 21 runs differ
+== OVERALL: CLEAN
+```
+
+Commands run, in order:
+1. `run-a10-checks.sh` at the start: CLEAN, `test_respawn_message` SKIP ×3.
+2. `test_respawn_message` 60 before the fix: 12 passed, 2 failed.
+3. After the fix: `test_respawn_message` at 60, 30 and 144 (14 passed, 0 failed each), `test_respawn_rules` 60 (28/0),
+   then the final batch.
+
+The logs contain only the known exit lines (`ObjectDB instances were leaked at exit`, `3 resources still in use at exit`).
+
+## New untracked files to commit
+
+- `tests/test_respawn_message.gd` and its `.uid`
+- `evidence/a10/audit/before/game_test_respawn_message_60fps.log`
+- `logs/game_test_respawn_message_{30,60,144}fps.log`
+
+`prompts/a10/session-3b.jsonl` was already untracked at the start. The batch reruns overwrite committed `logs/game_*.log`,
+so those show as modified.
+
+## Check by eye (in a window; headless draws nothing)
+
+- Let YunqiZ be destroyed, then press Esc at once. Only "PAUSED (Esc / P to resume)" and the pause menu should show,
+  with no respawn text behind them. Wait a few seconds: he should stay a wreck.
+- Resume with Esc, P or the Resume button. "YunqiZ destroyed - respawning" should come back right away, and he should
+  respawn about 2 s after the death, not counting the pause. Then the message should go.
+- Pause and resume several times while he is a wreck. The message should toggle off and on each time, and it should
+  never appear after he is back.
+- Be destroyed near the last kill. VICTORY should show with no respawn message (run 3's rule). Esc cannot pause after
+  VICTORY, so the new line cannot bring the message back there.
+- Not tested: Restart or Main menu from the pause menu while a respawn is pending. Both build a new scene, so the old
+  message goes with the old main. This is from reading the code only.
+
+---
+
 # Run 3 plan (respawn audit, regression test, fix A and B) — written before any edit
 
 Prompt: `prompts/a10/prompt-3-respawn-audit.txt`. Starting `bash scripts/run-a10-checks.sh` (this session, before any

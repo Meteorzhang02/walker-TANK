@@ -38,3 +38,7 @@ PASS  3: respawns after 2.0 s (120 +- 2 ticks) | got 120
 PASS  3: at the spawn point (150.0, 610.0) with full health | (150.0, 610.0), health 100
 PASS  3: the respawn message is hidden after the respawn
 RESULT: 28 passed, 0 failed
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
