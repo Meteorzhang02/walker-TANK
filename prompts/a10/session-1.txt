@@ -1,0 +1,471 @@
+ ▐▛███▛█   Claude Code v2.1.350
+▝▜██████▀  Opus 5.5 · Claude Enterprise
+ ▝▝   ▝▝   D:\CSYE7270\assignment2\walker-TANK
+
+
+> Follow prompts/a10/prompt-1-save.txt exactly.                                 
+
+  Searched for 1 pattern, read 15 files · 1 failed (ctrl+o to expand)
+
+● GDD.md and HANDOFF.md do not exist (noted). Now the required pre-check:
+  baseline and the 12 A9 AI tests at 60, through the scratch wrapper.
+
+  Ran 2 shell commands (ctrl+o to expand)
+
+● Background command "Run the 21-run baseline through the scratch wrapper"
+  completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+● Pre-check is clean: baseline 21/21 OK, all 12 AI tests exit 0 at 60. A few
+  facts to check before proposing the plan.
+
+  Searched for 2 patterns (ctrl+o to expand)
+
+● Pre-check done, and nothing failed, so here is the plan. I haven't edited 
+  anything yet. I'll wait for your approval.
+
+  Pre-check (through scripts/with-scratch.sh)
+
+  - Baseline: BASELINE: 0 of 21 runs differ. All 21 runs are OK with the counts
+    in a9-baseline.txt.
+  - 12 A9 AI tests at 60: all exit 0, 0 FAIL, and none of the logs has SCRIPT 
+    ERROR, SHADER ERROR or Failed loading resource. Passes: pin 56, r1 48, r2 9,
+    r3 14, r4 26, r5 25, r6 17, r7 51, r8 7, f2 19, debug 15, r11 24.
+  - Missing files: GDD.md doesn't exist, and neither does HANDOFF.md, as
+    expected for the first run.
+
+  Plan
+
+  1. Add scripts/save_store.gd (class_name SaveStore extends RefCounted)
+  - Public members:
+    - path: String. An empty path means nothing is saved.
+    - A read-only best_time_s: null or a float.
+    - enum Status { MISSING, LOADED, CORRUPT, NEWER, UNREADABLE }.
+    - load() -> Status.
+    - offer(time_s) -> bool: updates the in-memory best if time_s beats it, then
+      calls save() if this session may write. It returns true if this is a new
+      best.
+    - save() -> Error.
+  - load() order:
+    a. File missing → MISSING.
+    b. File exists but FileAccess.open fails → UNREADABLE.
+    c. Parse the JSON. If it isn't a Dictionary → CORRUPT.
+    d. Read version first. If it's missing or not an integer → CORRUPT. If it's
+       above 1 → NEWER. If it's below 1 → CORRUPT.
+    e. Validate best_time_s into a candidate. It must be null, or a finite float
+       above 0. Anything else, a missing field included, → CORRUPT.
+    f. Only a fully valid candidate is assigned to the live best.
+  - CORRUPT: write the bytes already read to save.corrupt.json next to path,
+    once per SaveStore instance, then push_warning. NEWER: push_warning with the
+    exact text from the brief, and block writes for the rest of the session.
+  - save():
+    a. make_dir_recursive on the parent folder.
+    b. Write path + ".tmp", then close it.
+    c. Rename it over path with DirAccess.rename_absolute.
+    d. If any step fails: push_warning, keep the value in memory, return the
+       error. It never retries on its own. It's only called from offer() on a
+       won round.
+
+  2. Change scripts/main.gd
+  - Save path: a new var save_path = null that a test can set before add_child.
+    In _ready():
+    - if a test set it, that path is used;
+    - if not, it's "" when OS.get_cmdline_args() contains --script or -s, and
+      user://save.json otherwise.
+    - Then save_status = save_store.load().
+  - Round time: _physics_process counts _round_ticks while the round is running:
+    not paused, not won. Round start is the first physics tick for now. On the
+    third enemy destroyed (the existing level_won branch), round_time_s = 
+    _round_ticks / physics_ticks_per_second. This is public and read-only for
+    tests. Only then does it call save_store.offer(round_time_s), and only if
+    _round_ticks > 0, because the brief requires best > 0.
+  - VICTORY screen: _show_victory() shows this round's time, the best, and "NEW
+    BEST!" when it applies.
+  - _elapsed: it's no longer used, so I'll remove it. My grep finds no other
+    reader in the tests.
+
+  3. Add tests/test_save_store.gd
+  - Each case uses its own folder user://test-saves/<case>/save.json, so the
+    side files really are called save.json.tmp and save.corrupt.json. The test
+    wipes user://test-saves/ recursively at start.
+  - Cases:
+    - round trip;
+    - two saves in a row read back the second value (F1);
+    - missing file;
+    - 7 corrupt files, each checked for status, default best and an identical
+      save.corrupt.json;
+    - a bad version-1 file reloaded into a store that already has a best: the
+      best is unchanged;
+    - newer version: the file is byte-identical and there's no .tmp after a
+      better offer;
+    - unwritable: the parent is a file. The offer returns true, the best is kept
+      in memory, no file appears and nothing crashes.
+  - It reads only the files, the statuses and best_time_s.
+
+  4. Add tests/test_save_isolation.gd
+  - Record whether user://save.json exists and its bytes. Also check .tmp and
+    .corrupt.json.
+  - Instance main.tscn without setting a path, run N physics ticks, then kill
+    the three enemies with take_damage(100000), as a shell would.
+  - Assertions:
+    - level_won is true;
+    - round_time_s is within N ± 2 ticks;
+    - all three files are exactly as before.
+
+  What must not change: tank.gd, enemy.gd, enemy_fsm.gd, cover.gd, player.gd,
+  project.godot, CHANGE-BRIEF.md, and every earlier test and its count. Tests
+  that reach victory (test_sound_triggers, test_ai_pin P3, test_ai_r7_stop,
+  cost_ai) run in test mode, so their path is "" and they write nothing.
+
+  Checks after the change: import-game.sh, test_save_store and
+  test_save_isolation at 60, the baseline, and the 12 AI tests at 30, 60 and
+  144. I'll paste the real output and list every ERROR: line. Then I'll write
+  HANDOFF.md.
+
+  Decisions for you (my default first)
+
+  1. Does a failed reload keep or reset the best? The brief's table says a
+     corrupt file gives defaults, but your case 3 says a bad file must leave an
+     already-loaded best unchanged. My reading: load() never resets the live
+     best on a failure, and a fresh store simply starts at defaults. That fits
+     both, and matches the brief's "only a fully valid candidate replaces the
+     live one".
+  2. UNREADABLE isn't in the brief's table. I'd push_warning, use defaults, and
+     block writes for the session, so a file I couldn't read is never
+     overwritten.
+  3. version 0 or negative isn't covered either. I'd treat it as corrupt.
+  4. Godot can't tell 1 from 1.0. The JSON parser returns every number as a
+     float, so I'd accept a whole-number float as integer 1. 1.5 and "1" would
+     be corrupt.
+  5. Extra fields in an otherwise valid version-1 file would be ignored.
+
+  Not verified yet (I'm not guessing)
+
+  - Rename over an existing file on Windows: I don't know whether
+    DirAccess.rename_absolute replaces an existing save.json. The F1 test will
+    show it. If it fails, I'll report that rather than quietly adding a
+    delete-first step.
+  - Test-mode detection: I don't know whether OS.get_cmdline_args() includes
+    engine flags like --script in 4.7.2. The isolation test will print the args
+    to the log.
+  - Float formatting: I don't know how many digits JSON.stringify writes by
+    default, so the round-trip check compares with a tolerance of 1e-6, not ==.
+
+✻ Baked for 2m 8s · done 18:12
+
+> Approved, with these changes:                                                 
+                                                                                
+  1. Test mode: treat the session as test mode if get_tree().get_script() !=    
+  null                                                                          
+     (every test extends SceneTree) OR OS.get_cmdline_args() contains           
+  "--script"                                                                    
+     or "-s". Print both values in test_save_isolation's log, so the log shows  
+     which one fired.                                                           
+  2. Add a test case: a file with "version": 2 AND an invalid best_time_s       
+     (e.g. "abc") must return NEWER, not CORRUPT, must not create               
+     save.corrupt.json, and must stay byte-identical after a better offer.      
+     This proves version is read before any other field.                        
+  3. Your five decisions: all accepted as you proposed (keep live best on a     
+     failed reload; UNREADABLE blocks writes; version <= 0 corrupt; accept      
+     whole-number float 1.0 as 1; ignore extra fields).                         
+  4. If the F1 test shows rename_absolute does not replace an existing file on  
+     Windows, stop and report with the exact error. Do not add a                
+     delete-then-rename fallback on your own.                                   
+  5. Removing _elapsed is fine only if the baseline still shows 0 of 21 runs    
+     differ.                                                                    
+  6. The isolation test kills enemies through their public take_damage(),       
+     as a shell would; name that as a fixture in HANDOFF.md.                    
+                                                                                
+  Everything else as planned. Do not commit.                                    
+
+● Approved. I'll implement now.
+
+● Write(scripts\save_store.gd)
+  ⎿  Wrote 155 lines to scripts\save_store.gd
+       1 class_name SaveStore
+       2 extends RefCounted
+       3 ## A10 persistence of the best round time (CHANGE-BRIEF.md secti
+         on 3).
+       4 ##
+       5 ## File: UTF-8 JSON, one object { "version": 1, "best_time_s": <
+         finite number > 0 or null> }.
+       6 ## `path` is injectable; an empty path means "save nothing" (tes
+         t mode without a path).
+       7 ##
+     … +148 lines (ctrl+o to expand)
+
+● Now main.gd.
+
+● Update(scripts\main.gd)
+  ⎿  Added 2 lines
+       8  const ShellScript := preload("res://scripts/shell.gd")
+       9  const CoverScript := preload("res://scripts/cover.gd")
+      10  const AudioScript := preload("res://scripts/audio.gd")
+      11 +const SaveStoreScript := preload("res://scripts/save_store.gd")
+      12 +const SAVE_PATH := "user://save.json"                          
+      13 
+      14  const SPAWN := Vector2(150, 610)
+      15  const ENEMY_SPAWNS := [Vector2(1120, 140), Vector2(1090, 580),
+          Vector2(660, 130)]
+
+● Update(scripts\main.gd)
+  ⎿  Added 10 lines, removed 1 line
+      34  var ai_seed := -1                    # A9: -1 = random enemies;
+           tests set it before adding main (brief §4.3)
+      35  var paused := false
+      36  var _shake := 0.0
+      37 -var _elapsed := 0.0                                            
+      37 +## A10 (CHANGE-BRIEF.md section 3). A test may set save_path be
+         +fore main enters the tree; null means the                      
+      38 +## default: "" (save nothing) in test mode, SAVE_PATH otherwise
+         +.                                                              
+      39 +var save_path = null                                           
+      40 +var save_store                                                 
+      41 +var save_status := -1                                          
+      42 +## This round's time in seconds: physics ticks from the round s
+         +tart to the third enemy destroyed,                             
+      43 +## divided by physics_ticks_per_second; -1.0 until the round is
+         + won. Written only by main.                                    
+      44 +var round_time_s := -1.0                                       
+      45 +var new_best := false                                          
+      46 +var _round_ticks := 0                # round start = the first 
+         +physics tick (the menu run will move it)                       
+      47 
+      48  var health_bar: ProgressBar
+      49  var _hp_fill: StyleBoxFlat
+
+● Update(scripts\main.gd)
+  ⎿  Added 6 lines
+      58 
+      59  func _ready() -> void:
+      60    process_mode = Node.PROCESS_MODE_ALWAYS
+      61 +  save_store = SaveStoreScript.new()                           
+      62 +  if save_path != null:                                        
+      63 +    save_store.path = save_path                                
+      64 +  else:                                                        
+      65 +    save_store.path = "" if _is_test_session() else SAVE_PATH  
+      66 +  save_status = save_store.load()                              
+      67    _setup_input()
+      68    audio = AudioScript.new()
+      69    audio.name = "Audio"
+
+● Update(scripts\main.gd)
+  ⎿  Added 12 lines, removed 2 lines
+      268    _shake = maxf(_shake, amount)
+      269 
+      270 
+      271 +## Test mode: every test extends SceneTree (so the tree has a 
+          +script), or the process was started with                      
+      272 +## --script / -s.                                             
+      273 +func _is_test_session() -> bool:                              
+      274 +  var args := OS.get_cmdline_args()                           
+      275 +  return get_tree().get_script() != null or args.has("--script
+          +") or args.has("-s")                                          
+      276 +                                                              
+      277 +                                                              
+      278 +func _physics_process(_delta: float) -> void:                 
+      279 +  if not get_tree().paused and not level_won:                 
+      280 +    _round_ticks += 1                                         
+      281 +                                                              
+      282 +                                                              
+      283  func _process(delta: float) -> void:
+      272 -  if not paused and not level_won:                            
+      273 -    _elapsed += delta                                         
+      284    if _shake > 0.05:
+      285      camera.offset = Vector2(randf_range(-1, 1), randf_range(-1
+           , 1)) * _shake
+      286      _shake = maxf(0.0, _shake - delta * 18.0)
+
+● Update(scripts\main.gd)
+  ⎿  Added 3 lines
+      336    _update_hud()
+      337    if remaining == 0 and not level_won:
+      338      level_won = true
+      339 +    round_time_s = float(_round_ticks) / float(Engine.physics_
+          +ticks_per_second)                                             
+      340 +    if _round_ticks > 0:  # a best must be > 0 (CHANGE-BRIEF s
+          +ection 3)                                                     
+      341 +      new_best = save_store.offer(round_time_s)               
+      342      player.controls_enabled = false
+      343      audio.music_stop()
+      344      audio.play("victory")
+
+● Update(scripts\main.gd)
+  ⎿  Added 9 lines, removed 2 lines
+      447 
+      448 
+      449  func _show_victory() -> void:
+      450 -  var secs := int(_elapsed)                                   
+      451 -  victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: 
+          -%d:%02d\n\nPress R to play again" % [enemies.size(), enemies.s
+          -ize(), secs / 60, secs % 60]                                  
+      450 +  var best = save_store.best_time_s                           
+      451 +  var best_text := "-" if best == null else _fmt_time(best)   
+      452 +  victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: 
+          +%s\nBest: %s%s\n\nPress R to play again" % [                  
+      453 +    enemies.size(), enemies.size(), _fmt_time(maxf(round_time_
+          +s, 0.0)), best_text,                                          
+      454 +    "   NEW BEST!" if new_best else ""]                       
+      455    victory_panel.visible = true
+      456 +                                                              
+      457 +                                                              
+      458 +func _fmt_time(s: float) -> String:                           
+      459 +  return "%d:%05.2f" % [int(s) / 60, fmod(s, 60.0)]           
+
+● Now the two tests.
+
+● Write(tests\test_save_store.gd)
+  ⎿  Wrote 206 lines to tests\test_save_store.gd
+       1 extends SceneTree
+       2 ## A10 persistence: scripts/save_store.gd against CHANGE-BRIEF.m
+         d section 3.
+       3 ## Run: bash scripts/with-scratch.sh bash scripts/run-test.sh te
+         st_save_store.gd 60
+       4 ##
+       5 ## Every case has its own folder user://test-saves/<case>/ with
+         the file save.json, so the side files are
+       6 ## really save.json.tmp and save.corrupt.json. user://test-saves
+         / is deleted at the start.
+     … +200 lines (ctrl+o to expand)
+
+● Write(tests\test_save_isolation.gd)
+  ⎿  Wrote 74 lines to tests\test_save_isolation.gd
+      1 extends SceneTree
+      2 ## A10 test isolation (CHANGE-BRIEF.md section 3, "Test isolation
+        "): a test-mode session that does not set
+      3 ## a save path saves nothing. Plays scenes/main.tscn to VICTORY w
+        ithout setting main.save_path and asserts
+      4 ## that user://save.json (and its .tmp / .corrupt.json side files
+        ) are exactly as before.
+      5 ## Run (agent): bash scripts/with-scratch.sh bash scripts/run-tes
+        t.sh test_save_isolation.gd 60
+      6 ## Run (human, against the real folder): bash scripts/run-test.sh
+     … +69 lines (~3 KB) (ctrl+o to expand)
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Import is clean. Side observation: the import produced .uid files for many A9
+  scripts that were never committed. I'll note that in HANDOFF. Now the two save
+  tests:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● 57/57, and F1 shows rename_absolute does replace an existing save.json on
+  Windows. Now the isolation test:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● Clean. Both test-mode signals fired. Now the baseline and the 12 AI tests at
+  30, 60 and 144:
+
+  Ran 2 shell commands (ctrl+o to expand)
+● Background command "Run the 21-run baseline through the scratch wrapper"
+  completed (exit code 0)
+
+  Read 1 file (ctrl+o to expand)
+
+● Baseline is still 0 of 21, so removing _elapsed stands. Next, every ERROR:
+  line across the logs from this run, and the scratch folder contents:
+
+  Ran 1 shell command (ctrl+o to expand)
+
+● All 29 ERROR lines are the "resources still in use at exit" message that
+  CLAUDE.md says is harmless, but the scratch folder has no save.json even
+  though three tests reached victory. Next I'm reading HANDOFF.md. · summary
+
+● Write(HANDOFF.md)
+  ⎿  Wrote 86 lines to HANDOFF.md
+       1 # HANDOFF — A10 run 1: persistence (best round time)
+       2 
+       3 Prompt: `prompts/a10/prompt-1-save.txt`, plan approved with chan
+         ges 1–6 by the human on 2026-12-16.
+       4 Contract: CHANGE-BRIEF.md section 3 (not edited). Nothing is com
+         mitted.
+       5 
+       6 ## Files changed
+       7 
+       8 | File | Change |
+     … +78 lines (ctrl+o to expand)
+
+● Persistence is in, and every run is clean: each one exits 0, and no log has
+  SCRIPT ERROR, SHADER ERROR or Failed loading resource. Nothing is committed.
+
+  What changed
+  - New scripts/save_store.gd: the SaveStore class, built as planned with your
+    five decisions. The loader reads version first, checks the whole file before
+    it changes the live best, and returns one of the five statuses. Writes go
+    to save.json.tmp, then a rename over save.json.
+  - scripts/main.gd:
+    - A test can set save_path before the scene enters the tree.
+    - Test mode is detected by your two signals, script on the tree or --script
+      / -s in the command line.
+    - The round time is counted in physics ticks while the game is neither
+      paused nor won, and stored in round_time_s.
+    - The VICTORY screen now shows this round's time, the best, and "NEW BEST!"
+      when it is one.
+    - _elapsed is removed; the baseline afterwards still showed 0 of 21 runs
+      differ.
+  - New tests: tests/test_save_store.gd (57 checks) and
+    tests/test_save_isolation.gd (5 checks).
+  - New HANDOFF.md.
+
+  Results (all through with-scratch.sh)
+
+  ┌─────────────────────────┬───────────────────────────────────────────────┐
+  │           Run           │                    Result                     │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ import-game.sh          │ exit 0                                        │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ test_save_store.gd @ 60 │ 57 passed, 0 failed                           │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ test_save_isolation.gd  │ 5 passed, 0 failed                            │
+  │ @ 60                    │                                               │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ baseline                │ BASELINE: 0 of 21 runs differ                 │
+  ├─────────────────────────┼───────────────────────────────────────────────┤
+  │ 12 AI tests @ 30 / 60 / │ all 36 exit 0, same counts as before (pin 56, │
+  │  144                    │  r1 48, r2 9, r3 14, r4 26, r5 25, r6 17, r7  │
+  │                         │ 51, r8 7, f2 19, debug 15, r11 24)            │
+  └─────────────────────────┴───────────────────────────────────────────────┘
+
+  - F1: two saves in a row read back the second value, so rename_absolute does
+    replace an existing file on Windows. No fallback was needed.
+  - Version read first: the new case ("version": 2 with "best_time_s": "abc")
+    gives NEWER, not CORRUPT. It creates no save.corrupt.json, and the file
+    stays byte-identical after a better offer.
+  - Test mode: the isolation log shows both signals fired: the tree's script
+    check is true, and the command-line args are ["--script", 
+    "res://tests/test_save_isolation.gd"].
+  - Round time: 1.983333 s, which is 119 ticks for 120 run, inside the ±2
+    allowance. The isolation test destroys the three enemies through their
+    public take_damage(); it is named as a fixture in HANDOFF.md.
+  - Other ERROR: lines: across the 59 logs the only ones are N resources still 
+    in use at exit, the known exit-time leak report, which CLAUDE.md says is not
+    a failure. The warnings are the save warnings the store test expects, plus
+    the ObjectDB leak notes.
+  - Earlier tests save nothing: after every run the scratch user folder holds
+    only logs/ and test-saves/. There is no save.json, even though
+    test_sound_triggers, test_ai_pin and test_ai_r7_stop all reach VICTORY.
+
+  Still to check (all listed in HANDOFF.md)
+  - For you: the isolation test without the wrapper against the real folder,
+    then check-real-save.sh.
+  - Not tested: the UNREADABLE status (I found no way to make an existing file
+    unopenable headless) and the branch where the rename itself fails.
+  - Not seen: the new VICTORY text. Headless draws nothing, so it needs a look
+    by eye.
+  - Not run: cost_ai.gd.
+  - For the menu run: the round currently starts on the first physics tick; the
+    menu run has to move that to when Start is pressed. HANDOFF.md says so.
+
+  Repository notes
+  - Rerunning the tests overwrote many committed logs/game_*.log files, so they
+    show as modified.
+  - The import created .uid files for A9 scripts that were never committed:
+    enemy_fsm, ai_debug_draw, the 12 test_ai_* tests, cost_ai, print_user_dir
+    and test_anim_edges. This bears on prediction 3 in the brief. Whether to
+    commit them is your call.
+  - GDD.md, which the prompt asks me to read, doesn't exist in the repository.
+
+✻ Crunched for 4m 25s · done 18:54
