@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, user data dir = D:/CSYE7270/assignment2/scratch-appdata/Godot/app_userdata/walker-TANK
+PASS  accessibility_name is a Control property in this Godot (4.7.2-stable (official))
+INFO  fixture: user://test-saves/menu/save.json = {"version": 1, "best_time_s": 74.35}; user://test-saves/menu-missing/save.json does not exist
+PASS  A: with no save file the label shows "Best: none yet" | label "Best: none yet"
+PASS  A: one frame after the menu opens, focus is on Start | focus owner StartButton
+PASS  A: the menu created no save file (save.json, .tmp, .corrupt.json still missing)
+PASS  B: one frame after the menu opens, focus is on Start (F5) | focus owner StartButton
+PASS  B: with a save holding 74.35 the label shows "Best: 74.35 s" | label "Best: 74.35 s", load status 1
+PASS  B: button StartButton has a non-empty accessibility_name ("Start the round")
+PASS  B: button QuitButton has a non-empty accessibility_name ("Quit the game")
+PASS  B: ui_down moves focus from Start to Quit | focus owner QuitButton
+PASS  B: ui_up moves focus back to Start | focus owner StartButton
+PASS  B: ui_accept on Start loads scenes/main.tscn as the current scene | current scene res://scenes/main.tscn
+PASS  B: the menu node is gone after Start
+PASS  B: the tree is not paused after Start
+PASS  B: main.tscn starts its round: not won, round_elapsed_s 0.0333 s small (<= 0.25 s)
+PASS  B: user://test-saves/menu/save.json byte-identical after the menu and Start (36 bytes) | after: 36 bytes
+PASS  B: user://test-saves/menu/save.json.tmp byte-identical after the menu and Start (missing) | after: missing
+PASS  B: user://test-saves/menu/save.corrupt.json byte-identical after the menu and Start (missing) | after: missing
+RESULT: 17 passed, 0 failed

@@ -33,3 +33,7 @@ PASS  R5 main: R5(f) the wall hidden behind is the nearest standing wall to the 
 PASS  R5 main: R5(g) far side: (tank - cover) . (player - cover) < 0 | expected < 0, got -11517.5 (tank (551.9864, 311.0688), cover (560.0, 370.0), player (600.0, 560.0))
 PASS  R5 main: R5(h) stays stopped at that spot for 1 s after arriving | expected still, got []
 RESULT: 25 passed, 0 failed
+WARNING: 7 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

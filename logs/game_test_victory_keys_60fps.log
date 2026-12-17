@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60
+PASS  R1: VICTORY reached (level_won, panel visible)
+INFO  R1: round_time_s 0.9833, victory text: Enemy tanks destroyed: 3 / 3 / Time: 0:00.98 / Best: 0:00.98   NEW BEST! /  / Enter: choose   R: play again
+PASS  R1: one frame after VICTORY, focus is on Play again | focus owner PlayAgainButton
+PASS  R1: button PlayAgainButton has a non-empty accessibility_name ("Play the round again")
+PASS  R1: button VictoryMainMenuButton has a non-empty accessibility_name ("Go to the main menu")
+PASS  R1: ui_accept on Play again loads a new scenes/main.tscn
+PASS  R1: the old main is gone
+PASS  R1: the new round is unpaused (tree false, main.paused false)
+PASS  R1: the new round is fresh: not won, round_elapsed_s 0.0000 <= 2 ticks, 3 enemies alive in PATROL | []
+PASS  R2: VICTORY reached (level_won, panel visible)
+INFO  R2: round_time_s 1.0000, victory text: Enemy tanks destroyed: 3 / 3 / Time: 0:01.00 / Best: 0:01.00   NEW BEST! /  / Enter: choose   R: play again
+PASS  R2: one frame after VICTORY, focus is on Play again | focus owner PlayAgainButton
+PASS  R2: ui_down moves focus to Main menu | focus owner VictoryMainMenuButton
+PASS  R2: ui_accept on Main menu loads scenes/menu.tscn
+PASS  R2: the tree is unpaused on the menu
+RESULT: 13 passed, 0 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

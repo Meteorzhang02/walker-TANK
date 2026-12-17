@@ -1,0 +1,49 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+INFO  physics ticks per second = 60, max_fps = 0, decision tick = 6 physics ticks
+INFO  SETUP: YunqiZ at (870.0, 140.0)
+PASS  1: the pause action pauses the tree (after 1 physics ticks)
+PASS  1: one frame after the pause menu opens, focus is on Resume | focus owner ResumeButton
+PASS  1: the pause menu is visible
+PASS  1: button ResumeButton has a non-empty accessibility_name ("Resume the round")
+PASS  1: button RestartButton has a non-empty accessibility_name ("Restart the round from the beginning")
+PASS  1: button MainMenuButton has a non-empty accessibility_name ("Leave the round and go to the main menu")
+INFO  1: at pause: states [ATTACK, PATROL, ATTACK], 0 shell(s), round_elapsed_s 1.0000
+PASS  1: precondition: at least one enemy is engaged (not PATROL) when the pause starts | states [ATTACK, PATROL, ATTACK]
+PASS  1: the tree stayed paused for all 300 physics ticks | 0 unpaused ticks
+PASS  1: every enemy's state and position unchanged on every paused tick (F3) | first changes []
+PASS  1: no new shell during the pause (F3) | 0 new shell sightings
+PASS  1: round time did not run during the pause (1.0000 -> 1.0000 s)
+PASS  1: ui_accept on Resume unpauses the tree and hides the pause menu | tree paused false, main.paused false, menu visible false
+PASS  1: after Resume the enemies run again (some enemy moved or turned within 30 ticks)
+INFO  SETUP: YunqiZ at (490.0, 440.0)
+INFO  SETUP: e0 at (100.0, 440.0), arena zero rect; e1, e2 target = null; YunqiZ drives right (move_right held)
+PASS  2: precondition: e0 engaged YunqiZ, then lost sight of him (tick 127) | state CHASE, sees false
+INFO  2: sight lost at tick 127 in CHASE; pause requested then, tree paused after 2 more unpaused ticks
+PASS  2: the pause action paused the tree
+PASS  2: e0 is CHASE or ATTACK when the pause starts | CHASE
+PASS  2: e0's state unchanged over 300 paused ticks (5.00 s, longer than LOSE_TIME 2.0 s) | 0 ticks with a different state
+PASS  2: focus on Resume before ui_accept | focus owner ResumeButton
+PASS  2: right after Resume e0 is still CHASE or ATTACK (LOSE_TIME did not run during the pause) | first state after resume CHASE
+PASS  2: e0 stays engaged for at least 1.0 s of unpaused time after Resume (112 ticks)
+INFO  2: PATROL after 115 unpaused ticks since the loss (1.917 s); paused ticks not counted; expected 120 +- 10
+PASS  2: e0 returns to PATROL LOSE_TIME after the loss, counting unpaused ticks only (+- 10 ticks) | expected [110, 130], got 115
+INFO  SETUP: YunqiZ at (870.0, 140.0)
+INFO  3: before Restart: states [ATTACK, CHASE, ATTACK], 3 enemies off their spawn, round_elapsed_s 1.4833
+PASS  3: precondition: the round has run (> 1 s) and the enemies are not all at the start
+PASS  3: focus on Resume when the pause menu opens | focus owner ResumeButton
+PASS  3: ui_down moves focus to Restart | focus owner RestartButton
+PASS  3: ui_accept on Restart loads a new scenes/main.tscn
+PASS  3: the old main is gone
+PASS  3: the tree is unpaused after Restart (tree false, main.paused false)
+PASS  3: every enemy is PATROL, alive, at its spawn (<= 2.83 px) | []
+PASS  3: round time restarted: round_elapsed_s 0.0000 <= 2 ticks, not won
+PASS  4: two ui_down move focus to Main menu | focus owner MainMenuButton
+PASS  4: ui_accept on Main menu loads scenes/menu.tscn
+PASS  4: the tree is unpaused on the menu
+PASS  4: focus is on Start on the menu | focus owner StartButton
+RESULT: 33 passed, 0 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

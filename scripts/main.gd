@@ -9,7 +9,7 @@ const ShellScript := preload("res://scripts/shell.gd")
 const CoverScript := preload("res://scripts/cover.gd")
 const AudioScript := preload("res://scripts/audio.gd")
 const SaveStoreScript := preload("res://scripts/save_store.gd")
-const SAVE_PATH := "user://save.json"
+const MENU_SCENE := "res://scenes/menu.tscn"
 
 const SPAWN := Vector2(150, 610)
 const ENEMY_SPAWNS := [Vector2(1120, 140), Vector2(1090, 580), Vector2(660, 130)]
@@ -35,7 +35,7 @@ var ai_seed := -1                    # A9: -1 = random enemies; tests set it bef
 var paused := false
 var _shake := 0.0
 ## A10 (CHANGE-BRIEF.md section 3). A test may set save_path before main enters the tree; null means the
-## default: "" (save nothing) in test mode, SAVE_PATH otherwise.
+## default: "" (save nothing) in test mode, SaveStore.DEFAULT_PATH otherwise (SaveStore.resolve_path).
 var save_path = null
 var save_store
 var save_status := -1
@@ -43,7 +43,15 @@ var save_status := -1
 ## divided by physics_ticks_per_second; -1.0 until the round is won. Written only by main.
 var round_time_s := -1.0
 var new_best := false
-var _round_ticks := 0                # round start = the first physics tick (the menu run will move it)
+## Round start = main's first physics tick. In the game main.tscn is entered from the start menu's Start
+## button (scenes/menu.tscn), so that tick is the moment Start is pressed; menu time is never counted.
+var _round_ticks := 0
+## Read-only: seconds of round time counted so far (paused and post-victory ticks excluded). For tests.
+var round_elapsed_s: float:
+	get:
+		return float(_round_ticks) / float(Engine.physics_ticks_per_second)
+	set(_v):
+		push_error("main.round_elapsed_s is read-only")
 
 var health_bar: ProgressBar
 var _hp_fill: StyleBoxFlat
@@ -52,6 +60,12 @@ var message: Label
 var pause_label: Label
 var victory_panel: PanelContainer
 var victory_stats: Label
+var pause_menu: PanelContainer      # A10 run 2: Resume / Restart / Main menu, shown while paused
+var resume_btn: Button
+var restart_btn: Button
+var pause_menu_btn: Button
+var again_btn: Button               # A10 run 2: VICTORY screen buttons
+var victory_menu_btn: Button
 var music_btn: Button
 var sfx_btn: Button
 
@@ -59,10 +73,7 @@ var sfx_btn: Button
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	save_store = SaveStoreScript.new()
-	if save_path != null:
-		save_store.path = save_path
-	else:
-		save_store.path = "" if _is_test_session() else SAVE_PATH
+	save_store.path = SaveStoreScript.resolve_path(get_tree(), save_path)
 	save_status = save_store.load()
 	_setup_input()
 	audio = AudioScript.new()
@@ -268,13 +279,6 @@ func shake(amount: float) -> void:
 	_shake = maxf(_shake, amount)
 
 
-## Test mode: every test extends SceneTree (so the tree has a script), or the process was started with
-## --script / -s.
-func _is_test_session() -> bool:
-	var args := OS.get_cmdline_args()
-	return get_tree().get_script() != null or args.has("--script") or args.has("-s")
-
-
 func _physics_process(_delta: float) -> void:
 	if not get_tree().paused and not level_won:
 		_round_ticks += 1
@@ -296,8 +300,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("mute_sfx"):
 		_toggle_bus("SFX")
 	elif event.is_action_pressed("restart") and level_won:
-		get_tree().paused = false
-		get_tree().reload_current_scene()
+		_restart()
 
 
 func _set_paused(p: bool) -> void:
@@ -305,6 +308,23 @@ func _set_paused(p: bool) -> void:
 	get_tree().paused = p
 	audio.music_set_paused(p)
 	pause_label.visible = p
+	pause_menu.visible = p
+	if p:
+		resume_btn.grab_focus.call_deferred()
+
+
+## Restart (pause menu, VICTORY "Play again", R after VICTORY): a fresh main.tscn, so every enemy starts
+## again in PATROL at its spawn and the round time is 0. Needs main to be the current scene, as in the game.
+func _restart() -> void:
+	paused = false
+	get_tree().paused = false
+	get_tree().reload_current_scene()
+
+
+func _to_main_menu() -> void:
+	paused = false
+	get_tree().paused = false
+	get_tree().change_scene_to_file(MENU_SCENE)
 
 
 func _toggle_bus(bus_name: String) -> void:
@@ -392,8 +412,22 @@ func _build_ui() -> void:
 	pause_label = _center_label(ui, 36)
 	pause_label.text = "PAUSED  (Esc / P to resume)"
 	pause_label.visible = false
+	# A10 run 2: pause menu under the existing PAUSED title. The UI layer is PROCESS_MODE_ALWAYS, so the
+	# buttons work while the tree is paused.
+	pause_menu = PanelContainer.new()
+	pause_menu.name = "PauseMenu"
+	pause_menu.position = Vector2(540, 400)
+	pause_menu.custom_minimum_size = Vector2(200, 0)
+	pause_menu.visible = false
+	ui.add_child(pause_menu)
+	var pvb := VBoxContainer.new()
+	pvb.add_theme_constant_override("separation", 8)
+	pause_menu.add_child(pvb)
+	resume_btn = _menu_button(pvb, "ResumeButton", "Resume", "Resume the round", _set_paused.bind(false))
+	restart_btn = _menu_button(pvb, "RestartButton", "Restart", "Restart the round from the beginning", _restart)
+	pause_menu_btn = _menu_button(pvb, "MainMenuButton", "Main menu", "Leave the round and go to the main menu", _to_main_menu)
 	victory_panel = PanelContainer.new()
-	victory_panel.position = Vector2(440, 190)
+	victory_panel.position = Vector2(440, 150)
 	victory_panel.custom_minimum_size = Vector2(400, 320)
 	victory_panel.visible = false
 	ui.add_child(victory_panel)
@@ -421,6 +455,25 @@ func _build_ui() -> void:
 	victory_stats = Label.new()
 	victory_stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	vb.add_child(victory_stats)
+	var vbtn := VBoxContainer.new()
+	vbtn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	vbtn.custom_minimum_size = Vector2(200, 0)
+	vbtn.add_theme_constant_override("separation", 8)
+	vb.add_child(vbtn)
+	again_btn = _menu_button(vbtn, "PlayAgainButton", "Play again", "Play the round again", _restart)
+	victory_menu_btn = _menu_button(vbtn, "VictoryMainMenuButton", "Main menu", "Go to the main menu", _to_main_menu)
+
+
+## A10 run 2: a keyboard-focusable button (default ui_up / ui_down / ui_accept) with an accessibility name.
+func _menu_button(parent: Node, node_name: String, text: String, access_name: String, on_pressed: Callable) -> Button:
+	var b := Button.new()
+	b.name = node_name
+	b.text = text
+	b.focus_mode = Control.FOCUS_ALL
+	b.accessibility_name = access_name
+	b.pressed.connect(on_pressed)
+	parent.add_child(b)
+	return b
 
 
 func _center_label(parent: Node, font_size: int) -> Label:
@@ -449,10 +502,11 @@ func _update_hud() -> void:
 func _show_victory() -> void:
 	var best = save_store.best_time_s
 	var best_text := "-" if best == null else _fmt_time(best)
-	victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: %s\nBest: %s%s\n\nPress R to play again" % [
+	victory_stats.text = "Enemy tanks destroyed: %d / %d\nTime: %s\nBest: %s%s\n\nEnter: choose   R: play again" % [
 		enemies.size(), enemies.size(), _fmt_time(maxf(round_time_s, 0.0)), best_text,
 		"   NEW BEST!" if new_best else ""]
 	victory_panel.visible = true
+	again_btn.grab_focus.call_deferred()
 
 
 func _fmt_time(s: float) -> String:

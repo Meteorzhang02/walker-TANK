@@ -672,3 +672,19 @@ How the design went, in order. **Retrospective note:** this log was put together
 - The import created .uid files for 17 earlier scripts that were never committed, so my prediction 3 was wrong.
   The agent reported it; I committed them. (PA)
 - GDD.md is not in the repository: my A4 GDD was a Word file (walker-TANK_GDD.docx). To be converted to GDD.md.
+- 2026-12-16, run 2 (menus), Claude Code headless (`claude -p`), prompt `prompts/a10/prompt-2-menus.txt`,
+  transcript `prompts/a10/session-2.jsonl`, 47 turns, 8 minutes.
+  Chose headless with no plan approval this time, because the design was already fixed in the prompt
+  (separate menu scene as main scene, pause menu on the existing pause, the tests by name). In run 1 the plan
+  review caught two problems; this time I wrote those kinds of risks into the prompt instead: stop conditions
+  (write STOPPED in HANDOFF.md rather than improvise), the plan written to HANDOFF.md before any edit, one
+  plain command per call, and one batch script (`scripts/run-a10-checks.sh`) as the only test command,
+  so commands outside the list were denied rather than asked. (TO)
+- The menu is a separate scene, so earlier tests that instance main.tscn directly did not change, and
+  main's first physics tick is now the moment Start is pressed: the run-1 round-start note closed with no
+  timer code. (IJ)
+- Agent result: test_menu 17, test_pause 33, test_victory_keys 13 at 30/60/144; save 57/5; AI unchanged;
+  baseline 0 of 21. Its own leads: the respawn timer may run during pause (for the run-3 audit), and Restart
+  does not keep the enemy seed, which made my brief wrong (R2).
+- My gate: reran run-a10-checks.sh myself (CLEAN), test_save_isolation against the real folder (5/5,
+  REAL SAVE FOLDER UNCHANGED), read the project.godot diff (one line, run/main_scene).

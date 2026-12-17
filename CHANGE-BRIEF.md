@@ -127,3 +127,11 @@ Each run ends by writing `HANDOFF.md`; each next run starts by reading it and re
 - **Test mode** is detected by either signal, a script on the SceneTree or `--script`/`-s` in the command line; both fired in `test_save_isolation.gd`. Added after reading the agent's plan, which relied on the command line alone.
 - **Added a test** that a file with `version: 2` and an invalid `best_time_s` returns NEWER, not CORRUPT, and stays byte-identical: the only case that proves version is read first.
 - **Prediction 2 held:** `test_sound_triggers`, `test_ai_pin` and `test_ai_r7_stop` reach VICTORY; in test mode their path is empty and no `save.json` appears.
+
+### R2 — 2026-12-16, after run 2 (menus)
+
+- **Section 1 was wrong about Restart.** I wrote that every enemy starts again "with its seeded state". In the game, enemies get a new random seed on every load, so Restart gives a fresh random round. Kept as is: carrying the seed across a reload was not in the design and does not change what the player sees.
+- **F3 did not happen:** in `test_pause.gd` an enemy that lost YunqiZ just before a 5 s pause was still chasing after Resume and patrolled 115 unpaused ticks after losing him (expected 120 ± 10), so `LOSE_TIME` does not count during pause; enemy states and positions are unchanged over 300 paused ticks and no shell spawns.
+- **F5 did not happen:** focus is on Start, Resume and Play again one frame after each screen opens (`test_menu`, `test_pause`, `test_victory_keys`), at 30, 60 and 144 fps.
+- **New lead for the respawn audit (run 3):** by reading the code, the agent found that YunqiZ's 2 s respawn timer uses `create_timer`, which keeps counting while paused, so he may respawn during a pause. Not yet run.
+- Esc already paused the game (it never quit), so the key behaviour is unchanged; the pause menu sits under the existing PAUSED label.

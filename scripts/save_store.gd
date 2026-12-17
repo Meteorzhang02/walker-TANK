@@ -21,6 +21,7 @@ extends RefCounted
 enum Status { MISSING, LOADED, CORRUPT, NEWER, UNREADABLE }
 
 const VERSION := 1
+const DEFAULT_PATH := "user://save.json"
 
 var path: String = ""
 
@@ -34,6 +35,22 @@ var best_time_s:
 var _best = null
 var _may_write := true          # false after NEWER or UNREADABLE, for the rest of the session
 var _corrupt_copied := false    # the bad file is copied once per SaveStore instance
+
+
+## A10 run 2: the one path rule, used by main.gd and menu.gd. An injected path (non-null, set by a test
+## before the scene enters the tree) wins; otherwise "" (save nothing) in a test session, DEFAULT_PATH in
+## the game.
+static func resolve_path(tree: SceneTree, injected) -> String:
+	if injected != null:
+		return String(injected)
+	return "" if is_test_session(tree) else DEFAULT_PATH
+
+
+## Test mode: every test extends SceneTree (so the tree has a script), or the process was started with
+## --script / -s (CHANGE-BRIEF.md R1).
+static func is_test_session(tree: SceneTree) -> bool:
+	var args := OS.get_cmdline_args()
+	return tree.get_script() != null or args.has("--script") or args.has("-s")
 
 
 func load() -> Status:
