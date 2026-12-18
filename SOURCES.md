@@ -1,5 +1,48 @@
 # SOURCES — walker-TANK
 
+## Assignment 10 — final project, from brief to export
+
+**Starting point:** my own walker-TANK game at tag `a9` (`6542362`).
+
+### Sources
+
+- The course: the Assignment 10 brief and Module 15 on persistence (read the version first, never overwrite a newer file, write a temp file and rename it, keep tests away from the real save). The save rules in `CHANGE-BRIEF.md` section 3 follow them.
+- Godot 4.7.2 class reference for the APIs the code uses: `FileAccess`, `DirAccess.rename_absolute`, `JSON`, `OS.get_user_data_dir`, `SceneTree.paused` and `process_mode`, `Control.grab_focus` and `accessibility_name`, `Input.parse_input_event`. The agents were told to use the 4.7.2 API and to say when unsure; `accessibility_name` was confirmed at run time by `ClassDB.class_has_property`.
+- Godot's export documentation and the 4.7.2 export template manager (templates from the official releases mirror).
+- Git's `gitattributes` (`text eol=lf`) for the line-ending fix found by the clean-clone rehearsal.
+- No claim about how any commercial game works is made in A10's documents.
+
+### Assets
+
+- No new art, audio or third-party assets. The screenshots in `evidence/a10/` are captures of my own game. The A4 GDD (`design/gdd/walker-TANK_GDD.docx`) is my own document.
+
+### Tools
+
+- Godot 4.7.2 stable (official), Forward+, and its Windows x86_64 export templates.
+- Claude Code (Anthropic), through my Northeastern access: run 1 interactive (I approved its plan), runs 2, 2b (two attempts), 3 and 3b headless with `claude -p`, a fixed tool list and stop conditions. Every prompt and transcript is in `prompts/a10/`.
+- Claude chat (Anthropic), for planning, prompts, helper scripts, drafts and translation.
+- Python (`zipfile`) to list the exported pack; Git and GitHub.
+- Brutalist toolkit (course-provided) for the two films, `walker` modifier.
+
+### What AI contributed
+
+- **Claude Code:** `scripts/save_store.gd`; the save, round timer, pause menu, VICTORY buttons, accept guard and respawn changes in `scripts/main.gd`; `scenes/menu.tscn` and `scripts/menu.gd`; keyboard aim in `scripts/player.gd`; every A10 test (`test_save_store`, `test_save_isolation`, `test_menu`, `test_pause`, `test_victory_keys`, `test_keyboard_aim`, `test_accept_guard`, `test_respawn_rules`, `test_respawn_message`) and `tests/audit_respawn.gd`; `HANDOFF.md`. It also reported findings I used: the respawn timer kept counting under pause, Restart does not keep the enemy seed, the accept-guard test passed without the guard, 17 missing `.uid` files, and that my first keyboard design clashed with the arrow keys (it stopped instead of guessing).
+- **Claude chat:** the first draft of `CHANGE-BRIEF.md` and revisions R1–R6 from my decisions and results; every prompt; `scripts/with-scratch.sh`, `import-game.sh`, `check-real-save.sh`, `run-a10-checks.sh`, `tests/print_user_dir.gd`; the drafts of `GDD.md` (from my A4 GDD), `TEST-REPORT.md`, `PERFORMANCE.md`, `PITCH-LEDGER.md`, `evidence/a10/export/EDITOR-VS-EXPORT.md`, the README section, this file and my FRICTIONAL entries; the English translation of my Chinese.
+
+### What I personally did
+
+- Chose what to save (the best round time), the export target (Windows Desktop, Forward+, no renderer switch) and to keep endless respawn instead of adding lives.
+- Read run 1's plan and changed it (test mode by two signals; a newer-version case with a bad field to prove version is read first). Chose to run later agents headless with stop conditions, and checked every run myself before committing: the full check batch, the isolation test against my real save folder, the diffs.
+- Played the game in a window seven times. Playing found what no test could: no keyboard aim, YunqiZ respawning while paused, the respawn message over VICTORY and over PAUSED. Chose Q / E after the agent stopped on my arrow-key design; kept 180°/s because it felt right.
+- Decided not to fix spawn camping or the sprite overlap, and to keep the accept guard while saying it is unproven.
+- Made the export preset in the editor; exported without templates and kept the errors; read the pack listing and excluded eight development scenes; installed only the Windows templates; exported, played the build and recorded its SHA-256.
+- Ran an A9 control on the same day to separate the machine from my code in the AI cost.
+- Did the clean-clone rehearsal from GitHub and fixed the `.import` line endings with `.gitattributes`.
+
+### Collaborators
+
+- None.
+
 ## Assignment 9 — enemy-tank state machine and teaching package
 
 **Starting point:** my own walker-TANK game at tag `a8` (`13f70c2`).
