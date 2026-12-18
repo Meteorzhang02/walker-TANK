@@ -2,9 +2,82 @@
 
 A tank-battle game in Godot: you drive **YunqiZ** through a ruined brick battlefield and destroy three enemy tanks.
 
-- **Film (Assignment 9):** see [Film (A9)](#film-a9) below.
-- **Starting point:** my own Assignment 2–8 game in this repository (A9 starts from tag a8, `13f70c2`).
+- **Films (Assignment 10):** see [Films (A10)](#films-a10) below.
+- **Starting point:** my own Assignment 2–9 game in this repository (A10 starts from tag a9, `6542362`).
+- **Export:** Windows Desktop release build, played on my own machine (see [Export](#export-a10)).
 - **Engine:** Godot 4.7.2 stable. **Renderer:** Forward+ (engine default). 2D: 1280×720, stretch `canvas_items`.
+- **Older sections** below describe the game as it was at each tag; files they name (for example `CHANGE-BRIEF.md`) are read at that tag, e.g. `git show a9:CHANGE-BRIEF.md`.
+
+## Assignment 10 — final project, from brief to export
+
+### What Assignment 10 added
+
+- **Start menu** (`scenes/menu.tscn`, now the main scene): Start, Quit and the best time ("Best: 46.32 s" / "Best: none yet").
+- **Pause menu** on the existing pause (Esc / P): Resume, Restart, Main menu. **VICTORY** now has Play again and Main menu buttons and shows "Time: 57.72 s / Best: 57.72 s / NEW BEST!".
+- **Keyboard-only play:** Q / E turn the turret at 180°/s; the mouse still aims, and the last input wins. Every button has keyboard focus and an `accessibility_name`.
+- **Persistence** (`scripts/save_store.gd`): the best round time in `user://save.json` (`{"version": 1, "best_time_s": …}`). Version is read first; the whole file is validated before anything changes; a newer file is never overwritten; writes go to a temp file, then a rename; any failure warns and the game keeps playing. Tests never touch the real save.
+- **Respawn fixes** found by playing: no respawn while paused, no respawn message over VICTORY or over PAUSED. Each has a test that failed before its fix.
+- **Export:** Windows Desktop preset (`export_presets.cfg`), release build exported and played on my machine.
+- **Records:** [CHANGE-BRIEF](CHANGE-BRIEF.md) (revisions R1–R6) · [TEST-REPORT](TEST-REPORT.md) · [GDD](GDD.md) (four status labels) · [PITCH-LEDGER](PITCH-LEDGER.md) · [PERFORMANCE](PERFORMANCE.md) · [FRICTIONAL](FRICTIONAL.md) · [SOURCES](SOURCES.md) · [HANDOFF](HANDOFF.md) · evidence in `evidence/a10/` · prompts and transcripts in `prompts/a10/`.
+
+### Play (Windows, Git Bash, repo root)
+
+```bash
+export GODOT="/d/CSYE7270/Godot_v4.7.2-stable_win64.exe/Godot_v4.7.2-stable_win64_console.exe"   # your own path
+bash scripts/import-game.sh        # once after cloning (uses $GODOT)
+"$GODOT" --path .                  # the game, from the start menu
+```
+
+### Check (one command)
+
+```bash
+bash scripts/run-a10-checks.sh     # every A10 test at 30/60/144, save tests, 12 A9 AI tests, 21-run baseline
+                                   # last line must be "OVERALL: CLEAN"
+bash scripts/import-teach.sh       # then the teach checks, as in the A9 section below
+```
+
+Every Godot run in that script goes through `scripts/with-scratch.sh`, which points `APPDATA` at `../scratch-appdata`, so `user://` is never the real save folder (on Windows `user://` lives under `%APPDATA%`). Details and results: [TEST-REPORT](TEST-REPORT.md).
+
+### Controls
+
+| Key | Action |
+|---|---|
+| WASD / arrow keys | move |
+| mouse, or Q / E | aim the turret |
+| left mouse / Space | fire |
+| Esc / P | pause menu |
+| Up / Down, Enter / Space | choose and press menu buttons |
+| M / N | mute music / sound effects |
+| R | play again after victory |
+
+### Save file
+
+`%APPDATA%\Godot\app_userdata\walker-TANK\save.json` (the editor run and the exported build share it). Delete it to reset the best time.
+
+<a id="export-a10"></a>
+### Export
+
+Windows Desktop, Forward+ (no renderer switch). With the Godot 4.7.2 Windows x86_64 templates installed:
+
+```bash
+"$GODOT" --headless --path . --export-release "Windows Desktop" build/walker-TANK.exe
+```
+
+**State: export-ready on my machine only** (Windows 11, i7-12700H, RTX 3060 Laptop GPU); not run on a second machine. Without templates the same command fails and `--export-pack` still works; logs, the pack listing, SHA-256 and the editor-vs-export notes are in `evidence/a10/export/`. `build/` is not in Git.
+
+### Known limitations (A10)
+
+- **Spawn camping:** when YunqiZ dies at or near the spawn, his killer can be in range and attacking on his first tick back; 1.0 s of invulnerability is the only protection. Measured, not fixed (CHANGE-BRIEF R3).
+- **Sprite overlap:** enemy tanks can be drawn over each other (88.5 px sprites, 33.2 px collision circles); visual only.
+- **No lose state:** YunqiZ respawns forever, so there is no lose screen (a design decision; PITCH-LEDGER item 1).
+- **Accept guard:** VICTORY and the pause menu ignore an Enter / Space press that began before they opened. No test or playtest shows it is needed.
+- **Not tested:** see TEST-REPORT section 11 (Quit, the R key, the 0.8 s reload, the cracked cover stage, 60 FPS at 1920×1080, a second machine).
+- One level and one enemy type: most of the [GDD](GDD.md) is **proposed**.
+
+### Films (A10)
+
+- **godot-walkthrough** (gameplay): `[LINK]` · SHA-256 `[SHA]`
+- **godot-gdd** (the GDD, the pitch ledger, the export, the Verdict): `[LINK]` · SHA-256 `[SHA]`
 
 ## Assignment 9 — teaching an enemy-tank state machine
 
@@ -16,7 +89,7 @@ A tank-battle game in Godot: you drive **YunqiZ** through a ruined brick battlef
 - **Second scenario:** `scenes/ai_cover_yard.tscn` (one enemy, three walls), through layout exports in `main.gd`; `main.tscn` is unchanged.
 - **Tests:** 12 AI test files in `tests/test_ai_*.gd` (pin, R1–R8, F2 hysteresis, debug view, R11), `tests/cost_ai.gd`, `scripts/run-baseline.sh` (the 21 earlier runs), `scripts/mutate_ai.sh` (9 deliberate FSM mutations, all caught).
 - **Teaching package** in `teach/` (MIT licence): `starter/` and `solution/` (standalone Godot projects, greybox only), three exercise checks, `TUTORIAL.md`, `DEBUGGING.md`, `REPORT.md`.
-- **Records:** `CHANGE-BRIEF.md` (with revisions R1–R6), `TEST-REPORT.md`, `FRICTIONAL.md`, `SOURCES.md`, prompts and session results in `prompts/a9/`.
+- **Records:** `CHANGE-BRIEF.md` at tag a9 (`git show a9:CHANGE-BRIEF.md`, revisions R1–R6), [docs/a9/TEST-REPORT.md](docs/a9/TEST-REPORT.md), `FRICTIONAL.md`, `SOURCES.md`, prompts and session results in `prompts/a9/`.
 
 ### Run (Windows, Git Bash, repo root)
 
@@ -82,7 +155,7 @@ Off at start. For each enemy: its state name; the 420 px sight and 300 px attack
   - It replaces the old untextured smoke.
 - **Tuning:** Effect A r1 (Debris colour ramp) and Effect B r1 (initial velocity), both kept. See [TUNING.md](TUNING.md).
 - **Tests:** config and state tests for both effects; `tests/probe_particle_props.gd`; `tests/price_measure.gd` (prices). The generated process shader is `shaders/particles_generated.gdshader`.
-- **Documents:** [CHANGE-BRIEF](CHANGE-BRIEF.md) · [TUNING](TUNING.md) · [TEST-REPORT](TEST-REPORT.md) · [LANGUAGE-NOTES](LANGUAGE-NOTES.md) · [FRICTIONAL](FRICTIONAL.md) · [SOURCES](SOURCES.md) · [CLAUDE.md](CLAUDE.md) · texture credits [effects/textures/CREDITS.md](effects/textures/CREDITS.md). Prompts and transcripts: `prompts/a6/`. Strips: `captures/`.
+- **Documents:** [CHANGE-BRIEF](CHANGE-BRIEF.md) · [TUNING](TUNING.md) · [TEST-REPORT](docs/a6/TEST-REPORT-a6.md) · [LANGUAGE-NOTES](LANGUAGE-NOTES.md) · [FRICTIONAL](FRICTIONAL.md) · [SOURCES](SOURCES.md) · [CLAUDE.md](CLAUDE.md) · texture credits [effects/textures/CREDITS.md](effects/textures/CREDITS.md). Prompts and transcripts: `prompts/a6/`. Strips: `captures/`.
 
 ### Run (Windows, Git Bash, repo root)
 
