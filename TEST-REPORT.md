@@ -1,88 +1,133 @@
-# TEST-REPORT — Assignment 9: enemy-tank FSM and its teaching projects
+# TEST-REPORT — Assignment 10: final project, from brief to export
 
 walker-TANK · Godot 4.7.2 stable (official) · Forward+ · Windows 11 · Intel i7-12700H, NVIDIA RTX 3060 Laptop GPU
-Game source last changed: `373d2bc`. Final submitted revision: see `SUBMISSION.md`.
-All runs through `scripts/run-test.sh`; physics stays at 60 ticks per second at every `--fixed-fps` (brief R2). Every result below is from my own runs unless marked.
-Earlier test reports: `docs/` (by assignment).
+Final submitted revision: see `SUBMISSION.md`. Every result below is from my own runs unless marked "agent".
+Earlier test reports: `docs/a9/TEST-REPORT.md` (A9) and `docs/` (by assignment).
 
-## 1. Baseline (every earlier test, before and after)
+## 1. How to rerun everything
 
-`logs/a9-baseline.txt`, taken at `feff1be` before any A9 change: 21 runs, all exit 0, 0 failures. After every A9 change, `bash scripts/run-baseline.sh` reran all 21 and compared counts: **`BASELINE: 0 of 21 runs differ`** (last run after the R11 fix, 2026-12-10).
+```bash
+git clone https://github.com/Meteorzhang02/walker-TANK.git && cd walker-TANK
+export GODOT=/path/to/Godot_v4.7.2-stable_win64_console.exe   # the scripts default to my path
+bash scripts/import-game.sh          # import once; git status --short must stay empty
+bash scripts/run-a10-checks.sh       # every check below; last line must be "OVERALL: CLEAN"
+bash scripts/import-teach.sh         # then the exercise checks in section 6
+```
 
-| Test | fps | PASS |
+`run-a10-checks.sh` runs each Godot process through `scripts/with-scratch.sh`, which sets `APPDATA` to
+`../scratch-appdata` so `user://` never points at the real save folder (on Windows `user://` lives under
+`%APPDATA%`; `HOME` does nothing). A run counts as clean only if it exits 0 and its log has no `SCRIPT ERROR`,
+`SHADER ERROR` or `Failed loading resource` line. The exit-time "resources still in use" / "ObjectDB instances
+leaked" lines are a known Godot report, not a failure (CLAUDE.md).
+
+## 2. Baseline (every earlier test)
+
+`bash scripts/run-baseline.sh` reruns the 21 earlier runs (A5–A9) and compares their counts with
+`logs/a9-baseline.txt`: **`BASELINE: 0 of 21 runs differ`** after every A10 change (last on 18 Dec, in my
+working copy and in the fresh clone). The 12 A9 AI tests keep their counts at 60 fps (and at 30 and 144 in run 1):
+pin 56, r1 48, r2 9, r3 14, r4 26, r5 25, r6 17, r7 51, r8 7, f2 19, debug 15, r11 24.
+
+## 3. A10 tests
+
+| Test | What it checks | fps | PASS | Failed first? |
+|---|---|---|---|---|
+| `test_save_store.gd` | SaveStore: round trip, two saves in a row, missing, 7 corrupt files, a bad version-1 file keeps the live best, newer version (also with a bad field: must be NEWER, byte-identical), unwritable | 60 | 57 | written with the store |
+| `test_save_isolation.gd` | a test-mode session that sets no path writes nothing; plays to VICTORY; both test-mode signals logged | 60 | 5 | — |
+| `test_menu.gd` | focus on Start, Up/Down, accessibility names, best shown / "none yet", Start loads main, menu never writes | 30, 60, 144 | 17 each | — |
+| `test_pause.gd` | focus on Resume; 300 paused ticks: enemies frozen, no shells; LOSE_TIME does not run; Restart and Main menu unpaused | 30, 60, 144 | 33 each | — |
+| `test_victory_keys.gd` | focus on Play again; Enter reloads unpaused | 30, 60, 144 | 13 each | — |
+| `test_keyboard_aim.gd` | Q / E: +180.000° / −180.000° in 1 s; last input wins; shell 0.000° off the turret | 30, 60, 144 | 11 each | — |
+| `test_accept_guard.gd` | a held Enter does not press Play again / Resume; a fresh press does; "57.72 s" format | 30, 60, 144 | 14 each | **no**: it passed 14/14 before the guard existed (see 9) |
+| `test_respawn_rules.gd` | no respawn while paused; 2.0 s of game time after death; none after VICTORY; normal respawn unchanged | 30, 60, 144 | 28 each | **yes**: 23 passed, 5 failed on the unchanged code (`evidence/a10/audit/before/`) |
+| `test_respawn_message.gd` | respawn message hidden while paused, back on Resume, never after VICTORY | 30, 60, 144 | 14 each | **yes**: 12 passed, 2 failed (visible on 60 of 60 paused ticks) |
+
+`tests/audit_respawn.gd` measures only and asserts nothing (section 5).
+
+## 4. Persistence and test isolation
+
+- **APPDATA backstop verified on Windows:** without it `OS.get_user_data_dir()` is
+  `C:/Users/HP/AppData/Roaming/Godot/app_userdata/walker-TANK`; with `with-scratch.sh` it is
+  `D:/CSYE7270/assignment2/scratch-appdata/Godot/app_userdata/walker-TANK` (`evidence/a10/appdata-backstop.txt`).
+- **Primary rule (in code):** a test-mode session (a script on the SceneTree, or `--script` on the command line)
+  saves nothing unless the test sets a path. Earlier tests that reach VICTORY (`test_sound_triggers`,
+  `test_ai_pin`, `test_ai_r7_stop`) left no `save.json` in the scratch folder.
+- **Against the real folder:** `test_save_isolation.gd` run without the wrapper, then
+  `scripts/check-real-save.sh <snapshot>`: **REAL SAVE FOLDER UNCHANGED** after runs 1, 2, 2b and 3. The script
+  ignores `logs/`, `shader_cache/` and `vulkan/`, which Godot rewrites on every run; snapshots in
+  `evidence/a10/real-userdir-*.txt`.
+- **Real saving (HUMAN CHECK):** I won rounds and the real `save.json` held `{"version":1,"best_time_s":57.72…}`,
+  later 46.32 from the exported build, with no `.tmp` or `.corrupt.json` left behind; the best survived quitting
+  and relaunching (`evidence/a10/human-check/04`, `05`).
+- **Not tested:** the UNREADABLE status (no way found to make an existing file unopenable headless) and a failed
+  rename (the rename over an existing file was shown to work on Windows).
+
+## 5. Respawn audit (before and after the fixes)
+
+`tests/audit_respawn.gd`, 5 seeds, 30 / 60 / 144 fps; before logs in `evidence/a10/audit/before/`.
+
+| Measure | Before | After |
 |---|---|---|
-| test_hit_flash | 30, 60, 144 | 50 each |
-| test_materials | 60 | 76 |
-| check_tools_parse | 60 | 9 |
-| check_a3_assets | 60 | 18 |
-| test_sound_triggers | 60 | 8 |
-| test_cover_hit_burst_config | 60 | 128 |
-| test_cover_hit_burst_state | 30, 60, 144 | 82 each |
-| test_damage_smoke_config | 60 | 76 |
-| test_damage_smoke_state | 30, 60, 144 | 81 each |
-| test_clip_readback | 60 | 49 |
-| test_anim_states | 30, 60, 144 | 34 each |
-| test_anim_edges | 60 | 27 |
-| test_pins | 60 | 11 |
+| Respawn while paused | on paused tick 118–120 (1 tick of game time) | never in 300 paused ticks; 2.000 s of unpaused time after death |
+| Respawn after VICTORY | never (45 of 45) | never |
+| Respawn message after VICTORY | visible 300 of 300 ticks | 0 of 300 |
+| Respawn message while paused | visible 60 of 60 ticks (run 3b) | 0 of 60 |
+| Spawn camping | killer in range and attacking on his first tick back when he died at the spawn (4 of 5 seeds) | not fixed (Known limitations) |
+| Enemy overlap | bodies sink ≤ 1.1 px for 1 tick; sprites drawn over each other on 13–69 % of ticks | not fixed (visual only) |
 
-## 2. Technique behaviour (each observable rule)
+## 6. Exercise checks (teach/, from A9)
 
-| Test | Rule(s) | fps | Result |
-|---|---|---|---|
-| test_ai_pin | today's enemy behaviour; 3 assertions re-pinned (P5(d) first shot tick 2 → 6, P6(b), P7) in a separate commit | 30, 60, 144 | 56 / 56 |
-| test_ai_r1_notice | R1 PATROL → CHASE within one decision tick | 30, 60, 144 | 48 / 48 |
-| test_ai_r2_wall | R2 no chase through an intact wall; chase after it breaks | 30, 60, 144 | 9 / 9 |
-| test_ai_r3_attack | R3 ATTACK stops; every shot with line of sight; literal 300 px; non-vacuous hidden phase | 30, 60, 144 | 14 / 14 |
-| test_ai_r4_lose | R4 PATROL 2.0 s after last seen; case C via ATTACK (R3 revision) | 30, 60, 144 | 26 / 26 |
-| test_ai_r5_cover | R5 TAKE_COVER at ≤ 40 %, far side, within 16 px | 30, 60, 144 | 25 / 25 |
-| test_ai_r6_wall_loss | R6 next standing wall when the hiding wall breaks | 30, 60, 144 | 17 / 17 |
-| test_ai_r7_stop | R7 stop on death / no target / level won | 30, 60, 144 | 51 / 51 |
-| test_ai_r8_determinism | R8 same seed → same states and positions | 30, 60, 144 | 7 / 7 |
-| test_ai_f2_hysteresis | F2 attack and sight boundaries | 30, 60, 144 | 19 / 19 |
-| test_ai_debug | debug view toggles on `debug_ai`, changes nothing | 30, 60, 144 | 15 / 15 |
-| test_ai_r11_unstick | R11 no tank blocked > 1.0 s (from my playtest) | 30, 60, 144 | 24 / 24; **before the fix: 20 passed, 4 failed** (`logs/r11_before_fix_60fps.log`) |
-
-Forbidden-call grep over `tests/` (no test calls `decide(`, `choose_state(`, `cover_point(`, `can_see(`, `_has_line_of_sight(`): exit 1. R9 writer grep over `scripts/ai/`: exit 1.
-
-**Mutation checks** (`scripts/mutate_ai.sh`, `logs/mutations/`): first round 6 of 7 caught (M6, no attack hysteresis, missed); after the F2 test, **9 of 9 caught**, each on the rule's own assertion.
-
-## 3. Price
-
-`tests/cost_ai.gd`, method of brief R4 (wall time between physics frames, unpaced, 60 warm-up + 3000 measured ticks per condition, 12 enemies, debug view off), three fresh processes:
-
-| | run 1 | run 2 | run 3 |
-|---|---|---|---|
-| (b − a)/12, worst case, ms per enemy per tick | 0.0143 | 0.0145 | 0.0143 |
-| (b − c)/12, AI alone | 0.0083 | 0.0087 | 0.0084 |
-| budget 0.05 ms | PASS | PASS | PASS |
-
-The first version read `Performance.TIME_PHYSICS_PROCESS`, which stayed 0 headless (the monitor updates about once a second); kept in the log, labelled, not used.
-
-## 4. Exercise checks (starter must FAIL on an assertion, solution must PASS)
+In the fresh clone after `bash scripts/import-teach.sh` (both exit 0, 0 errors):
+`GODOT_PROJECT=teach/<p> bash scripts/run-test.sh check_eN_*.gd 60`.
 
 | Check | solution | starter |
 |---|---|---|
-| check_e1_can_see | PASS, exit 0 | FAIL (1), exit 1: "can_see returned false for YunqiZ in the open at 200 px — check the distance test …" |
-| check_e2_choose_state | PASS, exit 0 | FAIL (5), exit 1: "Expected TAKE_COVER, got PATROL — TAKE_COVER has to come before ATTACK …" |
-| check_e3_cover_point | PASS, exit 0 | FAIL (6), exit 1: "The cover point is on the player's side of the wall — the offset vector is reversed …" |
+| e1 can_see | PASS, exit 0 | FAIL (1 failure), exit 1, 0 script errors |
+| e2 choose_state | PASS, exit 0 | FAIL (5 failures), exit 1, 0 script errors |
+| e3 cover_point | PASS, exit 0 | FAIL (6 failures), exit 1, 0 script errors |
 
-0 `SCRIPT ERROR` / parse errors / missing resources in any teaching log. The three checks are byte-identical in both projects; `diff` shows only `enemy_teach.gd`, `e2_choose_state.gd` and `e3_cover_point.gd` differ. Logs: `logs/solution_check_*_60fps.log`, `logs/starter_check_*_60fps.log`.
-Wrong answers put into the solution and reverted: no collider check and no distance check (E1, `logs/mutation_e1_*`), no hysteresis and ATTACK before cover (E2), reversed sign and broken walls not skipped (E3) — each fails with its teaching message.
+## 7. Export
 
-## 5. Debug visualization (HUMAN CHECK)
+- No templates: `--export-pack` exit 0 (a ZIP, listed with Python); `--export-release` exit 1 naming the missing
+  `windows_debug_x86_64.exe` and `windows_release_x86_64.exe` (`evidence/a10/export/04-…log`).
+- The first pack listing shipped 8 development scenes; excluded; final pack 121 files, 5 scenes
+  (`03a-…`, `03b-pack-listing-final.txt`).
+- With the Windows x86_64 templates: `--export-release` exit 0, no ERROR or WARNING; SHA-256 of the .exe and .pck
+  in `07-build-sha256.txt`.
+- **HUMAN CHECK:** I played the exported build: no `(DEBUG)` in the title; shaders, particles, animation, sound,
+  AI, menus all worked; it wrote a new best. Differences are in `evidence/a10/export/EDITOR-VS-EXPORT.md`.
+  **State: export-ready on my machine only.** Not run on a second machine.
 
-Played both scenarios with F3 on (2026-12-09/10). The state name, the green/red line and the cover-point cross matched what each tank was doing. Discovery, boundaries (no flicker at 300 or 420 px), taking cover on the far side, switching walls when one broke: as expected.
+## 8. Price
 
-## 6. In play (HUMAN CHECK)
+`PERFORMANCE.md`: the AI costs 0.0161–0.0165 ms per enemy per tick in the worst case (budget 0.05 ms, PASS).
+An A9 control run on the same day shows most of the change since A9 is the machine; A10 adds about 5 %. The
+particle test's frame column is capped at 6.9 ms, so it shows no condition past the cap and nothing about effect cost.
 
-Both scenarios, several times. Boundaries held: YunqiZ's movement, firing, collision, hit flash, smoke, HUD count and victory screen unchanged.
-**Observation that drove a change:** in the yard, a chasing enemy got stuck against a wall's end (screenshot). This became rule R11 (brief R5); the test failed first on the old code, then the fix.
-**After the fix (my recheck in play, 2026-12-10, yard, F3 on):** the tank followed the wall to its end, came round and kept chasing; it did not get stuck.
+## 9. Human checks in a window
 
-## 7. Fresh-clone walkthrough (HUMAN CHECK)
+| Date | What I did | Result | Evidence |
+|---|---|---|---|
+| 16 Dec | menu, pause, win, best, quit and relaunch | passed | `evidence/a10/human-check/01`–`05` |
+| 16 Dec | tried to play without the mouse | **failed: no keyboard aim** → run 2b | FRICTIONAL |
+| 16 Dec | let YunqiZ die, paused at once | **he respawned while paused** → run 3 | FRICTIONAL |
+| 16 Dec | keyboard-only round, Space held into VICTORY | passed; Play again not pressed; **respawn message over VICTORY** → run 3 | `06` |
+| 17 Dec | the run-3 fix | no respawn while paused, back about 2 s after Resume; **message over PAUSED** → run 3b | `07` |
+| 17 Dec | the run-3b fix | only PAUSED and the pause menu; message back on Resume | `08` |
+| 17 Dec | the exported build | passed | `evidence/a10/export/08-exported-menu-best.png` |
 
-New clone in `D:/CSYE7270/a9-walkthrough`, tutorial followed exactly (2026-12-10). Setup and all three starter checks worked as written. **Broke:** the Challenge command (`bash: godot: command not found`, exit 127). **Unclear on reading as a learner:** which file holds each function; how to open the starter in the editor; the checks' Godot path is hard-coded to my machine; what success looks like. **Changed:** tutorial §2 (`export GODOT`, open the starter, a file table), §5–7 (file per exercise), §9 (`RESULT: PASS` means done), §10 (`"$GODOT"`, where the output appears). **Re-walked:** the Challenge in the same clone printed "PATROL -> CHASE at physics tick 77 … mean interval 0.1000 s", exit 0.
+The accept guard: holding Space into VICTORY did not restart the round, but with the guard in place this cannot
+show the guard is needed, and its headless test passed without it. No test or playtest shows it is necessary.
 
-## 8. Tryout (HUMAN CHECK)
+## 10. Fresh clone
 
-**None.** No real learner worked an exercise. Every claim about how well the teaching works is labelled as predicted in `teach/REPORT.md`.
+`evidence/a10/clean-clone/` (rehearsal on 18 Dec, from GitHub, at 9a17db3): the first clone showed 31 `.import`
+files modified after import, line endings only; fixed with `.gitattributes` (`*.import text eol=lf`). A new clone
+then had 0 files in `git status` after the import, after the teach imports and after every check;
+`run-a10-checks.sh` CLEAN with the same counts; the teach checks as in section 6. To repeat at tag `a10`
+(`SUBMISSION.md`).
+
+## 11. Not tested
+
+The Quit button (pressing it ends the test), the R key after VICTORY (the Play again button is tested), the 0.8 s
+reload, the cracked cover stage, the 0.3 s double-hit rule, music pausing with the game, the menus in
+`ai_cover_yard.tscn`, the mixed-case AI cost, 60 FPS at 1920×1080 in a window, a second machine.
