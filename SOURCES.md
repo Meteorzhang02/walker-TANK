@@ -43,6 +43,20 @@
 
 - None.
 
+### LABOR SEPARATION DISCLOSURE (A10)
+
+- **Stage reached:** Export. Game brief (`CHANGE-BRIEF.md`) → Build (runs 1–3b) → Playtest (seven times in a window) → Inspect (every diff, the isolation check against my real save, the pack listing) → Revise (runs 2b, 3, 3b came from playtests) → Export (release build played on my own machine; not on a second machine).
+- **AI did:** Claude Code wrote all of A10's GDScript, scenes and tests and `HANDOFF.md`. Claude chat drafted the brief and its revisions, every prompt, the helper scripts and the documents. Details under "What AI contributed".
+- **Human did:** the intent and every decision (what to save, export target, respawn instead of lives, Q / E, what not to fix, what ships); reviewing run 1's plan; the stop-condition setup for later runs; seven playtests; every gate before a commit; the export preset, exports and the pack review; the clean-clone rehearsal. Details under "What I personally did".
+- **Supervisory capacities exercised:** all five, PA, PF, TO, IJ and EI. Each with its moment and commits in `FRICTIONAL.md`, "The five Supervisory Capacities (A10)":
+  - **PA:** with `test_pause.gd` 33/33, I paused right after YunqiZ died and he respawned under PAUSED (`f771145`); the audit measured it, the fix followed (`4d57de2`).
+  - **PF:** the save rules and a five-case load table were written before any save code (`3b4833b`); I added the version-2-with-a-bad-field test to run 1's plan (`1d29490`).
+  - **TO:** persistence → menus → keyboard → respawn → export; headless runs with one batch command, the scratch wrapper and stop conditions; the stop caught my arrow-key design (`8c4b097`).
+  - **IJ:** judged spawn camping acceptable and 180°/s turret speed right, which no check can decide (`4d57de2`, `490370e`).
+  - **EI:** played every semester layer in the release build and decided which coursework scenes ship (`d605695`, `67162a9`).
+- **Share of code:** all A10 GDScript and helper scripts were written by AI (Claude Code and Claude chat); code I typed by hand in A10 is about 0 %. My part is the specification, the decisions, the playtests and the checks.
+- **Style guide:** GDScript follows the official Godot GDScript style guide, as the agent wrote it; not checked with a linter.
+
 ## Assignment 9 — enemy-tank state machine and teaching package
 
 **Starting point:** my own walker-TANK game at tag `a8` (`13f70c2`).

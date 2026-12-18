@@ -789,3 +789,55 @@ How the design went, in order. **Retrospective note:** this log was put together
   od -c shows LF on both sides) and fixed it with one .gitattributes line, so a new clone has 0 files in git
   status after import. Then in the clone: run-a10-checks.sh CLEAN, teach solution PASS, starter FAIL on
   assertions with no script errors. Pitch item 4 is now delivered. (PA, TO)
+
+### The five Supervisory Capacities (A10)
+
+Written on 2026-12-18 from the dated entries above and the commits they name; Claude chat organised it, the
+moments are mine. Each capacity gets one main moment, with the commits a reader can check.
+
+**PA, Plausibility Auditing: YunqiZ respawned while the game was paused.**
+After run 2 every check was green: `test_pause.gd` 33/33 at three frame rates, including "enemies frozen for 300
+paused ticks" and "LOSE_TIME does not run" (`bf5d186`). The pause looked finished. On 16 Dec I let YunqiZ be
+destroyed and pressed Esc at once, and he came back under PAUSED about two seconds later (`f771145`). No test had
+destroyed him before pausing, so nothing could see it. The run-3 audit then measured it on the unchanged code:
+he respawned on paused tick 118-120, after one tick of game time (`4d57de2`, `evidence/a10/audit/before/`).
+The same habit caught two more: no keyboard aim at all (the menus had tests, the turret did not; `f771145`), and,
+after the fix, the respawn message drawn on top of "PAUSED" (`9ca6b63`), which only appeared because the first
+fix made him stay a wreck under pause.
+
+**PF, Problem Formulation: the save rules, written before any save code.**
+`CHANGE-BRIEF.md` section 3 (`3b4833b`) fixed what is saved (the best round time, counted in physics ticks),
+where, the format, and a table for five load cases (missing, corrupt, newer, bad field, valid) before the agent
+saw the task. When I read run 1's plan I added the case that tests the order itself: a file with `version: 2`
+and a broken `best_time_s` must come back NEWER, not CORRUPT, and stay byte-identical (`1d29490`). Every other
+case would pass even if version were read last. For run 3 I set the order in the prompt: measure on unchanged
+code and keep the logs, then a regression test that must fail on unchanged code, then fix (`9a52e69`); it failed
+5 checks first, then passed 28/28.
+
+**TO, Tool Orchestration: the order of runs, and what each one got.**
+Persistence first, because the menu would show the best time; then menus, because they move the round start;
+then keyboard aim and the respawn fixes, which came from playing; export last, on the finished code. Run 1 was
+interactive so I could change its plan. From run 2 on I ran the agent headless (`claude -p`) with one batch
+script as the only test command (`scripts/run-a10-checks.sh`, `3ad7d7a`), every Godot run behind
+`with-scratch.sh` so it could never reach my real save, the plan written into `HANDOFF.md` before any edit, and
+stop conditions. Each run started from the previous `HANDOFF.md`. The stop condition paid off in run 2b: my own
+design bound turret aim to the arrow keys, which already move the tank; the agent stopped before touching code
+and gave me three options (`8c4b097`).
+
+**IJ, Interpretive Judgment: spawn camping is acceptable; 180 degrees per second feels right.**
+The audit measured that when YunqiZ dies at the spawn, the enemy that killed him is in range and attacking on his
+first tick back (4 of 5 seeds; `4d57de2`). No check says whether that is unfair. I judged it acceptable for this
+game: it needs a death at the spawn, he has 1.0 s of invulnerability, neither of my playtests felt camped, and
+fixing it means changing the AI or collision that A9's tests stand on (brief R3). In the same way, the Q / E turn
+speed passed its test at any value; I kept 180 degrees per second because it felt right in my keyboard-only round
+(`490370e`). And I dropped the lose screen rather than add lives, because endless respawn is the design I wrote
+in A4 ("losing costs time, not progress"), not a missing feature (`2824fd7`).
+
+**EI, Executive Integration: one round that runs through every layer, and what ships.**
+The exported build is the test of the semester: one round used the A2 slice and A4 design, the A5 hit-flash shader
+and brick materials, the A6 cover-hit burst and damage smoke, the A7 animation, the A9 state machine and the A10
+menus and save, and I checked each by eye in the release build (`d605695`, `EDITOR-VS-EXPORT.md`). Reading the
+pack listing, I decided what belongs to the game and what belongs to the coursework: the A3 asset room, the A5 hint
+experiment, the A6 price and preview scenes and the gallery are development work, so they no longer ship
+(`67162a9`). The 21-run baseline from A5-A9 had to stay "0 of 21 differ" after every A10 change, and `GDD.md`
+labels the A4 design against what A2-A10 actually built (`7409e30`).
