@@ -1,0 +1,45 @@
+== import
+[  16% ] [90m[1mloading_editor_layout[22m | 正在加载停靠面板……[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+== new A10 tests (30/60/144)
+test_menu.gd @ 30: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_menu.gd @ 144: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_pause.gd @ 30: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 60: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_pause.gd @ 144: exit=0 errs=0 RESULT: 33 passed, 0 failed
+test_victory_keys.gd @ 30: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 60: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_victory_keys.gd @ 144: exit=0 errs=0 RESULT: 13 passed, 0 failed
+test_keyboard_aim.gd @ 30: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 60: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_keyboard_aim.gd @ 144: exit=0 errs=0 RESULT: 11 passed, 0 failed
+test_accept_guard.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_accept_guard.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_rules.gd @ 30: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 60: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_rules.gd @ 144: exit=0 errs=0 RESULT: 28 passed, 0 failed
+test_respawn_message.gd @ 30: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_message.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_respawn_message.gd @ 144: exit=0 errs=0 RESULT: 14 passed, 0 failed
+== save tests (60)
+test_save_store.gd @ 60: exit=0 errs=0 RESULT: 57 passed, 0 failed
+test_save_isolation.gd @ 60: exit=0 errs=0 RESULT: 5 passed, 0 failed
+== A9 AI tests (60)
+test_ai_pin.gd @ 60: exit=0 errs=0 RESULT: 56 passed, 0 failed
+test_ai_r1_notice.gd @ 60: exit=0 errs=0 RESULT: 48 passed, 0 failed
+test_ai_r2_wall.gd @ 60: exit=0 errs=0 RESULT: 9 passed, 0 failed
+test_ai_r3_attack.gd @ 60: exit=0 errs=0 RESULT: 14 passed, 0 failed
+test_ai_r4_lose.gd @ 60: exit=0 errs=0 RESULT: 26 passed, 0 failed
+test_ai_r5_cover.gd @ 60: exit=0 errs=0 RESULT: 25 passed, 0 failed
+test_ai_r6_wall_loss.gd @ 60: exit=0 errs=0 RESULT: 17 passed, 0 failed
+test_ai_r7_stop.gd @ 60: exit=0 errs=0 RESULT: 51 passed, 0 failed
+test_ai_r8_determinism.gd @ 60: exit=0 errs=0 RESULT: 7 passed, 0 failed
+test_ai_f2_hysteresis.gd @ 60: exit=0 errs=0 RESULT: 19 passed, 0 failed
+test_ai_debug.gd @ 60: exit=0 errs=0 RESULT: 15 passed, 0 failed
+test_ai_r11_unstick.gd @ 60: exit=0 errs=0 RESULT: 24 passed, 0 failed
+== baseline
+BASELINE: 0 of 21 runs differ
+== OVERALL: CLEAN

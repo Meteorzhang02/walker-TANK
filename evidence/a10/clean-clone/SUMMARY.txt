@@ -1,0 +1,9 @@
+# Clean-clone rehearsal, 2026-12-18 16:14, Windows 11, Godot 4.7.2
+git clone https://github.com/Meteorzhang02/walker-TANK.git a10-clean   (main at 9a17db3; tag a10 not yet made)
+First clone at 7ed29ad: after import, git status listed 31 .import files as modified; git diff empty,
+only line endings (core.autocrlf=true checked them out CRLF, Godot rewrote LF). Fixed with .gitattributes
+'*.import text eol=lf' (9a17db3); re-cloned: git status after import: 0 files.
+run-a10-checks.sh in the clone: OVERALL: CLEAN (run-a10-checks.txt).
+import-teach.sh: starter and solution exit=0, 0 errors; git status still empty.
+teach/solution e1, e2, e3: PASS, exit 0. teach/starter e1, e2, e3: FAIL on assertions (1, 5, 6), exit 1, 0 script errors.
+git status after all checks: empty (apart from rewritten logs/).

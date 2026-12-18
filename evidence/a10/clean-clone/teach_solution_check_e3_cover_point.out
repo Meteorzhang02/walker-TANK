@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+E3 cover_point: nearest standing wall, far side from YunqiZ
+PASS  setup: the wall nearest the tank is broken
+INFO  after 6 s: point (655.6638, 401.1175), tank (642.2708, 407.9517), cover (640.0, 360.0)
+PASS  nearest standing wall: the point is on the far side of the wall from YunqiZ
+PASS  nearest standing wall: the point is 44 px from the nearest standing wall
+PASS  within 6 s the tank stopped within 16 px of the point
+PASS  the tank hides on the far side: (tank - cover) . (player - cover) < 0
+PASS  the wall it hid behind is broken (stage 2)
+PASS  a standing wall is left
+PASS  after the wall broke: the point is on the far side of the wall from YunqiZ
+PASS  after the wall broke: the point is 44 px from the nearest standing wall
+RESULT: PASS (0 failure(s))

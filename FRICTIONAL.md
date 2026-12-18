@@ -784,3 +784,8 @@ How the design went, in order. **Retrospective note:** this log was put together
   worktree on the same machine: 0.0155–0.0156, so the machine itself was about 8 % slower today and A10 adds only
   about 5 %. cost_particles: its frame column is capped at 6.9 ms, so it cannot show effect cost; I reported the
   cap and the noisy process times instead of a speed-up. (PA)
+- 2026-12-18, clean-clone rehearsal, by me: cloned from GitHub into an empty folder and imported. 31 .import files
+  showed as modified. In A3 I had only explained this (line endings); this time I proved it again (git diff empty,
+  od -c shows LF on both sides) and fixed it with one .gitattributes line, so a new clone has 0 files in git
+  status after import. Then in the clone: run-a10-checks.sh CLEAN, teach solution PASS, starter FAIL on
+  assertions with no script errors. Pitch item 4 is now delivered. (PA, TO)

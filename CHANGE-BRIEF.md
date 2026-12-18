@@ -157,3 +157,8 @@ Each run ends by writing `HANDOFF.md`; each next run starts by reading it and re
 - I played the exported build: no `(DEBUG)` in the title, shaders, particles, animation, sound, FSM and menus all worked; it wrote a new best (46.32 s) to the same save.json as the editor run.
 - **State claimed: export-ready on my own machine only.** The A8 pitch item "run on a second machine" is changed, not delivered. The pitch item "a log of what changed between the editor and the exported build" is delivered: `evidence/a10/export/EDITOR-VS-EXPORT.md`.
 - Later isolation checks compare with `evidence/a10/real-userdir-after-export.txt`.
+
+### R6 — 2026-12-18, clean-clone rehearsal
+
+- **Prediction 3, final:** after R1 committed the missing .uid files, a fresh clone still showed 31 `.import` files as modified after import. `git diff` was empty: with `core.autocrlf=true` Git checked them out CRLF and Godot rewrote them LF. Fixed with `.gitattributes` (`*.import text eol=lf`); a new clone then had 0 files in `git status` after the import, after the teach imports and after every check.
+- In the clone, `run-a10-checks.sh` was CLEAN with the same counts as my working copy; teach/solution e1–e3 PASS, teach/starter e1–e3 FAIL on assertions with 0 script errors. Evidence: `evidence/a10/clean-clone/`. To repeat at tag a10 before submitting.
