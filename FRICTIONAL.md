@@ -779,3 +779,8 @@ How the design went, in order. **Retrospective note:** this log was put together
 - 2026-12-17, PITCH-LEDGER.md: the five A8 promises against the build, with my 16 Dec predictions beside them.
   1 changed (lose screen dropped: no lose state), 2 delivered, 3 changed (my machine only), 4 waits for the
   clean-clone check, 5 delivered (I had predicted it might be dropped).
+- 2026-12-17, PERFORMANCE.md. cost_ai on the a10 build: 0.0161–0.0165 ms per enemy (budget 0.05, PASS), about
+  13 % above A9's 0.0143–0.0145 on 9 Dec. Before blaming my A10 code I ran the A9 code again today in a git
+  worktree on the same machine: 0.0155–0.0156, so the machine itself was about 8 % slower today and A10 adds only
+  about 5 %. cost_particles: its frame column is capped at 6.9 ms, so it cannot show effect cost; I reported the
+  cap and the noisy process times instead of a speed-up. (PA)

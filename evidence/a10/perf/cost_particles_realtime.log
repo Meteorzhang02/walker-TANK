@@ -1,0 +1,41 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+cost_particles: 3 rounds x (120 warm-up + 600 measured frames) per condition
+--- round 1
+RUN a_control round 1 process 0.1448 sd 0.0563 physics 4.0185 sd 6.9994 frame (capped) 6.9000 sd 0.0924
+RUN b_game_idle round 1 process 27.1003 sd 49.1195 physics 0.1921 sd 0.0369 frame (capped) 6.9000 sd 0.3692
+RUN c_effect_a_peak round 1 process 0.3202 sd 0.0939 physics 0.1357 sd 0.0235 frame (capped) 6.8999 sd 0.0698
+      bursts alive over the measured frames: min 4, mean 4.34, max 6
+      smoke emitting at amount_ratio 1.0 on 4 of 4 tanks
+RUN d_effect_b_peak round 1 process 1.6709 sd 5.5977 physics 0.2425 sd 0.1203 frame (capped) 6.8879 sd 0.3133
+--- round 2
+RUN a_control round 2 process 1.0709 sd 2.1206 physics 0.0734 sd 0.0980 frame (capped) 6.9000 sd 0.1838
+RUN b_game_idle round 2 process 3.7156 sd 8.7876 physics 0.2800 sd 0.0983 frame (capped) 6.9000 sd 0.1414
+RUN c_effect_a_peak round 2 process 0.3876 sd 0.1658 physics 0.2103 sd 0.0610 frame (capped) 6.9000 sd 0.1692
+      bursts alive over the measured frames: min 4, mean 4.34, max 6
+      smoke emitting at amount_ratio 1.0 on 4 of 4 tanks
+RUN d_effect_b_peak round 2 process 2.4264 sd 4.0837 physics 0.1477 sd 0.0334 frame (capped) 6.9001 sd 0.1331
+--- round 3
+RUN a_control round 3 process 0.5320 sd 1.5662 physics 0.0315 sd 0.0216 frame (capped) 6.9000 sd 0.1408
+RUN b_game_idle round 3 process 1.6507 sd 6.1543 physics 0.1587 sd 0.0448 frame (capped) 6.9002 sd 0.2768
+RUN c_effect_a_peak round 3 process 0.2908 sd 0.0716 physics 0.2512 sd 0.0826 frame (capped) 6.9000 sd 0.0672
+      bursts alive over the measured frames: min 4, mean 4.34, max 6
+      smoke emitting at amount_ratio 1.0 on 4 of 4 tanks
+RUN d_effect_b_peak round 3 process 1.8722 sd 4.4603 physics 0.1249 sd 0.0098 frame (capped) 6.9000 sd 0.1133
+--- results (ms per frame, 1800 frames per condition)
+COST a_control process 0.5826 sd 1.5683 physics 1.3745 sd 4.4513
+COST b_game_idle process 10.8222 sd 31.2241 physics 0.2103 sd 0.0834
+COST c_effect_a_peak process 0.3329 sd 0.1242 physics 0.1991 sd 0.0773
+COST d_effect_b_peak process 1.9898 sd 4.7657 physics 0.1717 sd 0.0884
+COST diff b-a process 10.2396 (per round 26.9554, 2.6447, 1.1187) physics -1.1642 (per round -3.8264, 0.2065, 0.1272)
+COST diff c-b process -10.4893 (per round -26.7801, -3.3280, -1.3599) physics -0.0112 (per round -0.0564, -0.0697, 0.0925)
+COST diff d-b process -8.8324 (per round -25.4294, -1.2892, 0.2215) physics -0.0386 (per round 0.0503, -0.1323, -0.0338)
+--- frame time, capped at the display rate (wait included), so flat across conditions
+FRAME a_control mean 6.9000 sd 0.1439
+FRAME b_game_idle mean 6.9000 sd 0.2785
+FRAME c_effect_a_peak mean 6.9000 sd 0.1125
+FRAME d_effect_b_peak mean 6.8960 sd 0.2071
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
