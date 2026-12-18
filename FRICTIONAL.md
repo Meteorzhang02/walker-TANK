@@ -776,3 +776,6 @@ How the design went, in order. **Retrospective note:** this log was put together
   "implemented" with the line, not "tested". 36 tested, 22 implemented, 27 proposed, 0 pending. It also records
   where A4 and the build differ (cover moves on break, not crack; E now aims, not "use pickup"; save holds the
   best time, not levels and stars). (PA)
+- 2026-12-17, PITCH-LEDGER.md: the five A8 promises against the build, with my 16 Dec predictions beside them.
+  1 changed (lose screen dropped: no lose state), 2 delivered, 3 changed (my machine only), 4 waits for the
+  clean-clone check, 5 delivered (I had predicted it might be dropped).
