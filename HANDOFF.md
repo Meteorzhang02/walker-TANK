@@ -1,3 +1,15 @@
+# HANDOFF — A10 final state (2026-12-18)
+
+**Runs done:** 1 persistence (interactive) · 2 menus · 2b keyboard aim (first attempt stopped, second done) · 3 respawn audit and fixes · 3b respawn message under PAUSED. Prompts and transcripts in `prompts/a10/`. Each run's own handoff follows below, newest first.
+
+**Check everything:** `bash scripts/run-a10-checks.sh` → `OVERALL: CLEAN` (in my working copy and in a fresh clone from GitHub on 18 Dec, `evidence/a10/clean-clone/`). Then `bash scripts/import-teach.sh` and the teach checks (solution PASS, starter FAIL on assertions).
+
+**A next session may rely on:** the save rules in `CHANGE-BRIEF.md` section 3 and `scripts/save_store.gd`; test isolation through `scripts/with-scratch.sh` (verified on Windows); `scenes/menu.tscn` as the main scene; Q / E keyboard aim; respawn rules (no respawn under pause, 2.0 s of game time, none after VICTORY, message hidden under PAUSED); the Windows Desktop preset (`export_presets.cfg`), export-ready on my machine.
+
+**Unverified:** the UNREADABLE save status and a failed rename; the Quit button and the R key; the 0.8 s reload, the cracked cover stage and the 0.3 s double-hit rule; 60 FPS at 1920×1080; a second machine. Known limitations (not fixed): spawn camping at the spawn, sprite overlap, the unproven accept guard. See `TEST-REPORT.md` section 11 and README "Known limitations (A10)".
+
+---
+
 # Run 3b plan (respawn message under PAUSED) — written before any edit
 
 Prompt: `prompts/a10/prompt-3b-pause-message.txt`. Starting `bash scripts/run-a10-checks.sh` (this session, before any

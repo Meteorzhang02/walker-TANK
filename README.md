@@ -74,6 +74,10 @@ Windows Desktop, Forward+ (no renderer switch). With the Godot 4.7.2 Windows x86
 - **Not tested:** see TEST-REPORT section 11 (Quit, the R key, the 0.8 s reload, the cracked cover stage, 60 FPS at 1920×1080, a second machine).
 - One level and one enemy type: most of the [GDD](GDD.md) is **proposed**.
 
+### License
+
+Code: MIT ([LICENSE](LICENSE)). The teaching projects in `teach/` are MIT too (`teach/LICENSE`). Art, audio and textures are not covered by the MIT licence: each keeps the terms of the model or source that made it, listed in [SOURCES](SOURCES.md) and [effects/textures/CREDITS.md](effects/textures/CREDITS.md).
+
 ### Films (A10)
 
 - **godot-walkthrough** (gameplay): `[LINK]` · SHA-256 `[SHA]`

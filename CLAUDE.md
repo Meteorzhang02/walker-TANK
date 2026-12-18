@@ -2,13 +2,21 @@
 
 No `AGENTS.md` exists in the repository, so there is no `@AGENTS.md` line.
 
+## Start here (A10)
+
+- **Read `HANDOFF.md` first** and rerun every test it lists before changing anything. Every run ends by updating `HANDOFF.md` (files changed, exact commands and real results, what the next run may rely on, what is unverified).
+- Run Godot only through `scripts/with-scratch.sh` (it points `APPDATA` at `../scratch-appdata`, so `user://` is never the real save). The full check is `bash scripts/run-a10-checks.sh`; its last line must be `OVERALL: CLEAN`.
+- The A10 brief is `CHANGE-BRIEF.md` (revisions R1–R6); earlier briefs are at their tags (`git show a9:CHANGE-BRIEF.md`).
+- Since A10: the main scene is `scenes/menu.tscn`; `scripts/save_store.gd` holds the save rules (do not change them without the brief); the A10 tests are `test_save_*`, `test_menu`, `test_pause`, `test_victory_keys`, `test_keyboard_aim`, `test_accept_guard`, `test_respawn_*`.
+- The sections below were written for A9. File line numbers in them date from A9; `scripts/main.gd` has changed since, so read the file rather than trust a line number.
+
 ## Project context
 
 - **Engine:** Godot 4.7.2 stable (`README.md` line 7; `scripts/run-test.sh` line 7 runs `Godot_v4.7.2-stable_win64_console.exe`). `project.godot` line 19 (`config/features=PackedStringArray("4.7")`).
 - **Renderer:** Forward+, the engine default: `project.godot` has no `rendering/` section (`README.md` line 7 says "Forward+ (engine default)"). Human-confirmed in Project Settings, 2026-10-27.
 - **Layout:** `project.godot` is at the repository root; there is no `godot/` folder. `res://` is the repository root, so `tests/`, `scripts/`, `scenes/` are top-level folders. The A7 files exist: `animations/fire_clips.tres`, `animations/motion_clips.tres`, `tools/bake_tank_clips.gd`, `tools/make_dust_sheet.gd`, `assets/game/fx/track_dust_sheet.png`, `previews/shoot_preview.tscn`.
-- **Does not exist yet (A9, brief §4.5 lines 89–90):** `teach/` (no starter, no solution), `scripts/ai/` (`enemy_fsm.gd`, `ai_debug_draw.gd`), `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`.
-- **2D:** viewport 1280×720, stretch `canvas_items` (`project.godot` lines 23–25). Main scene `res://scenes/main.tscn` (`project.godot` line 18): one `Node2D` with `scripts/main.gd` (`scenes/main.tscn` lines 5–6). `main.gd` builds everything in `_ready()` (line 42): covers (lines 66–70), YunqiZ (lines 71–79), three enemies (lines 80–93) under `World/Actors` (lines 53–56).
+- **Added in A9 (they exist now):** `teach/` (starter and solution), `scripts/ai/` (`enemy_fsm.gd`, `ai_debug_draw.gd`), `scenes/ai_cover_yard.tscn`, `tests/test_ai_*.gd`, `tests/cost_ai.gd`.
+- **2D:** viewport 1280×720, stretch `canvas_items` (`project.godot` lines 23–25). Since A10 the main scene is `res://scenes/menu.tscn` (`project.godot` line 18); the level `res://scenes/main.tscn` is one `Node2D` with `scripts/main.gd` (`scenes/main.tscn` lines 5–6). `main.gd` builds everything in `_ready()` (line 42): covers (lines 66–70), YunqiZ (lines 71–79), three enemies (lines 80–93) under `World/Actors` (lines 53–56).
 - **Enemy today (`scripts/enemy.gd`, the code A9 replaces):** `extends "res://scripts/tank.gd"` (line 1). `target`, `arena`, `_wp`, `_wp_left`, `_rng` (lines 5–9). `_ready()` calls `_rng.randomize()` (line 14) and sets `reload_left = _rng.randf_range(1.5, 3.0)` (line 15). `_think()` (lines 18–33): no-target guard (lines 19–21), waypoint wander (lines 22–27), turret `lerp_angle` at `delta * 3.0` (line 29), fire rule — reloaded, < 700 px, aim off < 0.15 rad, line of sight; reload `reload_time + randf_range(0, 1)` (lines 30–33). `_has_line_of_sight()` (lines 36–39): ray on mask `1 | 2`, exclude `[get_rid()]`, true only if the first collider is `target`. No `rng_seed`, no `state` yet.
 - **Main today:** no `ai_seed`, no `debug_ai` action, no debug draw node. `_setup_input()` is lines 100–113, `_add_keys()` lines 116–123 (skips an action that already exists, line 117). Enemies get `max_health = 75`, `speed = 70.0`, `reload_time = 1.8`, `target = player` (lines 85–90). `level_won` is `main.gd` line 26, set at line 290.
 - **Tank (`scripts/tank.gd`, unchanged in A9):** `signal fired(tank)` (line 6), emitted on the shoot clip's active tick, not on the `try_fire()` call (lines 211–216). Tanks are on collision layer 2, mask `1 | 2` (lines 58–59). `_physics_process()` (line 160): `_weapon_tick()` before the `is_dead` return (lines 165–168), then `_think(delta)` (line 169). `try_fire()` (lines 228–238) returns false if dead, already firing, reloading, or `world == null`. `take_damage()` lines 250–262, `die()` 266–280, `reset_full()` 294–302. A7 state variables `_motion`, `_weapon`, `_fire_ticks` (lines 47–49).
