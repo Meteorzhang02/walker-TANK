@@ -1,0 +1,241 @@
+{
+ "B02": {
+  "take": "round",
+  "start_frame": 0,
+  "frames": 275,
+  "held_frames": 9,
+  "action_end_frame": 266,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder"
+  ],
+  "game_audio": "mp3/game/B02.wav"
+ },
+ "B03": {
+  "take": "round",
+  "start_frame": 266,
+  "frames": 228,
+  "held_frames": 100,
+  "action_end_frame": 394,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B03.wav"
+ },
+ "B04": {
+  "take": "round",
+  "start_frame": 394,
+  "frames": 151,
+  "held_frames": 43,
+  "action_end_frame": 502,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B04.wav"
+ },
+ "B05": {
+  "take": "round",
+  "start_frame": 502,
+  "frames": 154,
+  "held_frames": 52,
+  "action_end_frame": 604,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B05.wav"
+ },
+ "B10": {
+  "take": "round",
+  "start_frame": 604,
+  "frames": 263,
+  "held_frames": 68,
+  "action_end_frame": 799,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues · F3 debug view on"
+  ],
+  "game_audio": "mp3/game/B10.wav"
+ },
+ "B11": {
+  "take": "round",
+  "start_frame": 799,
+  "frames": 192,
+  "held_frames": 126,
+  "action_end_frame": 865,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues · F3 debug view on"
+  ],
+  "game_audio": "mp3/game/B11.wav"
+ },
+ "B12": {
+  "take": "round",
+  "start_frame": 865,
+  "frames": 236,
+  "held_frames": 62,
+  "action_end_frame": 1039,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues · F3 debug view on"
+  ],
+  "game_audio": "mp3/game/B12.wav"
+ },
+ "B13": {
+  "take": "round",
+  "start_frame": 1039,
+  "frames": 228,
+  "held_frames": 0,
+  "action_end_frame": 1242,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues · F3 debug view on"
+  ],
+  "game_audio": "mp3/game/B13.wav"
+ },
+ "B14": {
+  "take": "round",
+  "start_frame": 1399,
+  "frames": 314,
+  "held_frames": 44,
+  "action_end_frame": 1669,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B14.wav"
+ },
+ "B15": {
+  "take": "round",
+  "start_frame": 1669,
+  "frames": 240,
+  "held_frames": 27,
+  "action_end_frame": 1761,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B15.wav"
+ },
+ "B17": {
+  "take": "round",
+  "start_frame": 1882,
+  "frames": 255,
+  "held_frames": 0,
+  "action_end_frame": 2137,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B17.wav"
+ },
+ "B18": {
+  "take": "round",
+  "start_frame": 2137,
+  "frames": 254,
+  "held_frames": 0,
+  "action_end_frame": 2391,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "take continues"
+  ],
+  "game_audio": "mp3/game/B18.wav"
+ },
+ "B06": {
+  "take": "round",
+  "start_frame": 502,
+  "frames": 246,
+  "held_frames": 0,
+  "action_end_frame": 652,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "EXCERPT of this round · A2 sprites and sound"
+  ],
+  "game_audio": "mp3/game/B06.wav"
+ },
+ "B07": {
+  "take": "round",
+  "start_frame": 530,
+  "frames": 331,
+  "held_frames": 0,
+  "action_end_frame": 590,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "EXCERPT of this round · A5 hit-flash shader"
+  ],
+  "game_audio": "mp3/game/B07.wav"
+ },
+ "B08": {
+  "take": "round",
+  "start_frame": 399,
+  "frames": 207,
+  "held_frames": 0,
+  "action_end_frame": 514,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "EXCERPT of this round · A6 cover-hit burst, damage smoke"
+  ],
+  "game_audio": "mp3/game/B08.wav"
+ },
+ "B09": {
+  "take": "round",
+  "start_frame": 265,
+  "frames": 206,
+  "held_frames": 0,
+  "action_end_frame": 325,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · from launch, empty save folder",
+   "EXCERPT of this round · A7 track dust, recoil"
+  ],
+  "game_audio": "mp3/game/B09.wav"
+ },
+ "B19": {
+  "take": "relaunch",
+  "start_frame": 0,
+  "frames": 209,
+  "held_frames": 7,
+  "action_end_frame": 202,
+  "label": [
+   "REAL CAPTURE · scripted input — not a playtest",
+   "revision 8780c5d · new process, same save folder"
+  ],
+  "game_audio": "mp3/game/B19.wav"
+ },
+ "B16": {
+  "source": "evidence/a10/human-check/07-pause-no-respawn-message-overlap.png",
+  "scale": 2.3169,
+  "label": "BEFORE THE FIX · my playtest screenshot, 17 Dec 2026 (editor run)",
+  "frames": 452
+ },
+ "B21": {
+  "source": "evidence/a10/export/08-exported-menu-best.png",
+  "scale": 2.3609,
+  "label": "my playtest screenshot, 17 Dec 2026 · the exported release build",
+  "frames": 454
+ },
+ "B20": {
+  "label": "RENDERED FILE · the real save.json after the round take · its text, not a screenshot",
+  "lines": [
+   "{\"version\":1,\"best_time_s\":50.35}"
+  ],
+  "frames": 361
+ },
+ "_note": "capture windows: take frame numbers (30 fps movie frames); stills: label and source"
+}

@@ -1,0 +1,314 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "walker-TANK",
+  "build_id": "95a2be97eceef7dd8d68d53bf75a62f0bb4a9a9e539449d41f83f58b18e4bc2f",
+  "revision": "8780c5d",
+  "hash_method": "sha256 of capture/source-manifest.txt"
+ },
+ "captures": {
+  "round": {
+   "path": "capture/round.avi",
+   "sha256": "a72779399b03ac19c5547955ce052fafe13f8baa7656a0a6cac12d10a6e0332c",
+   "build_id": "95a2be97eceef7dd8d68d53bf75a62f0bb4a9a9e539449d41f83f58b18e4bc2f",
+   "method": "scripted-input",
+   "input_log": "capture/round-inputs.jsonl"
+  },
+  "relaunch": {
+   "path": "capture/relaunch.avi",
+   "sha256": "0db0da0d92770d2d0d26e3d6e9b41d22680530cb0ab89b5291030c7dab84adfc",
+   "build_id": "95a2be97eceef7dd8d68d53bf75a62f0bb4a9a9e539449d41f83f58b18e4bc2f",
+   "method": "scripted-input",
+   "input_log": "capture/relaunch-inputs.jsonl"
+  }
+ },
+ "features": [
+  {
+   "id": "start-menu-best-none-yet",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B02",
+     "start_s": 0.0,
+     "action_s": 0.033,
+     "end_s": 5.0,
+     "observation": "From launch with an empty film-appdata the start menu reads 'Best: none yet', focus on Start.",
+     "riff": "The menu only loads the save; with no file it shows none yet."
+    }
+   ]
+  },
+  {
+   "id": "menu-keyboard-focus",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B02",
+     "start_s": 4.833,
+     "action_s": 5.0,
+     "end_s": 8.267,
+     "observation": "Down moves the focus box to Quit, Up back to Start, Enter starts the round (main.tscn loads).",
+     "riff": "Default ui_up / ui_down / ui_accept on focusable buttons; no mouse needed."
+    }
+   ]
+  },
+  {
+   "id": "wasd-drive-mouse-aim",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B03",
+     "start_s": 8.333,
+     "action_s": 9.0,
+     "end_s": 11.733,
+     "observation": "YunqiZ drives right, up, down, right with W A S D; the turret sweeps after the mouse.",
+     "riff": "Hull faces the movement, turret faces the aim: two separate inputs."
+    }
+   ]
+  },
+  {
+   "id": "keyboard-aim-q-e",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B03",
+     "start_s": 11.633,
+     "action_s": 11.767,
+     "end_s": 13.033,
+     "observation": "E turns the turret 102 degrees, then Q turns it back; aim_by_keys true.",
+     "riff": "180 degrees per second from the physics delta; last input wins between keys and mouse."
+    }
+   ]
+  },
+  {
+   "id": "fire-and-brick-cover-stages",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B04",
+     "start_s": 12.933,
+     "action_s": 14.467,
+     "end_s": 16.633,
+     "observation": "Four Space shots at the wall at (620, 610): cracked at hit 2, rubble at hit 4.",
+     "riff": "Stage from the hit count; broken cover disables its collision shape."
+    }
+   ]
+  },
+  {
+   "id": "enemy-destroyed-counter",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B05",
+     "start_s": 17.333,
+     "action_s": 19.333,
+     "end_s": 20.0,
+     "observation": "The first enemy takes three hits and is destroyed; 'Enemy tanks left: 2'.",
+     "riff": "Enemies have 75 health and shells do 25."
+    }
+   ]
+  },
+  {
+   "id": "a5-hit-flash",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B07",
+     "start_s": 17.833,
+     "action_s": 18.333,
+     "end_s": 19.0,
+     "observation": "YunqiZ is hit; hull and turret flash red and fade.",
+     "riff": "The A5 shader on YunqiZ only, driven by the damaged signal."
+    }
+   ]
+  },
+  {
+   "id": "a6-cover-hit-burst",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B08",
+     "start_s": 13.467,
+     "action_s": 13.633,
+     "end_s": 16.467,
+     "observation": "A burst at the shell's contact point on every wall hit.",
+     "riff": "A new burst instance per hit, never reused."
+    }
+   ]
+  },
+  {
+   "id": "debug-view-f3",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B10",
+     "start_s": 20.167,
+     "action_s": 20.4,
+     "end_s": 22.333,
+     "observation": "F3 (the game's debug_ai action): state names, sight and attack circles, lines to YunqiZ.",
+     "riff": "The view only reads the FSM."
+    }
+   ]
+  },
+  {
+   "id": "fsm-notice-chase-attack-fire",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B11",
+     "start_s": 26.967,
+     "action_s": 27.633,
+     "end_s": 28.733,
+     "observation": "Tank 1: PATROL -> CHASE at 350 px, ATTACK at 298 px, stops and fires.",
+     "riff": "Sight within 420 px with a clear ray; attack inside 300 px."
+    }
+   ]
+  },
+  {
+   "id": "fsm-lose-sight-patrol",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B12",
+     "start_s": 28.833,
+     "action_s": 29.233,
+     "end_s": 31.633,
+     "observation": "YunqiZ behind a wall; the tank loses sight and is PATROL 1.9 s later.",
+     "riff": "LOSE_TIME 2 s from the last decision tick he was seen on."
+    }
+   ]
+  },
+  {
+   "id": "fsm-take-cover",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B13",
+     "start_s": 34.633,
+     "action_s": 37.033,
+     "end_s": 40.4,
+     "observation": "Two hits (75 -> 25); TAKE_COVER; the tank drives to its cover point on the far side of a wall.",
+     "riff": "Cover is checked before attack in the priority table."
+    }
+   ]
+  },
+  {
+   "id": "a6-damage-smoke",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B13",
+     "start_s": 36.867,
+     "action_s": 37.033,
+     "end_s": 40.4,
+     "observation": "The damaged tank smokes while it drives to cover.",
+     "riff": "Smoke follows health from 60 % down."
+    }
+   ]
+  },
+  {
+   "id": "respawn-message-pause-no-respawn",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B14",
+     "start_s": 47.633,
+     "action_s": 48.633,
+     "end_s": 55.633,
+     "observation": "YunqiZ destroyed; 'YunqiZ destroyed - respawning'; Esc 0.5 s later: only PAUSED and the pause menu, still a wreck for 6.5 s.",
+     "riff": "The respawn wait counts unpaused physics ticks only; the message is hidden under PAUSED."
+    }
+   ]
+  },
+  {
+   "id": "resume-respawn",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B15",
+     "start_s": 55.633,
+     "action_s": 57.2,
+     "end_s": 58.2,
+     "observation": "Enter on Resume; YunqiZ respawns 1.57 s later at the spawn point.",
+     "riff": "2.0 s of unpaused game time after the death."
+    }
+   ]
+  },
+  {
+   "id": "victory-time-best-new-best",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B17",
+     "start_s": 64.233,
+     "action_s": 65.233,
+     "end_s": 71.233,
+     "observation": "VICTORY: 3 / 3, Time 50.35 s, Best 50.35 s NEW BEST!; focus on Play again.",
+     "riff": "The best is offered once per won round and saved."
+    }
+   ]
+  },
+  {
+   "id": "main-menu-and-quit",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "round",
+     "beat_id": "B18",
+     "start_s": 71.233,
+     "action_s": 72.967,
+     "end_s": 79.6,
+     "observation": "Down, Enter: Main menu shows 'Best: 50.35 s'; Down, Enter on Quit ends the process.",
+     "riff": "The menu reads the file it just wrote."
+    }
+   ]
+  },
+  {
+   "id": "best-persists-across-restart",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "relaunch",
+     "beat_id": "B19",
+     "start_s": 0.0,
+     "action_s": 0.033,
+     "end_s": 5.0,
+     "observation": "A new process with the same film-appdata: 'Best: 50.35 s'.",
+     "riff": "user://save.json, version read first, validated before use."
+    }
+   ]
+  },
+  {
+   "id": "more-levels-enemy-types-story",
+   "status": "planned",
+   "evidence": [],
+   "reason": "GDD.md: proposed (one level, one enemy type at a10); not built."
+  }
+ ],
+ "implemented_not_shown_in_this_film": [
+  "pause menu Restart and Main menu buttons",
+  "VICTORY Play again (focus shown, not pressed)",
+  "R to play again after VICTORY",
+  "M / N mute music and sound (buttons visible, not pressed)",
+  "fire with the left mouse button",
+  "Esc / P to resume (Resume button used)",
+  "A7 track dust and recoil are shown (B09) but not in a coverage interval of their own",
+  "save rules (CORRUPT / NEWER / UNREADABLE) — only stated (B20), from CHANGE-BRIEF section 3 and save_store.gd"
+ ],
+ "note": "Scope set by prompts/a10/film-1-walkthrough-prompt.md (beats 1-13): a walkthrough of what the finished game does, not a complete feature walkthrough."
+}

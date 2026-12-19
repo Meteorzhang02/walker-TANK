@@ -1,0 +1,3 @@
+./Godot/app_userdata/walker-TANK/logs/godot.log
+./Godot/app_userdata/walker-TANK/logs/godot2026-12-18T21.55.41.log
+./Godot/app_userdata/walker-TANK/save.json

@@ -1,0 +1,1904 @@
+{
+  "metadata": {
+    "slug": "walker-tank-a10-walkthrough",
+    "title": "walker-TANK: What the Finished Game Does",
+    "topic": "CSYE 7270 · A10 · FINAL PROJECT WALKTHROUGH",
+    "skill": "godot-waikthrough",
+    "style_preset": "claude",
+    "builders": [
+      "godot-waikthrough (walker mode)"
+    ],
+    "channel": "Yunqi Zhang",
+    "channel_title": "Yunqi Zhang",
+    "folderLabel": "Yunqi Zhang",
+    "greeting": "Hello",
+    "persona": "Yunqi Zhang (CSYE 7270 student)",
+    "presenter": "Yunqi Zhang",
+    "credit": "Yunqi Zhang",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "engine": "kokoro",
+    "clock": "narration",
+    "palette": "claude",
+    "register": "Teardown",
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "width": 3840,
+    "height": 2160,
+    "caption_policy": "none",
+    "captions": false,
+    "bookend_exempt": [
+      "outro"
+    ],
+    "bookend_exempt_reason": "The outro is the film's own spoken title card with my name and the revision (BOUT, Manim): ClaudeTitleOutro hardcodes another channel's handle, which the film prompt forbids (no instructor name, persona, channel or credit line).",
+    "audience": "CSYE 7270 reviewers; anyone who wants to run or play walker-TANK",
+    "source_doc": "walker-TANK at 8780c5d: README.md (A10), GDD.md, TEST-REPORT.md, PERFORMANCE.md, CHANGE-BRIEF.md, FRICTIONAL.md (A10), HANDOFF.md, evidence/a10/; the film's own captures",
+    "game": {
+      "name": "walker-TANK",
+      "path": "D:/CSYE7270/assignment2/walker-TANK",
+      "revision": "8780c5d",
+      "engine": "Godot 4.7.2.stable.official.ed1daf0bf"
+    },
+    "playlist": "",
+    "chapter_number": 0,
+    "tags": [
+      "walker-TANK",
+      "Godot",
+      "CSYE 7270",
+      "walkthrough"
+    ],
+    "build": {
+      "at": "2026-12-18T23:07:45",
+      "cut": "master",
+      "filled": 27,
+      "of": 27,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "opening · the ask",
+      "narration_text": "Hello. I'm Yoon-chee Jahng, a C S Y E seventy-two seventy student. This is my final project, Walker Tank: a top-down tank game in Godot four point seven point two, which I built across the semester. The prompt on screen is an illustrative reconstruction. My real prompts are in the repository, under prompts.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 20.4,
+      "display_text": "Hello. I'm Yunqi Zhang, a CSYE 7270 student. This is my final project, walker-TANK: a top-down tank game in Godot 4.7.2, which I built across the semester. The prompt on screen is an illustrative reconstruction. My real prompts are in the repository, under prompts/.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "lead_silence_s": 0.6,
+      "honesty": "illustrative reconstruction of the ask (labelled on screen); the real prompts are prompts/a2-a10",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Composer ask: the Claude UI card is the subject."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to convert my game design document about walker-TANK into a playable Godot 4.7.2 game: YunqiZ, a tank, drives through a ruined brick battlefield, hides behind cover that breaks under fire, and destroys three enemy tanks.",
+            "topic": "WALKER · CSYE 7270 A10",
+            "segment": "What the Finished Game Does",
+            "greeting": "Hello, Yunqi",
+            "runningText": "illustrative reconstruction · real prompts: prompts/",
+            "folderLabel": "walker-TANK",
+            "modelLabel": "Claude Code",
+            "effortLabel": "",
+            "largeText": true,
+            "durationSeconds": 18.933333333333334
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 18.933333333333334,
+      "tts_duration_s": 17.856,
+      "audio_pad": {
+        "lead_s": 0.6,
+        "tail_s": 0.477,
+        "frames": 568,
+        "raw": "mp3/raw/beat-B00.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 18.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "opening · what was built",
+      "narration_text": "This film shows what the finished game does, at revision eight seven eight zero c five d. One arena, three enemy tanks run by a state machine, brick cover that breaks, a start menu, a pause menu, a best time saved to disk, and a Windows build. Every gameplay shot is my film driver pressing the keys: scripted input, not a playtest.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 23.8,
+      "display_text": "This film shows what the finished game does, at revision 8780c5d. One arena, three enemy tanks run by a state machine, brick cover that breaks, a start menu, a pause menu, a best time saved to disk, and a Windows build. Every gameplay shot is my film driver pressing the keys: scripted input, not a playtest.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer summary: the correction is the motion."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "types 'This film shows: every feature I planned'"
+          },
+          {
+            "at": 0.6,
+            "event": "'every feature I planned' corrected to 'what the finished game does'"
+          }
+        ],
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "This film shows:\nevery feature I planned",
+            "triggerWords": "every feature I planned",
+            "replacementWords": "what the finished game does",
+            "banner": "walker-TANK · revision 8780c5d",
+            "fontSize": 70,
+            "charMs": 30,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "mistakeRate": 1,
+            "jitter": 20,
+            "seed": "walker-tank-a10-walkthrough",
+            "durationSeconds": 19.033333333333335
+          }
+        }
+      },
+      "motion_claim": "The writer types the planned scope and corrects it to what the finished game does (most of the GDD is proposed, GDD.md).",
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 19.033333333333335,
+      "tts_duration_s": 18.304,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.479,
+        "frames": 571,
+        "raw": "mp3/raw/beat-B01.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 19.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "walkthrough · launch",
+      "narration_text": "I start with an empty save folder. The menu says: best, none yet. Down moves the focus to Quit, Up brings it back to Start, and Enter starts the round.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 11.5,
+      "display_text": "I start with an empty save folder. The menu says \"Best: none yet\". Down moves the focus to Quit, Up brings it back to Start, and Enter starts the round.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Start menu from launch: 'Best: none yet'; focus Start -> Quit -> Start; Enter loads the round.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "menu, Best: none yet"
+          },
+          {
+            "at": 5.0,
+            "event": "Down: focus to Quit"
+          },
+          {
+            "at": 6.6,
+            "event": "Up: focus to Start"
+          },
+          {
+            "at": 8.2,
+            "event": "Enter: the round starts"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B02.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame.",
+        "sparse_by_design": true,
+        "sparse_reason": "The game's own start menu, captured as it is: a title, the best time and two buttons on a dark screen. Adding content would misrepresent the game."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 9.166666666666666,
+      "tts_duration_s": 8.448,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.469,
+        "frames": 275,
+        "raw": "mp3/raw/beat-B02.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 9.166666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B02.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "walkthrough · drive and aim",
+      "narration_text": "W A S D drives and the mouse aims. Q and E turn the turret, new in assignment ten, for play without a mouse.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 9.2,
+      "display_text": "WASD drives and the mouse aims. Q and E turn the turret, new in Assignment 10, for play without a mouse.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "WASD driving, a mouse sweep of the turret, then E and Q turning it.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "WASD"
+          },
+          {
+            "at": 3.4,
+            "event": "E, then Q"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B03.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 7.6,
+      "tts_duration_s": 6.891,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.459,
+        "frames": 228,
+        "raw": "mp3/raw/beat-B03.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 7.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B03.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "walkthrough · fire, brick cover",
+      "narration_text": "Space fires. The wall cracks after two hits, and breaks after four.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 4.6,
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Four shots at the wall on the bottom row: cracked at the second hit, rubble at the fourth.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Space fires"
+          },
+          {
+            "at": 0.0,
+            "event": "crack at hit 2, rubble at hit 4"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B04.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 5.033333333333333,
+      "tts_duration_s": 4.331,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.453,
+        "frames": 151,
+        "raw": "mp3/raw/beat-B04.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 5.033333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B04.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "walkthrough · first kill, the counter",
+      "narration_text": "Three hits destroy the first enemy tank, and the counter drops to two.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 5.0,
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Fight with the nearest tank; it is destroyed; 'Enemy tanks left: 2'.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "fight"
+          },
+          {
+            "at": 0.0,
+            "event": "destroyed, counter 3 -> 2"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B05.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 5.133333333333334,
+      "tts_duration_s": 4.416,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.467,
+        "frames": 154,
+        "raw": "mp3/raw/beat-B05.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 5.133333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B05.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "walkthrough · layers: A2",
+      "narration_text": "The sprites and the sound effects are from assignment two: the tanks in eight facings, and a sound on every shot, hit and explosion.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 9.2,
+      "display_text": "The sprites and the sound effects are from Assignment 2: the tanks in eight facings, and a sound on every shot, hit and explosion.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest; excerpt of the round take (A2), labelled EXCERPT",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Excerpt: tanks turning through their facings while firing; game sound audible under the voice.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "sprites + sound"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B06.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 8.2,
+      "tts_duration_s": 7.488,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.462,
+        "frames": 246,
+        "raw": "mp3/raw/beat-B06.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 8.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B06.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "walkthrough · layers: A5",
+      "narration_text": "The red flash when Yoon-chee Zee is hit is my hit-flash shader from assignment five. That assignment's brick materials are on the 3D walls, which this 2D round doesn't use.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 11.5,
+      "display_text": "The red flash when YunqiZ is hit is my hit-flash shader from Assignment 5. That assignment's brick materials are on the 3D walls, which this 2D round doesn't use.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest; excerpt of the round take (A5), labelled EXCERPT",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Excerpt: YunqiZ hit; its hull and turret flash red and fade.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "hit flash"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B07.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 11.033333333333333,
+      "tts_duration_s": 10.325,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.458,
+        "frames": 331,
+        "raw": "mp3/raw/beat-B07.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 11.033333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B07.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "walkthrough · layers: A6",
+      "narration_text": "The burst on every wall hit, and the smoke from a damaged tank, are the particle effects from assignment six.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 7.7,
+      "display_text": "The burst on every wall hit, and the smoke from a damaged tank, are the particle effects from Assignment 6.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest; excerpt of the round take (A6), labelled EXCERPT",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Excerpt: a cover-hit burst at the shell's contact point; smoke rising from a damaged tank.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "cover-hit burst, damage smoke"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B08.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 6.9,
+      "tts_duration_s": 6.187,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.463,
+        "frames": 207,
+        "raw": "mp3/raw/beat-B08.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 6.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B08.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "walkthrough · layers: A7",
+      "narration_text": "The dust behind a moving tank, and the recoil on every shot, are the animation from assignment seven.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 6.9,
+      "display_text": "The dust behind a moving tank, and the recoil on every shot, are the animation from Assignment 7.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest; excerpt of the round take (A7), labelled EXCERPT",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Excerpt: track dust behind YunqiZ while it drives; the hull and turret kick back on a shot.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "track dust, recoil"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B09.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 6.866666666666666,
+      "tts_duration_s": 6.144,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.473,
+        "frames": 206,
+        "raw": "mp3/raw/beat-B09.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 6.866666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B09.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "walkthrough · the A9 state machine: the debug view",
+      "narration_text": "F three shows the debug view: the state machine from assignment nine, now running in the finished game, with menus, pause and respawn around it.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 9.6,
+      "display_text": "F3 shows the debug view: the state machine from Assignment 9, now running in the finished game, with menus, pause and respawn around it.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "F3 on: each tank's state name, its sight and attack circles, and its line to YunqiZ.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "F3"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B10.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 8.766666666666667,
+      "tts_duration_s": 8.064,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.453,
+        "frames": 263,
+        "raw": "mp3/raw/beat-B10.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 8.766666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B10.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "walkthrough · the A9 state machine: notice, attack",
+      "narration_text": "A patrolling tank notices Yoon-chee Zee: chase. In range, it stops and fires: attack.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 5.4,
+      "display_text": "A patrolling tank notices YunqiZ: CHASE. In range, it stops and fires: ATTACK.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "A tank PATROL -> CHASE -> ATTACK, stops and fires.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "PATROL -> CHASE"
+          },
+          {
+            "at": 0.0,
+            "event": "ATTACK"
+          },
+          {
+            "at": 0.0,
+            "event": "fires"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B11.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 6.4,
+      "tts_duration_s": 5.696,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.454,
+        "frames": 192,
+        "raw": "mp3/raw/beat-B11.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 6.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B11.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "walkthrough · the A9 state machine: lose sight, patrol",
+      "narration_text": "Yoon-chee Zee hides behind a wall. The tank loses sight of it, and one point nine seconds later it goes back to patrol.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 8.8,
+      "display_text": "YunqiZ hides behind a wall. The tank loses sight of it, and 1.9 seconds later it goes back to PATROL.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "YunqiZ drives behind a wall; the tank's line turns red; it shows CHASE, then PATROL.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "hide"
+          },
+          {
+            "at": 0.0,
+            "event": "line red, then PATROL"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B12.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B12.mp3",
+      "actual_duration_s": 7.866666666666666,
+      "tts_duration_s": 7.147,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.47,
+        "frames": 236,
+        "raw": "mp3/raw/beat-B12.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 7.866666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B12.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "walkthrough · the A9 state machine: take cover",
+      "narration_text": "I hit that tank twice. Down to a third of its health, it switches to take cover, and drives to the far side of a wall.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 10.0,
+      "display_text": "I hit that tank twice. Down to a third of its health, it switches to TAKE_COVER, and drives to the far side of a wall.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Two hits on the tank (75 -> 25); TAKE_COVER; it drives to the cross on the far side of a wall.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "two hits"
+          },
+          {
+            "at": 0.0,
+            "event": "TAKE_COVER"
+          },
+          {
+            "at": 0.0,
+            "event": "at the cover point"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B13.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B13.mp3",
+      "actual_duration_s": 7.6,
+      "tts_duration_s": 6.891,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.459,
+        "frames": 228,
+        "raw": "mp3/raw/beat-B13.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 7.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B13.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "walkthrough · failure: destroyed, paused",
+      "narration_text": "Now a failure. Yoon-chee Zee is destroyed, and the message says respawning. I pause at once. Only paused and the pause menu show, and the tank stays a wreck while paused.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 11.9,
+      "display_text": "Now a failure. YunqiZ is destroyed, and the message says respawning. I pause at once. Only PAUSED and the pause menu show, and the tank stays a wreck while paused.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "YunqiZ destroyed; 'YunqiZ destroyed - respawning'; Esc: PAUSED and the pause menu only; still a wreck.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "destroyed"
+          },
+          {
+            "at": 0.0,
+            "event": "message"
+          },
+          {
+            "at": 0.0,
+            "event": "Esc: PAUSED, no message"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B14.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B14.mp3",
+      "actual_duration_s": 10.466666666666667,
+      "tts_duration_s": 9.749,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.467,
+        "frames": 314,
+        "raw": "mp3/raw/beat-B14.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 10.466666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B14.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "walkthrough · recovery: resume, respawn",
+      "narration_text": "Resume. Yoon-chee Zee respawns one point six seconds later: two seconds of unpaused game time after it was destroyed.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 7.3,
+      "display_text": "Resume. YunqiZ respawns 1.6 seconds later: two seconds of unpaused game time after it was destroyed.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Enter on Resume; the message is back; YunqiZ respawns at the spawn point.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Resume"
+          },
+          {
+            "at": 0.0,
+            "event": "respawn"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B15.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B15.mp3",
+      "actual_duration_s": 8.0,
+      "tts_duration_s": 7.275,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.475,
+        "frames": 240,
+        "raw": "mp3/raw/beat-B15.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 8.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B15.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B15.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "walkthrough · the bug I found by playing",
+      "narration_text": "This was a bug I found by playing. The tank used to respawn under pause, and after that fix, the message overlapped paused, as in this screenshot from my playtest. Both are fixed, and each has a test that failed before its fix: test report, sections three and five.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 18.8,
+      "display_text": "This was a bug I found by playing. The tank used to respawn under pause, and after that fix, the message overlapped PAUSED, as in this screenshot from my playtest. Both are fixed, and each has a test that failed before its fix: TEST-REPORT, sections 3 and 5.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "screenshot",
+      "honesty": "my own playtest screenshot (labelled with its date), not a film capture",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "evidence/a10 screenshot",
+        "visual_intent": "My 17 Dec playtest screenshot: the respawn message drawn over PAUSED (before the run-3b fix).",
+        "provenance": "evidence/a10/human-check/07-pause-no-respawn-message-overlap.png (TEST-REPORT section 9, 17 Dec)",
+        "evidence_media": "media/B16.mp4"
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "label",
+            "box": [
+              0.04,
+              0.025,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Ink label on the cream stage, checked as a region; the screenshot / panel is the evidence itself (its own colours are not film typography)."
+      },
+      "audio_file": "mp3/beat-B16.mp3",
+      "actual_duration_s": 15.066666666666666,
+      "tts_duration_s": 14.357,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.459,
+        "frames": 452,
+        "raw": "mp3/raw/beat-B16.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B16.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "walkthrough · completion",
+      "narration_text": "Then the last enemy. Victory shows the time, the best, and new best, and Play again has the keyboard focus.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 7.7,
+      "display_text": "Then the last enemy. VICTORY shows the time, the best, and NEW BEST!, and Play again has the keyboard focus.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "The last tank destroyed; VICTORY with Time, Best and NEW BEST!; focus box on Play again.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "last kill"
+          },
+          {
+            "at": 0.0,
+            "event": "VICTORY"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B17.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 255,
+      "audio_file": "mp3/beat-B17.mp3",
+      "actual_duration_s": 8.5,
+      "tts_duration_s": 6.293,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 1.957,
+        "frames": 255,
+        "raw": "mp3/raw/beat-B17.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 255
+      },
+      "render_duration_s": 8.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B17.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B17.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "walkthrough · main menu, quit",
+      "narration_text": "I choose Main menu, which now shows this round's fifty point three five seconds as the best. Then Quit.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 7.3,
+      "display_text": "I choose Main menu, which now shows this round's 50.35 seconds as the best. Then Quit.",
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "Down to Main menu, Enter; the start menu shows the new best; Down to Quit, Enter; the process ends.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "Main menu"
+          },
+          {
+            "at": 0.0,
+            "event": "Best shown"
+          },
+          {
+            "at": 0.0,
+            "event": "Quit"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: round",
+        "evidence_media": "media/B18.mp4",
+        "takes": [
+          "round"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame.",
+        "sparse_by_design": true,
+        "sparse_reason": "The game's own start menu, captured as it is: a title, the best time and two buttons on a dark screen. Adding content would misrepresent the game."
+      },
+      "game_audio_wanted": true,
+      "min_frames": 254,
+      "audio_file": "mp3/beat-B18.mp3",
+      "actual_duration_s": 8.466666666666667,
+      "tts_duration_s": 6.443,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 1.774,
+        "frames": 254,
+        "raw": "mp3/raw/beat-B18.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 254
+      },
+      "render_duration_s": 8.466666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B18.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B18.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "walkthrough · relaunch",
+      "narration_text": "Then I start the game again, as a new process, with the same save folder. The menu still shows the best.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 8.1,
+      "lane": "capture",
+      "proof_gate": "SHOW",
+      "kind": "capture",
+      "honesty": "real capture, scripted input — not a playtest",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "film-capture (scripted input)",
+        "visual_intent": "A new Godot process, same film-appdata: the start menu shows the saved best.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "new process"
+          },
+          {
+            "at": 0.0,
+            "event": "Best shown"
+          }
+        ],
+        "provenance": "Godot 4.7.2 Movie Maker, native 3840x2160, 30 fps, of the real game on a git-archive scratch copy of 8780c5d started at its own main scene (scenes/menu.tscn) with APPDATA = film-appdata (empty before the round take); input only by scripts/film_driver.gd as keyboard/mouse events (Input.parse_input_event: W A S D, Q E, Space, Esc, Enter, Up, Down, F3; mouse motion); no setup; frames in order, never retimed. Takes: relaunch",
+        "evidence_media": "media/B19.mp4",
+        "takes": [
+          "relaunch"
+        ]
+      },
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "capture label plaque",
+            "box": [
+              0.58,
+              0.035,
+              0.98,
+              0.11
+            ]
+          }
+        ],
+        "contrast_reason": "Full-frame gameplay capture: the game's own colours are not text; the label plaque is a dark box with white type, checked per region. The game's HUD, menus and debug labels are part of the captured frame.",
+        "sparse_by_design": true,
+        "sparse_reason": "The game's own start menu, captured as it is: a title, the best time and two buttons on a dark screen. Adding content would misrepresent the game."
+      },
+      "game_audio_wanted": false,
+      "min_frames": 0,
+      "audio_file": "mp3/beat-B19.mp3",
+      "actual_duration_s": 6.966666666666667,
+      "tts_duration_s": 6.251,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.466,
+        "frames": 209,
+        "raw": "mp3/raw/beat-B19.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 6.966666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B19.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B20",
+      "act": "walkthrough · the save file",
+      "narration_text": "Here is the save file, rendered as text: version one, and the best time in seconds. The version is read first, the whole file is checked before anything changes, and a newer file is never overwritten.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 13.8,
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "file",
+      "honesty": "rendered from the real file's text (labelled RENDERED FILE), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render",
+        "visual_intent": "The real save.json from film-appdata after the round take, rendered as text with its path.",
+        "provenance": "film-appdata/Godot/app_userdata/walker-TANK/save.json, copied to evidence/save.json-after-round (bytes unchanged) right after the takes",
+        "evidence_media": "media/B20.mp4"
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "label",
+            "box": [
+              0.04,
+              0.025,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Ink label on the cream stage, checked as a region; the screenshot / panel is the evidence itself (its own colours are not film typography)."
+      },
+      "audio_file": "mp3/beat-B20.mp3",
+      "actual_duration_s": 12.033333333333333,
+      "tts_duration_s": 11.307,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.477,
+        "frames": 361,
+        "raw": "mp3/raw/beat-B20.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 12.033333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B20.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B21",
+      "act": "walkthrough · the exported build",
+      "narration_text": "Last, the exported build, in my own screenshot, with my best from playing: forty-six point three two seconds. The Windows release build runs on my own machine, so it's export-ready there; it isn't tested on a second machine. Film two explains the export evidence.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 16.9,
+      "display_text": "Last, the exported build, in my own screenshot, with my best from playing: 46.32 seconds. The Windows release build runs on my own machine, so it's export-ready there; it isn't tested on a second machine. Film two explains the export evidence.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "screenshot",
+      "honesty": "my own playtest screenshot (labelled with its date), not a film capture",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "evidence/a10 screenshot",
+        "visual_intent": "My screenshot of the exported release build's start menu: 'Best: 46.32 s'.",
+        "provenance": "evidence/a10/export/08-exported-menu-best.png (TEST-REPORT section 9, 17 Dec)",
+        "evidence_media": "media/B21.mp4"
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "label",
+            "box": [
+              0.04,
+              0.025,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Ink label on the cream stage, checked as a region; the screenshot / panel is the evidence itself (its own colours are not film typography)."
+      },
+      "audio_file": "mp3/beat-B21.mp3",
+      "actual_duration_s": 15.133333333333333,
+      "tts_duration_s": 14.421,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.462,
+        "frames": 454,
+        "raw": "mp3/raw/beat-B21.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B21.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B22",
+      "act": "verdict · what this film shows",
+      "narration_text": "So, the verdict. This film shows the game at eight seven eight zero c five d doing all of this, with every scripted capture labelled. Scripted captures aren't playtests. Passing my checks shows the build reproduces, and its rules hold for the cases tested.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 16.9,
+      "display_text": "So, the verdict. This film shows the game at 8780c5d doing all of this, with every scripted capture labelled. Scripted captures aren't playtests. Passing my checks shows the build reproduces, and its rules hold for the cases tested.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "What this film shows",
+            "artifactLines": [
+              "The game at 8780c5d: menu, round, AI, failure and recovery, VICTORY, saved best",
+              "Every gameplay shot: scripted input, labelled — not a playtest",
+              "My checks pass: the build reproduces; its rules hold for the cases tested"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 14.7
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B22.mp3",
+      "actual_duration_s": 14.7,
+      "tts_duration_s": 13.995,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.455,
+        "frames": 441,
+        "raw": "mp3/raw/beat-B22.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 14.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B22.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B23",
+      "act": "verdict · what it does not show",
+      "narration_text": "It doesn't show that the game is fun, that the export runs on a machine I didn't use, or that a screen reader can use it. My seven real playtests, with screenshots, are in FRICTIONAL, and in test report section nine.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 15.8,
+      "display_text": "It doesn't show that the game is fun, that the export runs on a machine I didn't use, or that a screen reader can use it. My seven real playtests, with screenshots, are in FRICTIONAL, and in TEST-REPORT section 9.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "What it does not show",
+            "artifactLines": [
+              "Not shown: that the game is fun",
+              "Not shown: the export on a machine I did not use",
+              "Not shown: that a screen reader can use it",
+              "My 7 real playtests, with screenshots: FRICTIONAL.md, TEST-REPORT section 9"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 12.733333333333333
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B23.mp3",
+      "actual_duration_s": 12.733333333333333,
+      "tts_duration_s": 12.032,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.451,
+        "frames": 382,
+        "raw": "mp3/raw/beat-B23.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 12.733333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B23.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B24",
+      "act": "your turn",
+      "narration_text": "Your turn. Clone the repository, and run bash scripts slash run a ten checks. The last line should say: overall, clean. Then play from the start menu, and try to beat my best: forty-six point three two seconds.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 14.6,
+      "display_text": "Your turn. Clone the repository, and run bash scripts/run-a10-checks.sh. The last line should say: OVERALL: CLEAN. Then play from the start menu, and try to beat my best: 46.32 seconds.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Your Turn composer: the Claude UI card is the subject."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Clone github.com/Meteorzhang02/walker-TANK, import it once (bash scripts/import-game.sh), run bash scripts/run-a10-checks.sh until its last line is OVERALL: CLEAN, then play from the start menu and try to beat 46.32 s.",
+            "topic": "YOUR TURN · A10",
+            "segment": "Beat 46.32 s",
+            "greeting": "Your turn.",
+            "runningText": "",
+            "output": [
+              "Check 1: the last line says OVERALL: CLEAN",
+              "Check 2: your VICTORY time is under 46.32 seconds"
+            ],
+            "folderLabel": "walker-TANK",
+            "modelLabel": "Claude Code",
+            "effortLabel": "",
+            "largeText": true,
+            "durationSeconds": 12.866666666666667
+          },
+          "rendered": {
+            "out": "media/B24.mp4",
+            "at": "2026-12-19T03:53:41.239423+00:00"
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B24.mp3",
+      "actual_duration_s": 12.866666666666667,
+      "tts_duration_s": 12.16,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.457,
+        "frames": 386,
+        "raw": "mp3/raw/beat-B24.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 12.866666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B24.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "B25",
+      "act": "close · who did what",
+      "narration_text": "Who did what. I set the requirements, made the decisions, played the game, and checked every result. Claude Code wrote the code, the tests, and this film. Claude chat drafted the prompts and documents. That's my film. Thanks for watching.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 15.4,
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Who did what",
+            "artifactHeading": "Contributions",
+            "artifactLines": [
+              "Me: the requirements, the decisions, the playing, checking every result",
+              "Claude Code: the code, the tests, this film",
+              "Claude chat: drafts of the prompts and documents"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 13.5
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B25.mp3",
+      "actual_duration_s": 13.5,
+      "tts_duration_s": 12.8,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.45,
+        "frames": 405,
+        "raw": "mp3/raw/beat-B25.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 13.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B25.mp4",
+        "filled_by": "media",
+        "at": "2026-12-18T23:07:45"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "outro",
+      "narration_text": "Walker Tank: What the Finished Game Does. Yoon-chee Jahng. Revision eight seven eight zero c five d.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 6.5,
+      "display_text": "walker-TANK: What the Finished Game Does. Yunqi Zhang. Revision 8780c5d.",
+      "lane": "manim",
+      "proof_gate": "SHOW",
+      "kind": "outro_voice",
+      "tail_silence_s": 1.0,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title card: title, name and revision on a cream stage."
+      },
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "visual_intent": "Title, my name, the revision shown; spoken, no music.",
+        "show": [
+          {
+            "at": 0.0,
+            "event": "title"
+          },
+          {
+            "at": 0.3,
+            "event": "name + revision"
+          }
+        ],
+        "manim": {
+          "class": "BOUT_Title"
+        },
+        "remotion": {
+          "props": {
+            "title": "walker-TANK: What the Finished Game Does",
+            "handle": "Yunqi Zhang",
+            "subline": ""
+          }
+        }
+      },
+      "role_note": "Own outro: ClaudeTitleOutro hardcodes another channel's handle, which the film prompt forbids. Spoken, never scored: title, my name, the revision; 1.0 s silent tail.",
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "actual_duration_s": 7.133333333333334,
+      "tts_duration_s": 6.101,
+      "audio_pad": {
+        "lead_s": 0.0,
+        "tail_s": 1.032,
+        "frames": 214,
+        "raw": "mp3/raw/beat-BOUT.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 7.133333333333334,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\BOUT.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-18T23:07:45"
+      }
+    }
+  ]
+}

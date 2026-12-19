@@ -1,0 +1,55 @@
+    0.0 Hello, I'm Yun-Chi Zhang, a CSY-E7270 student. This is my final project, Walker Tank, a top-down
+    7.7 tank game in Godot 4.7.2 which I built across the semester. The prompt on screen is an illustrative
+   14.1 reconstruction. My real prompts are in the repository under prompts.
+   19.3 This film shows what the finished game does at Revision 8780C5D. One arena, three enemy
+   25.1 tanks run by a state machine, brick cover that breaks, a start menu, a pause menu,
+   29.3 a best time save to disk, and a Windows build. Every gameplay shot is my film
+   33.7 driver pressing the keys, scripted input, not a playtest. I start with an empty
+   39.1 save folder. The menu says best none yet, down moves the focus to quit, up brings
+   43.9 it back to start, and enter starts the round. WSD drives and the mouse aims. Q&E
+   50.4 turn the turret to an assignment 10 for play without a mouse. Space fires, the
+   56.1 wall cracks after two hits and breaks after four. Three hits destroy the first
+   61.4 enemy tank and the counter drops to two. The sprites and the sound effects are
+   66.6 from assignment two. The tank's in eight facings and a sound on every shot, hit
+   71.1 and explosion. The red flash when Yun-Chi Z is hit is my hit flash shader
+   76.6 from assignment five. That assignment's brick materials are on the 3D walls
+   80.9 which this 2D round doesn't use. The burst on every wall hit and the smoke
+   86.4 from a damaged tank are the particle effects from assignment six. The dust
+   91.6 behind a moving tank and the recoil on every shot are the animation from
+   95.7 assignment seven. F3 shows the debug view, the state machine from assignment
+  101.4 nine, now running in the finished game with menus, pause, and respawn around it.
+  106.3 A patrolling tank notices Yun-Chi Z chase. In range it stops and fires, attack.
+  112.7 Yun-Chi Z hides behind a wall. The tank loses sight of it and 1.9 seconds later
+  118.4 it goes back to patrol. I hit that tank twice, down to a third of its health it
+  124.2 switches to take cover and drives to the far side of a wall. Now a failure
+  129.6 Yun-Chi Z is destroyed and the message says respawning. I pause it once, only
+  134.4 paused and the pause menu show and the tank stays a wreck while paused.
+  138.8 Resume, Yun-Chi Z responds 1.6 seconds later, two seconds of unpause game time
+  144.6 after it was destroyed. This was a bug I found by playing. The tank used to
+  149.8 respond under pause and after that fix the message overlapped paused as in
+  153.7 this screenshot from my playtest. Both are fixed and each has a test that
+  157.8 failed before its fixed test report sections three and five. Then the last
+  162.8 enemy, victory shows the time the best and new best and play again has the
+  167.0 keyboard focus.
+  170.3 I choose main menu which now shows this rounds 50.35 seconds as the best then
+  176.2 quit.
+  178.9 Then I start the game again as a new process with the same save folder. The
+  183.5 menu still shows the best. Here is the save file rendered as text version 1 and
+  189.4 the best time in seconds. The version is read first, the whole file is checked
+  193.8 before anything changes and a newer file is never overwritten. Last the exported
+  199.3 build in my own screenshot with my best from playing 46.32 seconds. The
+  204.5 Windows release build runs on my own machine so it's export ready there. It
+  208.1 isn't tested on a second machine. Film 2 explains the export evidence. So the
+  213.8 verdict this film shows the game at 8780C5D doing all of this with
+  218.3 every scripted capture labeled. Scripted captures aren't playtests. Passing my
+  222.8 check shows the build reproduces and its rules hold for the cases tested. It
+  228.2 doesn't show that the game is fun, that the export runs on a machine I didn't
+  231.9 use or that a screen reader can use it. My seven real playtests with screenshots
+  236.7 are in frictional and in test report section 9. Your turn clone the
+  241.8 repository and run bash scripts slash run a 10 checks. The last line should
+  246.0 say overall clean then play from the start menu and try to beat my best 46.32
+  251.8 seconds. Who did what? I set the requirements made the decisions played the
+  256.7 game and checked every result. Claude Code wrote the code the tests in this
+  260.9 film. Claude Chat drafted the prompts and documents that's my film thanks for
+  265.4 watching. Walker Tank what the finished game does
+  268.9 Yunqi Zhang revision 8780C5D

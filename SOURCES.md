@@ -53,7 +53,7 @@
   - **PF:** the save rules and a five-case load table were written before any save code (`3b4833b`); I added the version-2-with-a-bad-field test to run 1's plan (`1d29490`).
   - **TO:** persistence → menus → keyboard → respawn → export; headless runs with one batch command, the scratch wrapper and stop conditions; the stop caught my arrow-key design (`8c4b097`).
   - **IJ:** judged spawn camping acceptable and 180°/s turret speed right, which no check can decide (`4d57de2`, `490370e`).
-  - **EI:** played every semester layer in the release build and decided which coursework scenes ship (`d605695`, `67162a9`).
+  - **EI:** played every layer the game uses in the release build and decided which coursework scenes ship (`d605695`, `67162a9`).
 - **Share of code:** all A10 GDScript and helper scripts were written by AI (Claude Code and Claude chat); code I typed by hand in A10 is about 0 %. My part is the specification, the decisions, the playtests and the checks.
 - **Style guide:** GDScript follows the official Godot GDScript style guide, as the agent wrote it; not checked with a linter.
 

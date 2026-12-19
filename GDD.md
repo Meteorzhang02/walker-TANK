@@ -67,7 +67,7 @@ You drive YunqiZ through a ruined brick battlefield, hide behind cover that brea
 | Player | Burning, wreck | **implemented** | `scripts/tank.gd` (flames at ≤ 30 % health, wreck tint); seen in playtests |
 | Enemies | Medium "line tank" (darker tint) | **tested** | 12 A9 AI tests, `tests/test_ai_*.gd` |
 | Enemies | Light scout, heavy "Bulwark", boss "Iron Warden" | **proposed** | |
-| Environment | Mud ground, brick cover in three stages | **tested** | cover: see 7.2; brick materials: `tests/test_materials.gd` |
+| Environment | Mud ground, brick cover in three stages (2D sprites) | **tested** | cover: see 7.2 |
 | Environment | Rail tracks, river and bridge, factory walls, artillery markers | **proposed** | |
 | Effects | Cover hit burst (debris) | **tested** | `tests/test_cover_hit_burst_state.gd`, `tests/test_cover_hit_burst_config.gd` |
 | Effects | Muzzle flash, shell trail, explosion | **implemented** | `scripts/main.gd`, `scripts/tank.gd`; seen in playtests and the exported build |
@@ -172,7 +172,7 @@ Realistic, worn metal seen from a high oblique top-down view, flat overcast ligh
 | Feature | Status | Evidence |
 |---|---|---|
 | Palette, oblique view, 8-facing sprites | **implemented** | playtests, `design/` |
-| Brick surface materials (A5 shader) | **tested** | `tests/test_materials.gd` |
+| Brick surface materials (A5 shader) | **tested**, but **not in the game** | `tests/test_materials.gd`. They are on the 3D walls of `scenes/asset_room_3d.tscn`, a development scene; the 2D game draws cover with sprites, and the scene is not exported. Corrected 19 Dec after the film-1 fact check |
 | Hit flash (A5 shader) | **tested** | `tests/test_hit_flash.gd` |
 | Particles: cover hit burst, damage smoke (A6) | **tested** | the four `test_cover_hit_burst_*` / `test_damage_smoke_*` tests; CPU price in `tests/cost_particles.gd` |
 | Camera shake on impact | **implemented** | `scripts/main.gd` `shake()`; no test |

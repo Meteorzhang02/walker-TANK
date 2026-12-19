@@ -834,10 +834,27 @@ speed passed its test at any value; I kept 180 degrees per second because it fel
 in A4 ("losing costs time, not progress"), not a missing feature (`2824fd7`).
 
 **EI, Executive Integration: one round that runs through every layer, and what ships.**
-The exported build is the test of the semester: one round used the A2 slice and A4 design, the A5 hit-flash shader
-and brick materials, the A6 cover-hit burst and damage smoke, the A7 animation, the A9 state machine and the A10
-menus and save, and I checked each by eye in the release build (`d605695`, `EDITOR-VS-EXPORT.md`). Reading the
-pack listing, I decided what belongs to the game and what belongs to the coursework: the A3 asset room, the A5 hint
+The exported build is the test of the semester: one round used the A2 slice and A4 design, the A5 hit-flash shader,
+the A6 cover-hit burst and damage smoke, the A7 animation, the A9 state machine and the A10
+menus and save, and I checked each by eye in the release build (`d605695`, `EDITOR-VS-EXPORT.md`). (I first also listed the A5 brick materials here; they are only on 3D walls in a development scene, see the 19 Dec
+entry.) Reading the pack listing, I decided what belongs to the game and what belongs to the coursework: the A3 asset room, the A5 hint
 experiment, the A6 price and preview scenes and the gallery are development work, so they no longer ship
 (`67162a9`). The 21-run baseline from A5-A9 had to stay "0 of 21 differ" after every A10 change, and `GDD.md`
 labels the A4 design against what A2-A10 actually built (`7409e30`).
+
+### Films (A10)
+
+- 2026-12-18/19, film 1 (godot-walkthrough + walker), Claude Code in `brutalist.art`, auto mode as in A9, with
+  written limits instead of per-step approval: capture only from `git archive 8780c5d`, every Godot run with
+  `APPDATA` on a scratch `film-appdata` (so its scripted wins never touched my real save), no edits to my repo or
+  the toolkit, no commits. Before starting I closed other programs, plugged in, and checked for leftover ffmpeg.
+  3 h 20 min; 4:34, 3840x2160, every gate passed after fixes it made itself; no render killed.
+  SHA-256 a1f1764faa164e9ae49ae2e3e8bc2640f8756edd259c02c51d02d02d794b43e2. I watched and listened to the whole
+  film myself: no problems. (TO)
+- Its fact check caught a claim of mine: the A5 brick materials are only on the 3D walls of
+  `scenes/asset_room_3d.tscn`, not in the 2D game. On 17 Dec I recorded them as "shown" in the exported build, and
+  GDD.md listed them under the game's environment; what I had seen were the 2D brick cover sprites, and the scene
+  is not even exported. Corrected in GDD.md, EDITOR-VS-EXPORT.md, my EI paragraph, SOURCES and the film-2 prompt
+  before film 2. (PA)
+- Two toolkit components hardcode the instructor's name or handle (the standard outro and a composer default);
+  the agent made a neutral outro instead and suggested a name setting for the toolkit. I did not edit the toolkit.
