@@ -858,3 +858,12 @@ labels the A4 design against what A2-A10 actually built (`7409e30`).
   before film 2. (PA)
 - Two toolkit components hardcode the instructor's name or handle (the standard outro and a composer default);
   the agent made a neutral outro instead and suggested a name setting for the toolkit. I did not edit the toolkit.
+- 2026-12-19 morning, film 2 blocked: after Claude Code updated itself (v2.1.353), every request returned
+  "API Error: 403 Your role does not include access to this feature". I checked what I could on my side: closed
+  and reopened the terminal, turned auto mode off (still 403), switched the model from Opus 5.5 to Sonnet 5.5
+  (still 403), and logged in again. The login page said my Premium Seat - Northeastern University role does not
+  include Claude Code, and the other organization on my account, Northeastern University, said Claude Code access
+  has not been granted. Film 1 had worked the night before. So the block is the account's permission, not my
+  machine. I sent an access request from that page and emailed Professor Brown the same morning, before the
+  deadline, with screenshots and the state of the project (everything but film 2 done; film 2's prompt ready at
+  prompts/a10/film-2-gdd-prompt.md). Unresolved at the time of writing.
