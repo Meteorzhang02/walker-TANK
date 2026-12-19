@@ -63,7 +63,7 @@ Windows Desktop, Forward+ (no renderer switch). With the Godot 4.7.2 Windows x86
 "$GODOT" --headless --path . --export-release "Windows Desktop" build/walker-TANK.exe
 ```
 
-**State: export-ready on my machine only** (Windows 11, i7-12700H, RTX 3060 Laptop GPU); not run on a second machine. Without templates the same command fails and `--export-pack` still works; logs, the pack listing, SHA-256 and the editor-vs-export notes are in `evidence/a10/export/`. `build/` is not in Git.
+**State: export-ready on my machine only** (Windows 11, i7-12700H, RTX 3060 Laptop GPU); not run on a second machine. Without templates the same command fails and `--export-pack` still works; logs, the pack listing, SHA-256 and the editor-vs-export notes are in `evidence/a10/export/`. `build/` is not in Git. **Export package:** `walker-TANK-a10-windows.zip` (the .exe and .pck, 43.6 MB) · [https://drive.google.com/file/d/1inub60zXjSI09xP5b3FDxlZFWj1sUnqO/view?usp=sharing](https://drive.google.com/file/d/1inub60zXjSI09xP5b3FDxlZFWj1sUnqO/view?usp=sharing) · SHA-256 `8b36802c0fdbcfbdc428000c286193d689f09a727a841fd5130d6b891bf53869`; inside, `walker-TANK.exe` `4a9eaded…5668` and `walker-TANK.pck` `c72e2b02…ed19` (full hashes in `evidence/a10/export/07-build-sha256.txt`).
 
 ### Known limitations (A10)
 
@@ -80,8 +80,8 @@ Code: MIT ([LICENSE](LICENSE)). The teaching projects in `teach/` are MIT too (`
 
 ### Films (A10)
 
-- **godot-walkthrough** (gameplay): `[LINK]` · SHA-256 `[SHA]`
-- **godot-gdd** (the GDD, the pitch ledger, the export, the Verdict): `[LINK]` · SHA-256 `[SHA]`
+- **godot-walkthrough** (gameplay): [https://drive.google.com/file/d/1WclQCyBYfazZWkW41P3d-i6AYHxl3uJw/view?usp=sharing](https://drive.google.com/file/d/1WclQCyBYfazZWkW41P3d-i6AYHxl3uJw/view?usp=sharing) · `walker-tank-a10-walkthrough.mp4`, 4:34, 3840×2160 · SHA-256 `a1f1764faa164e9ae49ae2e3e8bc2640f8756edd259c02c51d02d02d794b43e2` · records in `youtube/walker-tank-a10-walkthrough/`
+- **godot-gdd** (the GDD, the pitch ledger, the export, the Verdict): **not made yet.** On 19 Dec my account lost access to Claude Code (403 on both Northeastern organizations), which the Brutalist workflow needs; I emailed Professor Brown that morning. The prompt is ready: `prompts/a10/film-2-gdd-prompt.md`. Details in FRICTIONAL.
 
 ## Assignment 9 — teaching an enemy-tank state machine
 

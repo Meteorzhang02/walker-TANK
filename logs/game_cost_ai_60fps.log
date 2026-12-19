@@ -3,11 +3,11 @@ Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
 cost_ai: machine OS Windows | CPU 12th Gen Intel(R) Core(TM) i7-12700H (20 logical cores) | Godot 4.7.2-stable (official)
 cost_ai: physics ticks per second 60, max_fps 0, 12 enemies, 60 warm-up + 3000 measured ticks per condition
 (a) a_empty: empty Node2D
-      measured 3000 ticks in 0.011 s of wall time; monitor non-zero on 0 ticks; Engine fps 1
+      measured 3000 ticks in 0.013 s of wall time; monitor non-zero on 0 ticks; Engine fps 1
 (b) b_worst: 12 enemies engaged, YunqiZ kept alive
       12 enemies, debug view off, YunqiZ at (700.0, 370.0)
       enemy distances to YunqiZ at start (px): 250, 250, 250, 250, 200, 250, 250, 250, 250, 250, 250, 250
-      measured 3000 ticks in 0.564 s of wall time; monitor non-zero on 0 ticks; Engine fps 1
+      measured 3000 ticks in 0.607 s of wall time; monitor non-zero on 0 ticks; Engine fps 1
 ENGAGED b tick 1: 12/12
 ENGAGED b tick 2: 12/12
 ENGAGED b tick 3: 12/12
@@ -3013,31 +3013,27 @@ ENGAGED b tick 3000: 12/12
 (c) c_target_null: the same 12, target = null
       12 enemies, debug view off, YunqiZ at (700.0, 370.0)
       enemy distances to YunqiZ at start (px): 250, 250, 250, 250, 200, 250, 250, 250, 250, 250, 250, 250
-      measured 3000 ticks in 0.220 s of wall time; monitor non-zero on 3000 ticks; Engine fps 6124
+      measured 3000 ticks in 0.229 s of wall time; monitor non-zero on 3000 ticks; Engine fps 6123
       engaged (CHASE or ATTACK): all 12 on 0 of 3000 ticks, min 0
       AI could run on 0 of 3000 measured ticks; mean enemies per state: PATROL 12.00, CHASE 0.00, ATTACK 0.00, TAKE_COVER 0.00; dead enemies 0; YunqiZ health 100, dead false
 (d) d_mixed: session-9 layout, YunqiZ at SPAWN, no keep-alive
       12 enemies, debug view off, YunqiZ at (150.0, 610.0)
       enemy distances to YunqiZ at start (px): 272, 280, 314, 1078, 940, 700, 947, 1030, 565, 561, 1088, 667
-      measured 3000 ticks in 1.048 s of wall time; monitor non-zero on 3000 ticks; Engine fps 5028
+      measured 3000 ticks in 1.344 s of wall time; monitor non-zero on 3000 ticks; Engine fps 4010
       engaged (CHASE or ATTACK): all 12 on 0 of 3000 ticks, min 3
-      AI could run on 2153 of 3000 measured ticks; mean enemies per state: PATROL 7.82, CHASE 0.20, ATTACK 3.98, TAKE_COVER 0.00; dead enemies 0; YunqiZ health 0, dead true
+      AI could run on 2160 of 3000 measured ticks; mean enemies per state: PATROL 7.81, CHASE 0.20, ATTACK 3.99, TAKE_COVER 0.00; dead enemies 0; YunqiZ health 100, dead false
 --- monitor, updates once per second, not used for the budget: Performance.TIME_PHYSICS_PROCESS, ms
 MONITOR a_empty mean 0.0000 sd 0.0000 max 0.0000 (n 3000, non-zero 0)  [monitor, updates once per second, not used for the budget]
 MONITOR b_worst mean 0.0000 sd 0.0000 max 0.0000 (n 3000, non-zero 0)  [monitor, updates once per second, not used for the budget]
-MONITOR c_target_null mean 87.0720 sd 0.0000 max 87.0720 (n 3000, non-zero 3000)  [monitor, updates once per second, not used for the budget]
-MONITOR d_mixed mean 64.8877 sd 29.3290 max 87.0720 (n 3000, non-zero 3000)  [monitor, updates once per second, not used for the budget]
+MONITOR c_target_null mean 248.6260 sd 0.0000 max 248.6260 (n 3000, non-zero 3000)  [monitor, updates once per second, not used for the budget]
+MONITOR d_mixed mean 106.8062 sd 92.0484 max 248.6260 (n 3000, non-zero 3000)  [monitor, updates once per second, not used for the budget]
 --- wall time between physics_frame signals, ms per tick (whole iteration, unpaced) — used for the budget
-WALL a_empty mean 0.0037 sd 0.0042 max 0.1680 (n 3000, 0.011 s)
-WALL b_worst mean 0.1880 sd 0.0926 max 1.1420 (n 3000, 0.564 s)
-WALL c_target_null mean 0.0732 sd 0.0133 max 0.3370 (n 3000, 0.220 s)
-WALL d_mixed mean 0.3494 sd 0.2297 max 1.9450 (n 3000, 1.048 s)
-WALL per enemy (b-a)/12 = 0.0154 ms   (worst case; brief §6 method: empty-scene baseline)
-WALL per enemy (b-c)/12 = 0.0096 ms   (worst case; the AI alone: same scene, target = null)
-WALL per enemy (d-a)/12 = 0.0288 ms, (d-c)/12 = 0.0230 ms   (mixed case, for comparison only)
+WALL a_empty mean 0.0043 sd 0.0204 max 1.0680 (n 3000, 0.013 s)
+WALL b_worst mean 0.2024 sd 0.1127 max 1.1980 (n 3000, 0.607 s)
+WALL c_target_null mean 0.0764 sd 0.0235 max 0.4130 (n 3000, 0.229 s)
+WALL d_mixed mean 0.4478 sd 0.3194 max 2.1830 (n 3000, 1.344 s)
+WALL per enemy (b-a)/12 = 0.0165 ms   (worst case; brief §6 method: empty-scene baseline)
+WALL per enemy (b-c)/12 = 0.0105 ms   (worst case; the AI alone: same scene, target = null)
+WALL per enemy (d-a)/12 = 0.0370 ms, (d-c)/12 = 0.0309 ms   (mixed case, for comparison only)
 worst case: fewer than 12 engaged on 0 of 3000 measured ticks (limit 150 = 5 %); min engaged 12
-budget 0.05 ms per enemy per tick (worst case, wall): PASS   ((b-a)/12 = 0.0154 ms)
-WARNING: 22 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 6 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
+budget 0.05 ms per enemy per tick (worst case, wall): PASS   ((b-a)/12 = 0.0165 ms)
