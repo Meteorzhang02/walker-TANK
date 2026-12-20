@@ -81,7 +81,7 @@ Code: MIT ([LICENSE](LICENSE)). The teaching projects in `teach/` are MIT too (`
 ### Films (A10)
 
 - **godot-walkthrough** (gameplay): [https://drive.google.com/file/d/1WclQCyBYfazZWkW41P3d-i6AYHxl3uJw/view?usp=sharing](https://drive.google.com/file/d/1WclQCyBYfazZWkW41P3d-i6AYHxl3uJw/view?usp=sharing) · `walker-tank-a10-walkthrough.mp4`, 4:34, 3840×2160 · SHA-256 `a1f1764faa164e9ae49ae2e3e8bc2640f8756edd259c02c51d02d02d794b43e2` · records in `youtube/walker-tank-a10-walkthrough/`
-- **godot-gdd** (the GDD, the pitch ledger, the export, the Verdict): **not made yet.** On 19 Dec my account lost access to Claude Code (403 on both Northeastern organizations), which the Brutalist workflow needs; I emailed Professor Brown that morning. The prompt is ready: `prompts/a10/film-2-gdd-prompt.md`. Details in FRICTIONAL.
+- **godot-gdd** (the GDD with status labels, the pitch ledger, the export evidence, the five capacities): [https://drive.google.com/file/d/16840xdjIxGBJtgbOWup0OOmmQaIKmgBA/view?usp=sharing](https://drive.google.com/file/d/16840xdjIxGBJtgbOWup0OOmmQaIKmgBA/view?usp=sharing) · `walker-tank-a10-gdd.mp4`, 8:18, 3840×2160 · SHA-256 `3c49fdf005d5ace60ed40da7d4a010c7f69dd6a9eb3af8b5f2e08d8afde023ca` · records in `youtube/walker-tank-a10-gdd/`
 
 ## Assignment 9 — teaching an enemy-tank state machine
 

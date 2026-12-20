@@ -1,0 +1,2537 @@
+{
+  "metadata": {
+    "slug": "walker-tank-a10-gdd",
+    "title": "walker-TANK: Why It Is Specified That Way",
+    "topic": "CSYE 7270 · A10 · FINAL PROJECT · THE GDD DEFENCE",
+    "skill": "godot-gdd",
+    "style_preset": "claude",
+    "builders": [
+      "godot-gdd (walker modifier)"
+    ],
+    "channel": "Yunqi Zhang",
+    "channel_title": "Yunqi Zhang",
+    "folderLabel": "Yunqi Zhang",
+    "greeting": "Hello",
+    "persona": "Yunqi Zhang (CSYE 7270 student)",
+    "presenter": "Yunqi Zhang",
+    "credit": "Yunqi Zhang",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "engine": "kokoro",
+    "clock": "narration",
+    "palette": "claude",
+    "register": "Teardown",
+    "fps": 30,
+    "aspect_ratio": "16:9",
+    "width": 3840,
+    "height": 2160,
+    "caption_policy": "none",
+    "captions": false,
+    "bookend_exempt": [
+      "outro"
+    ],
+    "bookend_exempt_reason": "The outro is the film's own spoken title card with my name and the revision (BOUT, Manim): ClaudeTitleOutro hardcodes another channel's handle, which the film prompt forbids (no instructor name, persona, channel or credit line).",
+    "audience": "CSYE 7270 reviewers; anyone who wants to know why walker-TANK is specified the way it is",
+    "source_doc": "walker-TANK GDD.md (at f4ac869; the game source shown is 8780c5d), PITCH-LEDGER.md, CHANGE-BRIEF.md (section 3, R1-R6), TEST-REPORT.md, PERFORMANCE.md, FRICTIONAL.md (A10), SOURCES.md (A10), README.md, evidence/a10/; film 1's captures of 8780c5d",
+    "game": {
+      "name": "walker-TANK",
+      "path": "D:/CSYE7270/assignment2/walker-TANK",
+      "revision": "8780c5d",
+      "engine": "Godot 4.7.2.stable.official.ed1daf0bf"
+    },
+    "playlist": "",
+    "chapter_number": 0,
+    "tags": [
+      "walker-TANK",
+      "Godot",
+      "CSYE 7270",
+      "GDD"
+    ],
+    "build": {
+      "at": "2026-12-19T21:45:57",
+      "cut": "master",
+      "filled": 28,
+      "of": 28,
+      "slates": [],
+      "skin_warnings": [
+        "BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro"
+      ]
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "opening · the ask",
+      "narration_text": "Hello. I'm Yoon-chee Jahng, a C S Y E seventy-two seventy student. This is film two of my final project, Walker Tank: a single-player, top-down tank battle game for Windows, in Godot four point seven point two. The player's tank is Yoon-chee Zee. The prompt on screen is an illustrative reconstruction. My real prompts are in the repository, under prompts.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 23.1,
+      "display_text": "Hello. I'm Yunqi Zhang, a CSYE 7270 student. This is film two of my final project, walker-TANK: a single-player, top-down tank battle game for Windows, in Godot 4.7.2. The player's tank is YunqiZ. The prompt on screen is an illustrative reconstruction. My real prompts are in the repository, under prompts/.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "lead_silence_s": 0.6,
+      "honesty": "illustrative reconstruction of the ask (labelled on screen); the real prompts are in prompts/a10",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Composer ask: the Claude UI card is the subject."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to convert my game design document about walker-TANK, a top-down tank game in Godot 4.7.2 where YunqiZ fights three enemy tanks behind brick cover that breaks, into a film that defends why the game is specified the way it is.",
+            "topic": "WALKER · CSYE 7270 A10",
+            "segment": "Why It Is Specified That Way",
+            "greeting": "Hello, Yunqi",
+            "runningText": "illustrative reconstruction · real prompts: prompts/a10/",
+            "folderLabel": "walker-TANK",
+            "modelLabel": "Claude Code",
+            "effortLabel": "",
+            "largeText": true,
+            "durationSeconds": 20.766666666666666
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 20.766666666666666,
+      "tts_duration_s": 19.691,
+      "audio_pad": {
+        "lead_s": 0.6,
+        "tail_s": 0.476,
+        "frames": 623,
+        "raw": "mp3/raw/beat-B00.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 20.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B00.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "opening · what was built, what is proposed",
+      "narration_text": "Film one showed what Walker Tank does. This film defends why it is specified that way, at revision eight seven eight zero c five d. One level is built. Most of my assignment four design is still proposed, and my design document says which is which.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 17.7,
+      "display_text": "Film one showed what walker-TANK does. This film defends why it is specified that way, at revision 8780c5d. One level is built. Most of my Assignment 4 design is still proposed, and my design document says which is which.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer summary: the correction is the motion."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "This film shows:\nwhat the game does",
+            "triggerWords": "what the game does",
+            "replacementWords": "why it is specified that way",
+            "banner": "walker-TANK · GDD.md · revision 8780c5d",
+            "fontSize": 70,
+            "charMs": 30,
+            "hesitateBetween": 6,
+            "hesitateWithin": 1,
+            "mistakeRate": 1,
+            "jitter": 20,
+            "seed": "walker-tank-a10-gdd",
+            "durationSeconds": 15.1
+          }
+        }
+      },
+      "motion_claim": "The writer types film 1's subject and corrects it to film 2's (film prompt beat 1).",
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 15.1,
+      "tts_duration_s": 14.379,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.471,
+        "frames": 453,
+        "raw": "mp3/raw/beat-B01.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B01.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "BODY",
+      "narration_text": "My design document gives every feature one of four labels. Tested: it's in the game, and an automated test checks it, with the test file named. Implemented: it's in the game, and I saw it, but no test checks it. Proposed: designed in assignment four, not built. And human decision pending. The count is thirty-six tested, twenty-two implemented, twenty-seven proposed, and zero pending. None is pending, because every open question was decided and recorded, and the things I chose not to fix are listed as known limitations.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 33.5,
+      "display_text": "My design document gives every feature one of four labels. Tested: it's in the game, and an automated test checks it, with the test file named. Implemented: it's in the game, and I saw it, but no test checks it. Proposed: designed in Assignment 4, not built. And human decision pending. The count is 36 tested, 22 implemented, 27 proposed, and 0 pending. None is pending, because every open question was decided and recorded, and the things I chose not to fix are listed as Known limitations.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "comparison",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "The four labels with their colours and counts; why 0 pending.",
+        "evidence_media": "media/B02.mp4",
+        "board": {
+          "intent": "The four labels with their colours and counts; why 0 pending.",
+          "kind": "labels",
+          "title": "The four labels in GDD.md",
+          "section": "GDD.md · the label table (lines 9–14)",
+          "note": "Summary, GDD.md line 18 · 0 pending: open questions decided and recorded (pitch ledger, brief R2–R5); what I chose not to fix is under Known limitations",
+          "source": "RENDERED FILE · GDD.md (status at a10), repository root"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Label | Meaning |\n|---|---|\n| **tested** | in the game, and an automated test checks it (the test file is named) |\n| **implemented** | in the game and seen by me in a window, but no automated test checks it |\n| **proposed** | designed in A4, not built |\n| **human decision pending** | built or not, but waiting on a decision of mine |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 9,
+        "end_line": 14
+      },
+      "cues": [
+        [
+          "Tested",
+          0
+        ],
+        [
+          "Implemented",
+          1
+        ],
+        [
+          "Proposed",
+          2
+        ],
+        [
+          "pending",
+          3
+        ],
+        [
+          "count",
+          4
+        ],
+        [
+          "None",
+          5
+        ]
+      ],
+      "beat_title": "gdd · the four labels",
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 30.166666666666668,
+      "tts_duration_s": 29.455,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.461,
+        "frames": 905,
+        "raw": "mp3/raw/beat-B02.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 30.166666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B02.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          3.41,
+          0
+        ],
+        [
+          7.75,
+          1
+        ],
+        [
+          11.13,
+          2
+        ],
+        [
+          15.41,
+          3
+        ],
+        [
+          16.45,
+          4
+        ],
+        [
+          22.03,
+          5
+        ]
+      ]
+    },
+    {
+      "beat_id": "B03",
+      "act": "BODY",
+      "narration_text": "First, tested. A pillar of my design is that cover is not permanent. A wall breaks after four hits, and then it stops blocking. The test that checks it is the R two wall test, which breaks walls with four shells. Here it is in play, in film one's capture.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 19.2,
+      "display_text": "First, tested. A pillar of my design is that cover is not permanent. A wall breaks after four hits, and then it stops blocking. The test that checks it is the R2 wall test (test_ai_r2_wall.gd), which breaks walls with four shells. Here it is in play, in film one's capture.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the cover-break row beside film 1's capture of a wall breaking at hit 4.",
+        "evidence_media": "media/B03.mp4",
+        "board": {
+          "intent": "Excerpt of the cover-break row beside film 1's capture of a wall breaking at hit 4.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "Tested: cover breaks after 4 hits",
+          "section": "GDD.md · 7.2 Mechanics (line 131) · pillar 2, line 41",
+          "evidence": [
+            "tests/test_ai_r2_wall.gd",
+            "tests/test_ai_r6_wall_loss.gd"
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 394,
+              "end": 514,
+              "label": "hits 1–4 on one wall; rubble at hit 4"
+            }
+          ],
+          "source": "GDD.md line 131 · test files at 8780c5d: tests/test_ai_r2_wall.gd, tests/test_ai_r6_wall_loss.gd"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Cover breaks after 4 hits | Broken cover stops blocking | **tested** | `tests/test_ai_r2_wall.gd`, `tests/test_ai_r6_wall_loss.gd` (walls broken with 4 shells) |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "gdd_excerpt": {
+        "start_line": 131,
+        "end_line": 131
+      },
+      "beat_title": "gdd · tested: cover breaks after 4 hits",
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 14.733333333333333,
+      "tts_duration_s": 14.016,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.467,
+        "frames": 442,
+        "raw": "mp3/raw/beat-B03.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 14.733333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B03.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B03.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "BODY",
+      "narration_text": "Pause freezes the enemies. The pause test holds the game paused for three hundred ticks. Every enemy's state and position stays the same, no shell spawns, and the lose-sight timer doesn't run. In this capture, Yoon-chee Zee is destroyed, and I pause at once. The field stays frozen until I resume.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 19.6,
+      "display_text": "Pause freezes the enemies. The pause test (test_pause.gd) holds the game paused for 300 ticks. Every enemy's state and position stays the same, no shell spawns, and the lose-sight timer (LOSE_TIME) doesn't run. In this capture, YunqiZ is destroyed, and I pause at once. The field stays frozen until I resume.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the pause row beside the capture: destroyed, Esc, PAUSED, frozen field.",
+        "evidence_media": "media/B04.mp4",
+        "board": {
+          "intent": "Excerpt of the pause row beside the capture: destroyed, Esc, PAUSED, frozen field.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "Tested: pause freezes the enemies",
+          "section": "GDD.md · 3 Game flow (line 53)",
+          "evidence": [
+            "tests/test_pause.gd · 33 checks at 30, 60, 144 fps"
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 1440,
+              "end": 1669,
+              "label": "destroyed, then Esc: PAUSED, until Resume"
+            }
+          ],
+          "source": "GDD.md line 53 · TEST-REPORT.md section 3 (test_pause.gd, 33 each at 30/60/144)"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Pause (Esc / P), game and music stop | BUILT | **tested** | `tests/test_pause.gd` (enemies frozen for 300 paused ticks, LOSE_TIME does not run) |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "gdd_excerpt": {
+        "start_line": 53,
+        "end_line": 53
+      },
+      "beat_title": "gdd · tested: pause freezes the enemies",
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 17.0,
+      "tts_duration_s": 16.277,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.473,
+        "frames": 510,
+        "raw": "mp3/raw/beat-B04.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 17.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B04.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B04.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "BODY",
+      "narration_text": "The best time is saved between runs. The save store test runs fifty-seven checks: a round trip, a missing file, corrupt files, a newer version, and a folder it can't write. In this capture, a new process with the same save folder still shows the best time from the round before.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 19.6,
+      "display_text": "The best time is saved between runs. The save store test (test_save_store.gd) runs 57 checks: a round trip, a missing file, corrupt files, a newer version, and a folder it can't write. In this capture, a new process with the same save folder still shows the best time from the round before.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the best-time row beside the relaunch capture: Best: 50.35 s after a new process.",
+        "evidence_media": "media/B05.mp4",
+        "board": {
+          "intent": "Excerpt of the best-time row beside the relaunch capture: Best: 50.35 s after a new process.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "Tested: the best time is saved",
+          "section": "GDD.md · 7.1 Goals (line 113)",
+          "evidence": [
+            "tests/test_save_store.gd · 57 checks",
+            "tests/test_save_isolation.gd · 5 checks"
+          ],
+          "segments": [
+            {
+              "take": "relaunch",
+              "start": 0,
+              "end": 200,
+              "label": "new process, same save folder: Best: 50.35 s"
+            }
+          ],
+          "source": "GDD.md line 113 · TEST-REPORT.md section 3 · film 1 relaunch take (film-appdata, never my real save)"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Beat your best time (added in A10, saved between runs) | **tested** | `tests/test_save_store.gd` (57 checks: round trip, missing, corrupt, newer version, unwritable), `tests/test_save_isolation.gd`; best survived a relaunch in my playtest and in the exported build |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 113,
+        "end_line": 113
+      },
+      "beat_title": "gdd · tested: the best time is saved",
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 16.2,
+      "tts_duration_s": 15.467,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.483,
+        "frames": 486,
+        "raw": "mp3/raw/beat-B05.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 16.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B05.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "BODY",
+      "narration_text": "Keyboard aim, added in assignment ten. Q and E turn the turret at one hundred eighty degrees per second, and the last input wins. The keyboard aim test measures plus and minus one hundred eighty point zero zero zero degrees in one second, at thirty, sixty, and one hundred forty-four frames per second.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 20.4,
+      "display_text": "Keyboard aim, added in Assignment 10. Q and E turn the turret at 180 degrees per second, and the last input wins. The keyboard aim test (test_keyboard_aim.gd) measures +180.000 and −180.000 degrees in one second, at 30, 60, and 144 frames per second.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the keyboard-aim row beside the capture of E then Q turning the turret.",
+        "evidence_media": "media/B06.mp4",
+        "board": {
+          "intent": "Excerpt of the keyboard-aim row beside the capture of E then Q turning the turret.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "Tested: keyboard aim (Q / E)",
+          "section": "GDD.md · 5 Main characters (line 86)",
+          "evidence": [
+            "tests/test_keyboard_aim.gd · 11 checks at 30, 60, 144 fps"
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 340,
+              "end": 400,
+              "label": "E, then Q, turn the turret"
+            }
+          ],
+          "source": "GDD.md line 86 · TEST-REPORT.md section 3 (+180.000° / −180.000° in 1 s)"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Keyboard aim, Q / E at 180°/s, last input wins (added in A10) | **tested** | `tests/test_keyboard_aim.gd` (+180.000° / −180.000° in 1 s at 30, 60, 144 fps) |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "gdd_excerpt": {
+        "start_line": 86,
+        "end_line": 86
+      },
+      "beat_title": "gdd · tested: keyboard aim",
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 17.3,
+      "tts_duration_s": 16.576,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.474,
+        "frames": 519,
+        "raw": "mp3/raw/beat-B06.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 17.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B06.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B06.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "BODY",
+      "narration_text": "Now, implemented but not tested, said plainly. The point eight second reload. The cracked stage of the cover, after two hits, which you see here. The rule that two hits within point three seconds count once. And camera shake. They're in the code and in play, but no test reads them, so my document doesn't call them tested.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 22.3,
+      "display_text": "Now, implemented but not tested, said plainly. The 0.8 second reload. The cracked stage of the cover, after two hits, which you see here. The rule that two hits within 0.3 seconds count once. And camera shake. They're in the code and in play, but no test reads them, so my document doesn't call them tested.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "implemented",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the cracked-cover row; four implemented items with their code lines; the capture shows the crack at hit 2.",
+        "evidence_media": "media/B07.mp4",
+        "board": {
+          "intent": "Excerpt of the cracked-cover row; four implemented items with their code lines; the capture shows the crack at hit 2.",
+          "kind": "capture_cards",
+          "status": "implemented",
+          "title": "Implemented, not tested",
+          "section": "GDD.md · 7.2 Mechanics (line 132)",
+          "cards": [
+            [
+              "0.8 s reload",
+              "scripts/tank.gd line 29: reload_time := 0.8"
+            ],
+            [
+              "cracked cover stage, after 2 hits",
+              "scripts/cover.gd line 5: HITS_TO_CRACK := 2"
+            ],
+            [
+              "two hits within 0.3 s count once",
+              "scripts/tank.gd line 253: invuln_left = 0.3"
+            ],
+            [
+              "camera shake",
+              "scripts/main.gd line 287: func shake()"
+            ]
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 404,
+              "end": 470,
+              "label": "hit 2: the wall cracks"
+            }
+          ],
+          "source": "GDD.md lines 125, 132, 135, 178 · TEST-REPORT.md section 11 (not tested) · code at 8780c5d"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Cover cracks after 2 hits | Visual stage | **implemented** | `scripts/cover.gd` (`HITS_TO_CRACK := 2`); no test checks the cracked stage |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "gdd_excerpt": {
+        "start_line": 132,
+        "end_line": 132
+      },
+      "cues": [
+        [
+          "reload",
+          0
+        ],
+        [
+          "cracked",
+          1
+        ],
+        [
+          "rule",
+          2
+        ],
+        [
+          "camera",
+          3
+        ]
+      ],
+      "beat_title": "gdd · implemented, not tested",
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 16.933333333333334,
+      "tts_duration_s": 16.213,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.47,
+        "frames": 508,
+        "raw": "mp3/raw/beat-B07.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 16.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B07.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B07.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      },
+      "cue_times": [
+        [
+          3.77,
+          0
+        ],
+        [
+          4.59,
+          1
+        ],
+        [
+          7.69,
+          2
+        ],
+        [
+          10.43,
+          3
+        ]
+      ]
+    },
+    {
+      "beat_id": "B08",
+      "act": "BODY",
+      "narration_text": "Proposed means designed, and not built. The other four levels: Outskirts, Rail Yard, River Bridge, and Factory Ruins. The scout, the heavy Bulwark, and the boss, the Iron Warden. Pickups, lives, and stars, and the story of the river town, Grauwick. Most of my assignment four design is proposed. One level is built: Brick Quarter.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 21.2,
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "proposed",
+      "honesty": "proposed diagram (labelled), never presented as gameplay",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Proposed diagram (not gameplay): the five-level route with level 2 built; enemies, pickups, lives, stars and story proposed.",
+        "evidence_media": "media/B08.mp4",
+        "board": {
+          "intent": "Proposed diagram (not gameplay): the five-level route with level 2 built; enemies, pickups, lives, stars and story proposed.",
+          "kind": "proposed",
+          "title": "Proposed: designed in A4, not built",
+          "section": "GDD.md · 7.4 Levels and challenges (lines 149–153)",
+          "source": "PROPOSED DIAGRAM, drawn from GDD.md sections 4, 5, 6, 7.1, 7.3, 7.4, 7.5 · not gameplay"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| 2. Brick Quarter, 3 medium tanks | **tested** | `scenes/main.tscn`; every A9 and A10 game test runs it |\n| 1. Outskirts (tutorial) | **proposed** | |\n| 3. Rail Yard | **proposed** | |\n| 4. River Bridge | **proposed** | |\n| 5. Factory Ruins, Iron Warden in three phases with artillery | **proposed** | |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 149,
+        "end_line": 153
+      },
+      "cues": [
+        [
+          "levels",
+          0
+        ],
+        [
+          "scout",
+          1
+        ],
+        [
+          "Pickups",
+          2
+        ],
+        [
+          "Most",
+          3
+        ]
+      ],
+      "beat_title": "gdd · proposed",
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 17.966666666666665,
+      "tts_duration_s": 17.259,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.458,
+        "frames": 539,
+        "raw": "mp3/raw/beat-B08.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 17.966666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B08.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          2.97,
+          0
+        ],
+        [
+          6.59,
+          1
+        ],
+        [
+          9.37,
+          2
+        ],
+        [
+          12.79,
+          3
+        ]
+      ]
+    },
+    {
+      "beat_id": "B09",
+      "act": "BODY",
+      "narration_text": "Where the build differs from my assignment four design. Cover: in A4, the AI moved when its cover cracked. The built AI moves when its wall breaks. The E key: A4 used it for a pickup. Now E aims the turret, so a pickup would need another key. And the save: A4 planned unlocked levels and stars. The save holds the best time.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 24.2,
+      "display_text": "Where the build differs from my Assignment 4 design. Cover: in A4, the AI moved when its cover cracked. The built AI moves when its wall breaks. The E key: A4 used it for a pickup. Now E aims the turret, so a pickup would need another key. And the save: A4 planned unlocked levels and stars. The save holds the best time.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "comparison",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Three rows, A4 design → the build, with their GDD lines.",
+        "evidence_media": "media/B09.mp4",
+        "board": {
+          "intent": "Three rows, A4 design → the build, with their GDD lines.",
+          "kind": "diff",
+          "title": "Where the build differs from my A4 design",
+          "section": "GDD.md · 7.2 Mechanics (line 130)",
+          "rows": [
+            [
+              "Cover and the AI",
+              "moves when its cover cracks",
+              "moves when its wall breaks",
+              "GDD line 203"
+            ],
+            [
+              "The E key",
+              "use a pickup",
+              "turns the turret; a pickup key would need another binding",
+              "GDD line 130"
+            ],
+            [
+              "The save",
+              "unlocked levels and stars (ConfigFile)",
+              "the best round time, user://save.json",
+              "GDD line 205"
+            ]
+          ],
+          "source": "RENDERED FILE · GDD.md lines 130, 203, 205 (A4 text is design/gdd/walker-TANK_GDD.docx)"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| E (A4: use pickup) | Use pickup | **proposed**; E now turns the turret, so a pickup key would need another binding |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 130,
+        "end_line": 130
+      },
+      "cues": [
+        [
+          "Cover",
+          0
+        ],
+        [
+          "key",
+          1
+        ],
+        [
+          "save",
+          2
+        ]
+      ],
+      "beat_title": "gdd · where the build differs from A4",
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 18.2,
+      "tts_duration_s": 17.472,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.478,
+        "frames": 546,
+        "raw": "mp3/raw/beat-B09.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 18.2,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B09.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          3.03,
+          0
+        ],
+        [
+          8.07,
+          1
+        ],
+        [
+          12.93,
+          2
+        ]
+      ]
+    },
+    {
+      "beat_id": "B10",
+      "act": "BODY",
+      "narration_text": "Next, my pitch ledger: the five things my assignment eight pitch said would exist, what I predicted on December sixteenth, and what happened. One, title and win-lose screens: changed. There's no lose screen, because Yoon-chee Zee respawns, which is a design decision. Two, one level: delivered. Three, the Windows export: changed. It runs on my machine only. There was no second machine. Four, a one-command test runner: delivered, and proved in a fresh clone. Five, a log of the editor versus the export: delivered.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 32.3,
+      "display_text": "Next, my pitch ledger: the five things my Assignment 8 pitch said would exist, what I predicted on December 16, and what happened. One, title and win/lose screens: changed. There's no lose screen, because YunqiZ respawns, which is a design decision. Two, one level: delivered. Three, the Windows export: changed. It runs on my machine only. There was no second machine. Four, a one-command test runner: delivered, and proved in a fresh clone. Five, a log of the editor versus the export: delivered.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "comparison",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "PITCH-LEDGER.md rendered: five rows, prediction and outcome.",
+        "evidence_media": "media/B10.mp4",
+        "board": {
+          "intent": "PITCH-LEDGER.md rendered: five rows, prediction and outcome.",
+          "kind": "ledger",
+          "title": "The pitch ledger: A8 promises against the build",
+          "rows": [
+            [
+              "1",
+              "Title screen and win/lose screens",
+              "change",
+              "changed",
+              "no lose screen: YunqiZ respawns (a design decision)"
+            ],
+            [
+              "2",
+              "One level playable from start to end",
+              "deliver",
+              "delivered",
+              "scenes/main.tscn, 3 enemy tanks"
+            ],
+            [
+              "3",
+              "Windows desktop export, run on a second machine",
+              "change",
+              "changed",
+              "my machine only; no second machine"
+            ],
+            [
+              "4",
+              "One-command test runner, TEST-REPORT a stranger can rerun",
+              "deliver",
+              "delivered",
+              "OVERALL: CLEAN in a fresh clone, 18 Dec"
+            ],
+            [
+              "5",
+              "A log of what changed between editor and export",
+              "change or drop",
+              "delivered",
+              "export/EDITOR-VS-EXPORT.md"
+            ]
+          ],
+          "source": "RENDERED FILE · PITCH-LEDGER.md (predictions: CHANGE-BRIEF.md section 5, written 16 Dec)"
+        },
+        "remotion": {
+          "props": {}
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "cues": [
+        [
+          "One",
+          0
+        ],
+        [
+          "Two",
+          1
+        ],
+        [
+          "Three",
+          2
+        ],
+        [
+          "Four",
+          3
+        ],
+        [
+          "Five",
+          4
+        ]
+      ],
+      "beat_title": "pitch ledger · five A8 promises",
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 29.0,
+      "tts_duration_s": 28.282,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.468,
+        "frames": 870,
+        "raw": "mp3/raw/beat-B10.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 29.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B10.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          7.37,
+          0
+        ],
+        [
+          14.65,
+          1
+        ],
+        [
+          16.01,
+          2
+        ],
+        [
+          21.09,
+          3
+        ],
+        [
+          25.09,
+          4
+        ]
+      ]
+    },
+    {
+      "beat_id": "B11",
+      "act": "BODY",
+      "narration_text": "The technique from assignment nine now runs inside the finished game: a finite state machine with four states, patrol, chase, attack, and take cover, deciding on a point one second clock. F three shows it. This tank notices Yoon-chee Zee and chases, attacks, loses sight and patrols, and when it's hurt, takes cover.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 20.4,
+      "display_text": "The technique from Assignment 9 now runs inside the finished game: a finite state machine with four states, PATROL, CHASE, ATTACK, and TAKE_COVER, deciding on a 0.1 second clock. F3 shows it. This tank notices YunqiZ and chases, attacks, loses sight and patrols, and when it's hurt, takes cover.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Excerpt of the Enemy AI row beside the F3 debug capture: PATROL → CHASE → ATTACK, PATROL, TAKE_COVER.",
+        "evidence_media": "media/B11.mp4",
+        "board": {
+          "intent": "Excerpt of the Enemy AI row beside the F3 debug capture: PATROL → CHASE → ATTACK, PATROL, TAKE_COVER.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "The A9 state machine, inside the finished game",
+          "section": "GDD.md · 10 Technical description (line 203)",
+          "evidence": [
+            "12 A9 AI tests: tests/test_ai_r1_notice.gd … test_ai_r11_unstick.gd",
+            "scripts/ai/enemy_fsm.gd: DECISION_TICK := 0.1, LOSE_TIME := 2.0"
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 800,
+              "end": 1200,
+              "label": "F3 debug view: CHASE 0:01, ATTACK 0:02, PATROL 0:04, TAKE_COVER 0:10"
+            }
+          ],
+          "source": "GDD.md line 203 · CHANGE-BRIEF.md section 1 · film 1 round take, frames 800–1200"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Enemy AI | A4 planned \"patrol → seek cover → fire with line of sight → reposition when cover cracks\". Built in A9 as a four-state machine, PATROL / CHASE / ATTACK / TAKE_COVER, with a 0.1 s decision clock and hysteresis; it takes cover at ≤ 40 % health and moves when its wall **breaks** (not when it cracks) | **tested** | `tests/test_ai_r1_notice.gd` … `test_ai_r11_unstick.gd`, `test_ai_f2_hysteresis.gd`, `test_ai_debug.gd`, `test_ai_pin.gd`; CPU budget `tests/cost_ai.gd` |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "gdd_excerpt": {
+        "start_line": 203,
+        "end_line": 203
+      },
+      "beat_title": "technique · the A9 state machine in the game",
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 17.6,
+      "tts_duration_s": 16.875,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.475,
+        "frames": 528,
+        "raw": "mp3/raw/beat-B11.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 17.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B11.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B11.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "BODY",
+      "narration_text": "Around it now: the start menu, where the enemies don't think yet. Pause, which freezes the machine, so the lose-sight timer doesn't run while paused. And the respawn fixes. After Resume, Yoon-chee Zee comes back after two seconds of game time, not during the pause.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 17.3,
+      "display_text": "Around it now: the start menu, where the enemies don't think yet. Pause, which freezes the machine, so the lose-sight timer (LOSE_TIME) doesn't run while paused. And the respawn fixes. After Resume, YunqiZ comes back after two seconds of game time, not during the pause.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board with an exact GDD excerpt, beside a window of film 1's real capture of revision 8780c5d (scripted input — not a playtest), labelled as in film 1; frames in order, never retimed; the last frame is held and labelled HELD LAST FRAME while the narration continues; two windows of one take, cut, labelled 'take continues'",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "Two windows of the same take: Enter on the start menu; Resume, then the respawn.",
+        "evidence_media": "media/B12.mp4",
+        "board": {
+          "intent": "Two windows of the same take: Enter on the start menu; Resume, then the respawn.",
+          "kind": "capture",
+          "status": "tested",
+          "title": "The machine meets the menus, pause and respawn",
+          "section": "CHANGE-BRIEF.md section 1 · what \"finished\" means",
+          "evidence": [
+            "tests/test_menu.gd · tests/test_pause.gd",
+            "tests/test_respawn_rules.gd · test_respawn_message.gd"
+          ],
+          "segments": [
+            {
+              "take": "round",
+              "start": 200,
+              "end": 262,
+              "label": "start menu: Enter starts the round"
+            },
+            {
+              "take": "round",
+              "start": 1660,
+              "end": 1762,
+              "label": "Resume; YunqiZ respawns 1.6 s later"
+            }
+          ],
+          "source": "CHANGE-BRIEF.md section 1, R2, R3 · TEST-REPORT.md section 3 · film 1 round take"
+        },
+        "remotion": {
+          "props": {}
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": true,
+      "beat_title": "technique · menus, pause and respawn around it",
+      "audio_file": "mp3/beat-B12.mp3",
+      "actual_duration_s": 14.966666666666667,
+      "tts_duration_s": 14.251,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.466,
+        "frames": 449,
+        "raw": "mp3/raw/beat-B12.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 14.966666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B12.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "game_audio": {
+        "stem": "mp3/game/B12.wav",
+        "gain": 0.22,
+        "method": "ffmpeg amix (normalize=0) of the padded TTS and the take's own audio for the same frames"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "BODY",
+      "narration_text": "The respawn audit measured before and after. Before, Yoon-chee Zee respawned on paused tick one hundred eighteen to one hundred twenty. After, never under pause, and back after exactly two point zero seconds of game time. The message over Victory showed on three hundred of three hundred ticks. After, on zero. Each regression test failed before its fix. Spawn camping and the sprite overlap were measured, and, by my decision, not fixed.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 27.7,
+      "display_text": "The respawn audit measured before and after. Before, YunqiZ respawned on paused tick 118 to 120. After, never under pause, and back after exactly 2.0 seconds of game time. The message over VICTORY showed on 300 of 300 ticks. After, on zero. Each regression test failed before its fix. Spawn camping and the sprite overlap were measured, and, by my decision, not fixed.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "comparison",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "TEST-REPORT section 5 rendered: before → after; failed first; two measured, not fixed.",
+        "evidence_media": "media/B13.mp4",
+        "board": {
+          "intent": "TEST-REPORT section 5 rendered: before → after; failed first; two measured, not fixed.",
+          "kind": "audit",
+          "title": "The respawn audit: before and after",
+          "section": "GDD.md · Known limitations (line 213)",
+          "rows": [
+            [
+              "Respawn while paused",
+              "on paused tick 118–120",
+              "never in 300 paused ticks; 2.000 s of game time"
+            ],
+            [
+              "Message over VICTORY",
+              "300 of 300 ticks",
+              "0 of 300"
+            ],
+            [
+              "Failed before its fix",
+              "test_respawn_rules: 5 FAIL · test_respawn_message: 2 FAIL",
+              "28/28 and 14/14 at 30/60/144"
+            ],
+            [
+              "Spawn camping · sprite overlap",
+              "measured (4 of 5 seeds · 13–69 % of ticks)",
+              "NOT FIXED: my decision (brief R3)"
+            ]
+          ],
+          "source": "RENDERED FILE · TEST-REPORT.md sections 3 and 5 · before logs: evidence/a10/audit/before/"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "- **Sprite overlap:** enemy collision bodies never sink in by more than 1.1 px, but their 88.5 px sprites are drawn over each other on 13–69 % of ticks (A10 audit). Visual only; not fixed."
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 213,
+        "end_line": 213
+      },
+      "cues": [
+        [
+          "Before",
+          0
+        ],
+        [
+          "message",
+          1
+        ],
+        [
+          "Each",
+          2
+        ],
+        [
+          "Spawn",
+          3
+        ]
+      ],
+      "beat_title": "technique · the respawn audit",
+      "audio_file": "mp3/beat-B13.mp3",
+      "actual_duration_s": 22.433333333333334,
+      "tts_duration_s": 21.717,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.466,
+        "frames": 673,
+        "raw": "mp3/raw/beat-B13.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 22.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B13.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          1.39,
+          0
+        ],
+        [
+          11.13,
+          1
+        ],
+        [
+          14.99,
+          2
+        ],
+        [
+          17.75,
+          3
+        ]
+      ]
+    },
+    {
+      "beat_id": "B14",
+      "act": "BODY",
+      "narration_text": "The save rules came before any save code, in my change brief, section three. It saves the best round time, in user, save dot json. The load table: a missing file is a first run. A corrupt file: warn, and use defaults. A newer version: warn, and never write. A version one file with a bad field counts as corrupt. A valid file is loaded. The version is read first. The whole file is validated before anything changes. It writes a temp file, then renames it. And any failure warns, and the game keeps playing.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 36.5,
+      "display_text": "The save rules came before any save code, in my change brief, section 3. It saves the best round time, in user://save.json. The load table: a missing file is a first run. A corrupt file: warn, and use defaults. A newer version: warn, and never write. A version 1 file with a bad field counts as corrupt. A valid file is loaded. The version is read first. The whole file is validated before anything changes. It writes a temp file, then renames it. And any failure warns, and the game keeps playing.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "comparison",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "CHANGE-BRIEF section 3's load table rendered, rows lit as spoken; the write rules.",
+        "evidence_media": "media/B14.mp4",
+        "board": {
+          "intent": "CHANGE-BRIEF section 3's load table rendered, rows lit as spoken; the write rules.",
+          "kind": "loadtable",
+          "title": "The save rules, written before any save code",
+          "section": "GDD.md · 10 Technical description (line 205)",
+          "rows": [
+            [
+              "File missing",
+              "no warning; first run",
+              "defaults",
+              "yes"
+            ],
+            [
+              "Corrupt (not JSON, no integer version)",
+              "push_warning, game plays",
+              "defaults",
+              "yes, after save.corrupt.json"
+            ],
+            [
+              "version > 1 (newer)",
+              "push_warning",
+              "defaults",
+              "none"
+            ],
+            [
+              "version 1, a field wrong",
+              "treated as corrupt",
+              "defaults",
+              "as corrupt"
+            ],
+            [
+              "version 1, every field valid",
+              "loaded",
+              "from the file",
+              "yes"
+            ]
+          ],
+          "rules": [
+            "version read before any other field",
+            "whole file validated before any live state changes",
+            "write save.json.tmp, then rename over save.json",
+            "any failure: push_warning, keep playing"
+          ],
+          "source": "RENDERED FILE · CHANGE-BRIEF.md section 3 (lines 33–64), written 16 Dec before any save code"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Save data | A4 planned unlocked levels and stars in a ConfigFile. Built in A10: the best round time in `user://save.json` (version first, whole-file validation, temp file then rename, warn and keep playing) | **tested** | `tests/test_save_store.gd`, `tests/test_save_isolation.gd` |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 205,
+        "end_line": 205
+      },
+      "cues": [
+        [
+          "missing",
+          0
+        ],
+        [
+          "corrupt",
+          1
+        ],
+        [
+          "newer",
+          2
+        ],
+        [
+          "bad",
+          3
+        ],
+        [
+          "valid",
+          4
+        ],
+        [
+          "version",
+          5
+        ],
+        [
+          "whole",
+          6
+        ],
+        [
+          "temp",
+          7
+        ],
+        [
+          "failure",
+          8
+        ]
+      ],
+      "beat_title": "save rules · CHANGE-BRIEF section 3",
+      "audio_file": "mp3/beat-B14.mp3",
+      "actual_duration_s": 29.766666666666666,
+      "tts_duration_s": 29.05,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.467,
+        "frames": 893,
+        "raw": "mp3/raw/beat-B14.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 29.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B14.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          8.49,
+          0
+        ],
+        [
+          10.41,
+          1
+        ],
+        [
+          12.73,
+          2
+        ],
+        [
+          16.75,
+          3
+        ],
+        [
+          18.67,
+          4
+        ],
+        [
+          20.13,
+          5
+        ],
+        [
+          21.59,
+          6
+        ],
+        [
+          24.73,
+          7
+        ],
+        [
+          26.61,
+          8
+        ]
+      ]
+    },
+    {
+      "beat_id": "B15",
+      "act": "BODY",
+      "narration_text": "Tests must never touch my real save. The scratch wrapper, with scratch, moves the user folder. On Windows I verified it: these are the two paths. Then I ran the isolation test against my real folder, and the check script said: real save folder unchanged.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 17.3,
+      "display_text": "Tests must never touch my real save. The scratch wrapper, with-scratch.sh, moves the user folder. On Windows I verified it: these are the two paths. Then I ran the isolation test against my real folder, and the check script said: REAL SAVE FOLDER UNCHANGED.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "appdata-backstop.txt rendered (the two paths); the check-real-save result from TEST-REPORT.",
+        "evidence_media": "media/B15.mp4",
+        "board": {
+          "intent": "appdata-backstop.txt rendered (the two paths); the check-real-save result from TEST-REPORT.",
+          "kind": "isolation",
+          "title": "Test isolation: never my real save",
+          "section": "GDD.md · 10 Technical description (line 207)",
+          "source": "RENDERED FILES · evidence/a10/appdata-backstop.txt · TEST-REPORT.md section 4 · scripts/with-scratch.sh, scripts/check-real-save.sh"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Testing | headless tests at 30, 60, 144 fps through `scripts/run-a10-checks.sh` and `scripts/run-baseline.sh` | — | `TEST-REPORT.md` |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 207,
+        "end_line": 207
+      },
+      "cues": [
+        [
+          "wrapper",
+          0
+        ],
+        [
+          "paths",
+          1
+        ],
+        [
+          "isolation",
+          2
+        ]
+      ],
+      "beat_title": "save rules · test isolation",
+      "audio_file": "mp3/beat-B15.mp3",
+      "actual_duration_s": 15.0,
+      "tts_duration_s": 14.293,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.457,
+        "frames": 450,
+        "raw": "mp3/raw/beat-B15.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B15.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          2.91,
+          0
+        ],
+        [
+          7.41,
+          1
+        ],
+        [
+          8.87,
+          2
+        ]
+      ]
+    },
+    {
+      "beat_id": "B16",
+      "act": "BODY",
+      "narration_text": "The export, step one: without templates. Export pack exited zero. Export release exited one, naming the missing templates, as in my editor screenshot and the log. Reading the first pack listing, I found eight development scenes shipped. I excluded them: one hundred forty-seven files became one hundred twenty-one, with five scenes.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 19.6,
+      "display_text": "The export, step one: without templates. --export-pack exited 0. --export-release exited 1, naming the missing templates, as in my editor screenshot and the log. Reading the first pack listing, I found eight development scenes shipped. I excluded them: 147 files became 121, with five scenes.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "implemented",
+      "honesty": "my own screenshot (labelled with its date) and rendered log/listing text (labelled RENDERED FILE)",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "My editor screenshot (no templates) beside the logs' exit lines and the two pack listings.",
+        "evidence_media": "media/B16.mp4",
+        "board": {
+          "intent": "My editor screenshot (no templates) beside the logs' exit lines and the two pack listings.",
+          "kind": "export1",
+          "status": "implemented",
+          "title": "Export, step 1: without templates",
+          "section": "GDD.md · 10 Technical description (line 206)",
+          "source": "evidence/a10/export/01-preset-no-templates.png (my screenshot, 17 Dec) · 02-export-pack.log · 04-export-release-no-templates.log · 03a/03b pack listings"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Export | Windows Desktop preset; release build played on my machine only | **implemented** | `evidence/a10/export/` (pack listing, SHA-256, editor-vs-export log) |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 206,
+        "end_line": 206
+      },
+      "cues": [
+        [
+          "pack",
+          0
+        ],
+        [
+          "release",
+          1
+        ],
+        [
+          "listing",
+          2
+        ],
+        [
+          "excluded",
+          3
+        ]
+      ],
+      "beat_title": "export · without templates",
+      "audio_file": "mp3/beat-B16.mp3",
+      "actual_duration_s": 18.5,
+      "tts_duration_s": 17.792,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.458,
+        "frames": 555,
+        "raw": "mp3/raw/beat-B16.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 18.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B16.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          2.67,
+          0
+        ],
+        [
+          4.49,
+          1
+        ],
+        [
+          10.15,
+          2
+        ],
+        [
+          12.69,
+          3
+        ]
+      ]
+    },
+    {
+      "beat_id": "B17",
+      "act": "BODY",
+      "narration_text": "Step two: with the Windows templates. The release export exited zero, and these are the SHA-256 hashes of the dot E X E and the dot P C K. I played the build. There was no debug in the title, every layer worked, and it wrote a new best, forty-six point three two seconds, recorded in my editor versus export log. My claim: export-ready on my machine only.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 26.2,
+      "display_text": "Step two: with the Windows templates. The release export exited 0, and these are the SHA-256 hashes of the .exe and the .pck. I played the build. There was no (DEBUG) in the title, every layer worked, and it wrote a new best, 46.32 seconds, recorded in my editor-vs-export log. My claim: export-ready on my machine only.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "implemented",
+      "honesty": "rendered hash file (labelled RENDERED FILE) and my own screenshot (labelled with its date)",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "07-build-sha256.txt rendered; my screenshot of the exported build's menu (Best: 46.32 s); the claim.",
+        "evidence_media": "media/B17.mp4",
+        "board": {
+          "intent": "07-build-sha256.txt rendered; my screenshot of the exported build's menu (Best: 46.32 s); the claim.",
+          "kind": "export2",
+          "status": "implemented",
+          "title": "Export, step 2: with the Windows templates",
+          "source": "evidence/a10/export/06-export-release.log · 07-build-sha256.txt · 08-exported-menu-best.png (my screenshot, 17 Dec) · EDITOR-VS-EXPORT.md"
+        },
+        "remotion": {
+          "props": {}
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "cues": [
+        [
+          "hashes",
+          0
+        ],
+        [
+          "played",
+          1
+        ],
+        [
+          "claim",
+          2
+        ]
+      ],
+      "beat_title": "export · with the Windows templates",
+      "audio_file": "mp3/beat-B17.mp3",
+      "actual_duration_s": 21.233333333333334,
+      "tts_duration_s": 20.501,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.482,
+        "frames": 637,
+        "raw": "mp3/raw/beat-B17.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 21.233333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B17.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      },
+      "cue_times": [
+        [
+          5.77,
+          0
+        ],
+        [
+          9.49,
+          1
+        ],
+        [
+          17.93,
+          2
+        ]
+      ]
+    },
+    {
+      "beat_id": "B18",
+      "act": "BODY",
+      "narration_text": "The price, in one line. The AI costs zero point zero one six one to zero point zero one six five milliseconds per enemy per tick, against a budget of zero point zero five. An assignment nine control run on the same day showed that most of the change since assignment nine was the machine.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 21.2,
+      "display_text": "The price, in one line. The AI costs 0.0161 to 0.0165 milliseconds per enemy per tick, against a budget of 0.05. An Assignment 9 control run on the same day showed that most of the change since Assignment 9 was the machine.",
+      "lane": "media",
+      "proof_gate": "SHOW",
+      "kind": "board",
+      "design_status": "observed",
+      "honesty": "document board rendered from the real files' text (labelled), not a screenshot",
+      "shot": {
+        "type": "VIDEO",
+        "class": "SHOW",
+        "source": "own render (scripts/make_media.py)",
+        "visual_intent": "PERFORMANCE.md's AI table rendered: A9 9 Dec, A9 today, A10 today; budget 0.05 ms.",
+        "evidence_media": "media/B18.mp4",
+        "board": {
+          "intent": "PERFORMANCE.md's AI table rendered: A9 9 Dec, A9 today, A10 today; budget 0.05 ms.",
+          "kind": "price",
+          "title": "The price: AI cost per enemy per tick",
+          "section": "GDD.md · 10 Technical description (line 202)",
+          "rows": [
+            [
+              "A9 code, 9 Dec",
+              "0.0143, 0.0145, 0.0143"
+            ],
+            [
+              "A9 code, 17 Dec (control)",
+              "0.0156, 0.0156, 0.0155"
+            ],
+            [
+              "A10 code, 17 Dec",
+              "0.0161, 0.0165, 0.0165"
+            ]
+          ],
+          "source": "RENDERED FILE · PERFORMANCE.md (worst case, (b − a) / 12; 3 fresh-process runs each) · evidence/a10/perf/"
+        },
+        "remotion": {
+          "props": {
+            "excerpt": "| Platform target | Windows 11 PC, 60 FPS at 1920×1080 | **implemented** | the exported build ran on my machine; 60 FPS at 1920×1080 was not measured; CPU budgets in `PERFORMANCE.md` |"
+          }
+        }
+      },
+      "qc": {
+        "full_bleed": false,
+        "contrast_regions": [
+          {
+            "label": "board title",
+            "box": [
+              0.04,
+              0.02,
+              0.96,
+              0.12
+            ]
+          }
+        ],
+        "contrast_reason": "Document board on the cream stage: ink and white-on-dark labels, checked as regions. Captures and screenshots inside the board are evidence; their own colours are not film typography."
+      },
+      "game_audio_wanted": false,
+      "gdd_excerpt": {
+        "start_line": 202,
+        "end_line": 202
+      },
+      "beat_title": "export · the price",
+      "audio_file": "mp3/beat-B18.mp3",
+      "actual_duration_s": 18.066666666666666,
+      "tts_duration_s": 17.365,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.451,
+        "frames": 542,
+        "raw": "mp3/raw/beat-B18.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 18.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B18.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "verdict · PA, plausibility auditing",
+      "narration_text": "So, the verdict, in the five supervisory capacities, one moment each, with its commits on screen. Plausibility auditing. The pause test passed thirty-three of thirty-three, yet when I played, Yoon-chee Zee respawned while the game was paused.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 14.2,
+      "display_text": "So, the verdict, in the five Supervisory Capacities, one moment each, with its commits on screen. Plausibility auditing. The pause test passed 33 of 33, yet when I played, YunqiZ respawned while the game was paused.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict · the five Supervisory Capacities",
+            "artifactHeading": "PA · Plausibility Auditing",
+            "artifactLines": [
+              "test_pause.gd passed 33/33 (bf5d186)",
+              "I played: YunqiZ respawned while paused (f771145)",
+              "the audit measured it; the fix and its test followed (4d57de2)"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 13.333333333333334
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B19.mp3",
+      "actual_duration_s": 13.333333333333334,
+      "tts_duration_s": 12.629,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.454,
+        "frames": 400,
+        "raw": "mp3/raw/beat-B19.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 13.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B19.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B20",
+      "act": "verdict · PF, problem formulation",
+      "narration_text": "Problem formulation. I wrote the save rules and the load table before any save code. And I added one test to run one's plan: a version two file with a bad field must come back as newer, untouched. That's the only case that proves the version is read first.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 18.8,
+      "display_text": "Problem formulation. I wrote the save rules and the load table before any save code. And I added one test to run 1's plan: a version 2 file with a bad field must come back as NEWER, untouched. That's the only case that proves the version is read first.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict · the five Supervisory Capacities",
+            "artifactHeading": "PF · Problem Formulation",
+            "artifactLines": [
+              "save rules and the load table, before any save code (3b4833b)",
+              "added to run 1's plan: version 2 with a bad field → NEWER, byte-identical (1d29490)"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 15.433333333333334
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B20.mp3",
+      "actual_duration_s": 15.433333333333334,
+      "tts_duration_s": 14.72,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.463,
+        "frames": 463,
+        "raw": "mp3/raw/beat-B20.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B20.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B21",
+      "act": "verdict · TO, tool orchestration",
+      "narration_text": "Tool orchestration. Persistence, then menus, keyboard, respawn, and export. Headless runs, with one batch command, the scratch wrapper, and stop conditions. A stop condition caught my own design: turret aim on the arrow keys, which already move the tank.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 15.0,
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict · the five Supervisory Capacities",
+            "artifactHeading": "TO · Tool Orchestration",
+            "artifactLines": [
+              "persistence → menus → keyboard → respawn → export",
+              "headless runs: one batch command, the scratch wrapper, stop conditions (3ad7d7a)",
+              "the stop that caught my arrow-key design (8c4b097)"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 15.1
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B21.mp3",
+      "actual_duration_s": 15.1,
+      "tts_duration_s": 14.4,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.45,
+        "frames": 453,
+        "raw": "mp3/raw/beat-B21.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 15.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B21.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B22",
+      "act": "verdict · IJ, interpretive judgment",
+      "narration_text": "Interpretive judgment. Spawn camping is acceptable. One hundred eighty degrees per second is the right turret speed. And there's no lose screen. No check could decide these, so I did.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 11.5,
+      "display_text": "Interpretive judgment. Spawn camping is acceptable. 180 degrees per second is the right turret speed. And there's no lose screen. No check could decide these, so I did.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict · the five Supervisory Capacities",
+            "artifactHeading": "IJ · Interpretive Judgment",
+            "artifactLines": [
+              "spawn camping judged acceptable (4d57de2)",
+              "180°/s turret speed judged right (490370e)",
+              "no lose screen: endless respawn is the design (2824fd7)"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 11.066666666666666
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B22.mp3",
+      "actual_duration_s": 11.066666666666666,
+      "tts_duration_s": 10.347,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.47,
+        "frames": 332,
+        "raw": "mp3/raw/beat-B22.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 11.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B22.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B23",
+      "act": "verdict · EI, executive integration",
+      "narration_text": "Executive integration. One round in the release build ran through every layer the game uses: assignment two's sprites and sound, five's hit flash, six's particles, seven's animation, nine's AI, and ten's menus and save. Reading the pack listing, I decided which coursework scenes ship. The assignment three asset room and the assignment five brick materials live only in 3D development scenes, so they don't. To be plain: the brick materials are not in the 2D game. I first wrote that they were, and I corrected it after film one's fact check.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 35.0,
+      "display_text": "Executive integration. One round in the release build ran through every layer the game uses: Assignment 2's sprites and sound, 5's hit flash, 6's particles, 7's animation, 9's AI, and 10's menus and save. Reading the pack listing, I decided which coursework scenes ship. The Assignment 3 asset room and the Assignment 5 brick materials live only in 3D development scenes, so they don't. To be plain: the brick materials are not in the 2D game. I first wrote that they were, and I corrected it after film one's fact check.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict · the five Supervisory Capacities",
+            "artifactHeading": "EI · Executive Integration",
+            "artifactLines": [
+              "one release-build round: A2 sprites, sound · A5 hit flash · A6 particles · A7 animation · A9 AI · A10 menus, save (d605695)",
+              "from the pack listing I chose what ships: the A3 asset room and A5 brick materials (3D development scenes only) do not (67162a9)",
+              "the A5 brick materials are NOT in the 2D game: I first wrote they were; corrected after film 1's fact check"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 31.366666666666667
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B23.mp3",
+      "actual_duration_s": 31.366666666666667,
+      "tts_duration_s": 30.65,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.467,
+        "frames": 941,
+        "raw": "mp3/raw/beat-B23.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 31.366666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B23.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B24",
+      "act": "verdict · what the evidence does not show",
+      "narration_text": "And what this evidence does not show: that the game is fun, that the export runs on another machine, or that a screen reader can use it.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 10.4,
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "What the evidence does not show",
+            "artifactLines": [
+              "Not shown: that the game is fun",
+              "Not shown: that the export runs on another machine",
+              "Not shown: that a screen reader can use it"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 8.366666666666667
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B24.mp3",
+      "actual_duration_s": 8.366666666666667,
+      "tts_duration_s": 7.637,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.479,
+        "frames": 251,
+        "raw": "mp3/raw/beat-B24.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 8.366666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B24.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B25",
+      "act": "your turn",
+      "narration_text": "Your turn. Open G D D dot M D, and pick one row labelled implemented. Then write the test that would make it tested.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 9.2,
+      "display_text": "Your turn. Open GDD.md, and pick one row labelled implemented. Then write the test that would make it tested.",
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Your Turn composer: the Claude UI card is the subject."
+      },
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Open GDD.md in walker-TANK and pick one row labelled implemented (for example the 0.8 s reload or the 0.3 s double-hit rule). Write the headless test that would make it tested, and make it fail first on a broken copy.",
+            "topic": "YOUR TURN · A10",
+            "segment": "implemented → tested",
+            "greeting": "Your turn.",
+            "runningText": "",
+            "output": [
+              "Pick: one row labelled implemented in GDD.md",
+              "Write: the test that would make it tested"
+            ],
+            "folderLabel": "walker-TANK",
+            "modelLabel": "Claude Code",
+            "effortLabel": "",
+            "largeText": true,
+            "durationSeconds": 8.466666666666667
+          }
+        }
+      },
+      "audio_file": "mp3/beat-B25.mp3",
+      "actual_duration_s": 8.466666666666667,
+      "tts_duration_s": 7.765,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.451,
+        "frames": 254,
+        "raw": "mp3/raw/beat-B25.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 8.466666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B25.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "B26",
+      "act": "close · contributions",
+      "narration_text": "Who did what. The stage I reached is export. Claude Code wrote the code, the tests, and both films. Claude chat drafted the brief revisions, the prompts, and the documents. I made the decisions, played the game, and checked and accepted every result. The disclosure is in SOURCES. Thanks for watching.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 19.6,
+      "lane": "bookend",
+      "proof_gate": "SHOW",
+      "shot": {
+        "type": "REMOTION",
+        "source": "own",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Who did what",
+            "artifactHeading": "Contributions · stage reached: Export",
+            "artifactLines": [
+              "Claude Code: the code, the tests, both films",
+              "Claude chat: drafts of the brief revisions, prompts and documents",
+              "Me: the decisions, the playing, checking and accepting every result",
+              "Disclosure: SOURCES.md, A10 labor-separation disclosure"
+            ],
+            "brandLabel": "Yunqi Zhang",
+            "durationSeconds": 16.633333333333333
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Verdict artifact page: the Claude UI card is the subject."
+      },
+      "audio_file": "mp3/beat-B26.mp3",
+      "actual_duration_s": 16.633333333333333,
+      "tts_duration_s": 15.915,
+      "audio_pad": {
+        "lead_s": 0.25,
+        "tail_s": 0.469,
+        "frames": 499,
+        "raw": "mp3/raw/beat-B26.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 16.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media\\B26.mp4",
+        "filled_by": "media",
+        "at": "2026-12-19T21:45:57"
+      }
+    },
+    {
+      "beat_id": "BOUT",
+      "act": "outro",
+      "narration_text": "Walker Tank: Why It Is Specified That Way. Yoon-chee Jahng. Revision eight seven eight zero c five d.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "estimated_duration_s": 6.9,
+      "display_text": "walker-TANK: Why It Is Specified That Way. Yunqi Zhang. Revision 8780c5d.",
+      "lane": "manim",
+      "proof_gate": "SHOW",
+      "kind": "outro_voice",
+      "tail_silence_s": 1.0,
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Title card: title, name and revision on a cream stage."
+      },
+      "shot": {
+        "type": "GRAPHIC",
+        "source": "own",
+        "visual_intent": "Title, my name, the revision shown; spoken, no music.",
+        "manim": {
+          "class": "BOUT_Title"
+        },
+        "remotion": {
+          "props": {
+            "title": "walker-TANK: Why It Is Specified That Way",
+            "handle": "Yunqi Zhang",
+            "subline": ""
+          }
+        }
+      },
+      "role_note": "Own outro: ClaudeTitleOutro hardcodes another channel's handle, which the film prompt forbids. Spoken, never scored: title, my name, the revision; 1.0 s silent tail.",
+      "audio_file": "mp3/beat-BOUT.mp3",
+      "actual_duration_s": 7.5,
+      "tts_duration_s": 6.485,
+      "audio_pad": {
+        "lead_s": 0.0,
+        "tail_s": 1.015,
+        "frames": 225,
+        "raw": "mp3/raw/beat-BOUT.mp3",
+        "method": "ffmpeg adelay+apad+atrim (silence only)",
+        "tts_sha_src": "raw",
+        "min_frames": 0
+      },
+      "render_duration_s": 7.5,
+      "build": {
+        "status": "MANIM",
+        "src": "manim\\BOUT.mp4",
+        "filled_by": "manim",
+        "at": "2026-12-19T21:45:57"
+      }
+    }
+  ]
+}

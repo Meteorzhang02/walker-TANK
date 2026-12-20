@@ -46,7 +46,7 @@
 ### LABOR SEPARATION DISCLOSURE (A10)
 
 - **Stage reached:** Export. Game brief (`CHANGE-BRIEF.md`) → Build (runs 1–3b) → Playtest (seven times in a window) → Inspect (every diff, the isolation check against my real save, the pack listing) → Revise (runs 2b, 3, 3b came from playtests) → Export (release build played on my own machine; not on a second machine).
-- **AI did:** Claude Code wrote all of A10's GDScript, scenes and tests and `HANDOFF.md`. Claude chat drafted the brief and its revisions, every prompt, the helper scripts and the documents. Details under "What AI contributed".
+- **AI did:** Claude Code wrote all of A10's GDScript, scenes and tests and `HANDOFF.md`, and built both films with the Brutalist toolkit (capture, beat sheet, narration script, local Kokoro voice, render, QC). Claude chat drafted the brief and its revisions, every prompt, the helper scripts and the documents. Details under "What AI contributed".
 - **Human did:** the intent and every decision (what to save, export target, respawn instead of lives, Q / E, what not to fix, what ships); reviewing run 1's plan; the stop-condition setup for later runs; seven playtests; every gate before a commit; the export preset, exports and the pack review; the clean-clone rehearsal. Details under "What I personally did".
 - **Supervisory capacities exercised:** all five, PA, PF, TO, IJ and EI. Each with its moment and commits in `FRICTIONAL.md`, "The five Supervisory Capacities (A10)":
   - **PA:** with `test_pause.gd` 33/33, I paused right after YunqiZ died and he respawned under PAUSED (`f771145`); the audit measured it, the fix followed (`4d57de2`).

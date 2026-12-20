@@ -867,3 +867,16 @@ labels the A4 design against what A2-A10 actually built (`7409e30`).
   machine. I sent an access request from that page and emailed Professor Brown the same morning, before the
   deadline, with screenshots and the state of the project (everything but film 2 done; film 2's prompt ready at
   prompts/a10/film-2-gdd-prompt.md). Unresolved at the time of writing.
+- 2026-12-19 afternoon, access restored: the course announced that Northeastern had changed Claude Code access
+  during finals week. I requested it at claude.northeastern.edu/claude-code (Premium Seat workspace); it was
+  approved within minutes, and after logging in again Claude Code answered. I told Professor Brown by email
+  that no extension was needed. The earlier entry's "Unresolved" stands as written at the time.
+- 2026-12-19 evening, film 2 (godot-gdd + walker), same setup and limits as film 1 (auto mode, git archive of
+  8780c5d, scratch APPDATA, no edits to my repo or the toolkit). 1 h 27 min: it reused film 1's captures, so no
+  new Godot runs. 8:18, 3840x2160, every gate passed (frame QC first failed with 34 edge-bleed blockers, which it
+  fixed). SHA-256 3c49fdf005d5ace60ed40da7d4a010c7f69dd6a9eb3af8b5f2e08d8afde023ca. The four GDD labels have their own colours; the export is labelled implemented, not
+  tested, with my play of the build called a human check. Its fact check found that the release build's SHA file
+  says it was built from 67162a9, not 8780c5d (I exported on 17 Dec before the later document commits); it
+  confirmed no game file differs between the two and says so in the film. The toolkit's board component also
+  hardcodes the instructor's handle, so it drew its own boards. I watched and listened to the whole film: no
+  problems. Signed off both films' FACTCHECK.md. (TO, PA)

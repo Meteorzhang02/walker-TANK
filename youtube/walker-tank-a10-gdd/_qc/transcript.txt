@@ -1,0 +1,121 @@
+[    0.2] Hello, I'm Yunqi Zhang, a CSY-E7270 student.
+[    4.8] This is film 2 of my final project, Walker Tank, a single-player, top-down tank battle
+[    9.2] game for Windows in Godot 4.7.2.
+[   12.5] The player's tank is Yunqi-Z.
+[   14.4] The prompt on screen is an illustrative reconstruction.
+[   17.2] My real prompts are in the repository under prompts.
+[   21.2] Film 1 showed what Walker Tank does.
+[   23.3] This film defends why it is specified that way, at Revision 8-780-C5D.
+[   28.9] One level is built.
+[   30.2] Most of my assignment for design is still proposed and my design document says which
+[   34.2] is which.
+[   36.2] My design document gives every feature one of four labels.
+[   39.5] Tested it's in the game and an automated test checks it with the test file named.
+[   44.1] Implemented it's in the game and I saw it but no test checks it.
+[   47.5] Proposed.
+[   48.5] Designed and assignment for.
+[   49.5] Not built.
+[   50.6] And human decision pending.
+[   52.3] The count is 36 tested, 22 implemented, 27 proposed, and 0 pending.
+[   58.0] One is pending because every open question was decided and recorded and the things I
+[   62.1] chose not to fix are listed as known limitations.
+[   66.6] First tested, a pillar of my design is that cover is not permanent.
+[   69.7] The wall breaks after four hits and then it stops blocking.
+[   73.5] The test that checks it is the R2 wall test which breaks walls with four shells.
+[   77.7] Here it is in play in film one's capture.
+[   81.3] Pause freezes the enemies.
+[   82.5] The pause test holds the game paused for 300 ticks.
+[   85.8] Every enemy's state and position stays the same, no shell spawns, and the lose sight
+[   89.8] timer doesn't run.
+[   91.3] In this capture, Yun Chi Z is destroyed, and I pause at once.
+[   94.6] The field stays frozen until I resume.
+[   98.1] The best time is saved between runs.
+[  100.1] The save store test runs 57 checks, a round trip, a missing file, corrupt files, a newer
+[  105.3] version, and a folder it can't write.
+[  107.8] In this capture, a new process with the same save folder still shows the best time
+[  111.7] from the round before.
+[  114.5] keyboard aim added in assignment 10. Q&E turned the turret at 180 degrees per second
+[  119.5] and the last input wins. The keyboard aim test measures plus and minus 180.000 degrees
+[  125.9] in one second at 30, 60 and 144 frames per second.
+[  131.6] Now implemented but not tested said plainly. The 0.8 second reload, the cracked stage of
+[  136.6] the cover after two hits which you see here. The rule that two hits within 0.3 seconds
+[  140.9] count once and cameras shake. They're in the code and in play, but no test reads them,
+[  145.3] so my document doesn't call them tested.
+[  148.9] Proposed means designed and not built. The other four levels, outskirts, rail yard, river
+[  153.1] bridge and factory ruins. The scout, the heavy bulwark and the boss, the iron warden. Pick
+[  157.7] up slives and stars in the story of the river town, Grawick. Most of my assignment
+[  161.9] for design is proposed. One level is built, brick quarter.
+[  166.5] Where the build differs from my assignment for design.
+[  169.2] Cover in A4, the AI moved when its cover cracked.
+[  171.9] The built AI moves when its wall breaks.
+[  174.1] The E key, A4 used it for a pickup.
+[  176.2] Now he aims the turret so a pickup would need another key.
+[  178.9] And the save, a four planned unlocked levels and stars.
+[  181.8] The save holds the best time.
+[  183.9] Next, my pitch ledger.
+[  186.1] The five things my assignment eight pitch said would exist.
+[  188.8] What I predicted on December 16th and what happened.
+[  191.9] One title and win-lose screens changed.
+[  194.4] no loose screen because Yun-Chi Z responds which is a design decision.
+[  199.2] Two one level delivered, three the windows export changed.
+[  202.4] It runs on my machine only, there was no second machine.
+[  205.7] Four a one command test runner delivered and proved in a fresh clone.
+[  209.8] Five a log of the editor versus the export delivered.
+[  213.7] The technique from Assignment 9 now runs inside the finished game.
+[  216.7] A finite state machine with four states, patrol, chase, attack and take cover deciding
+[  221.4] on a 0.1 second clock, and F3 shows it. This tank notices Yun-chi Z in chases, attacks,
+[  227.3] loses sight in patrols, and when it's hurt, takes cover.
+[  231.5] Around it now, the start menu where the enemies don't think yet, pause which freezes the machine
+[  235.8] so the loose sight timer doesn't run while paused, and the respawn fixes. After resume,
+[  241.2] Yun-chi Z comes back after two seconds of game time, not during the pause.
+[  246.2] The respawn audit measured before and after, before Yoonchi Z respond on paused tick 118-120,
+[  252.8] after never under pause and back after exactly 2.0 seconds of game time.
+[  257.0] The message over victory showed on 300 of 300 ticks, after on zero, each regression test
+[  261.8] failed before its fix.
+[  263.7] Spawn camping and the sprite overlap were measured and by my decision not fixed.
+[  268.7] The save rules came before any save code in my change brief section 3.
+[  272.8] It saves the best round time in user save.json.
+[  276.0] load table a missing file is a first run a corrupt file warn and use defaults a
+[  281.0] newer version warn and never write a version one file with a bad field counts
+[  286.0] as corrupt a valid file is loaded the version is read first the whole file is
+[  290.6] validated before anything changes it writes a temp file then renames it and
+[  294.6] any failure warns and the game keeps playing tests must never touch my real
+[  299.8] save the scratch wrapper with scratch moves the user folder on Windows I
+[  304.2] verified it, these are the two paths. Then I ran the isolation test against my real folder and
+[  309.0] the check script said, real save folder unchanged. The export step one without templates, export
+[  315.8] pack exited zero, export release exited one naming the missing templates as in my editor
+[  320.7] screenshot in the log. Reading the first pack listing I found eight development scenes shipped,
+[  325.6] I excluded them. 147 files became 121 with five scenes. Step two with the windows templates,
+[  333.6] the release export exited zero and these are the sha-256 hashes of the dot exe and the dot pck
+[  340.9] i played the build there was no debug in the title every layer worked and it wrote a new best
+[  345.0] 46.32 seconds recorded in my editor versus export log my claim export ready on my machine only
+[  353.0] the price in one line the ai costs 0.0161 to 0.0165 milliseconds per enemy per tick
+[  361.2] against a budget of 0.05. An assignment 9 control run on the same day showed that most of the change
+[  368.1] since assignment 9 was the machine. So the verdict in the five supervisory capacities,
+[  373.6] one moment each with its commits on screen, plausibility auditing. The pause test passed
+[  378.6] 33 of 33, yet when I played, Yun-Chi Zi respond while the game was paused.
+[  384.4] Problem formulation. I wrote the save rules in the load table before any save code,
+[  389.2] and I added one test to run one's plan, a version 2 file with a bad field must come back as newer,
+[  394.8] untouched. That's the only case that proves the version is read first.
+[  399.8] Tool orchestration, persistence, then menus, keyboard, respawn, and export,
+[  404.2] headless runs with one batch command, the scratch wrapper, and stop conditions.
+[  408.7] A stop condition caught my own design, turret aim on the arrow keys which already moved the tank.
+[  413.7] Interpretive judgment, spawn camping is acceptable. 180 degrees per second is the right turret speed,
+[  421.1] and there's no loose screen. No check could decide these, so I did.
+[  424.7] Executive integration. One round in the release build ran through every layer the game uses.
+[  430.6] Assignment 2 sprites and sound. Fives hit flash, 6s particles, 7s animation, 9s AI,
+[  436.4] and 10s menus and save. Reading the pack listing, I decided which coursework scenes ship.
+[  441.8] The assignment 3 asset room and the assignment 5 brick materials live only in 3D development scenes, so they don't.
+[  448.8] To be plain, the brick materials are not in the 2D game. I first wrote that they were, and I corrected it after film 1's fact check.
+[  456.8] And what this evidence does not show, that the game is fun, that the export runs on another machine, or that a screen reader can use it.
+[  464.8] Your turn, open gdd.md and pick one row labeled implemented, then write the test that would
+[  472.2] make it tested.
+[  474.4] Who did what?
+[  475.4] The stage I reached is export.
+[  476.7] Claude Code wrote the code, the tests, and both films.
+[  480.0] Claude Chat drafted the brief revisions, the prompts, and the documents.
+[  483.4] I made the decisions, played the game, and checked and accepted every result.
+[  487.1] The disclosure is in sources.
+[  488.9] Thanks for watching.
+[  490.8] Walker Tank Wyatt is specified that way.
+[  493.2] Shun-Chi Zhong, revision 8-780C5D.

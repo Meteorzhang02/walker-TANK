@@ -1,0 +1,13 @@
+{"ev":"driver_start","frame":0,"method":"scripted-input","mode":"relaunch","phase":"boot","save_exists_at_start":true,"setup":"none","tick":0,"user_data_dir":"D:/CSYE7270/assignment2/film-appdata/Godot/app_userdata/walker-TANK"}
+{"ev":"scene","frame":0,"phase":"boot","scene":"res://scenes/menu.tscn","tick":1,"visit":1}
+{"ev":"phase_end","frame":0,"next":"menu1","phase":"boot","tick":1}
+{"ev":"phase_start","frame":0,"phase":"menu1","tick":1}
+{"best_label":"Best: 50.35 s","ev":"menu_shown","focus":"StartButton","frame":1,"phase":"menu1","tick":2}
+{"best_label":"Best: 50.35 s","ev":"assert_menu_best","expect":"Best: 50.35 s","frame":150,"ok":true,"phase":"menu1","tick":301}
+{"ev":"key_down","frame":150,"key":"Down","phase":"menu1","tick":301}
+{"ev":"key_tap","focus":"StartButton","frame":150,"key":"Down","phase":"menu1","tick":301}
+{"ev":"key_up","frame":152,"key":"Down","phase":"menu1","tick":305}
+{"ev":"DONE","frame":198,"msg":"pressing Quit","phase":"menu1","tick":397}
+{"ev":"key_down","frame":198,"key":"Enter","phase":"menu1","tick":397}
+{"ev":"key_tap","focus":"QuitButton","frame":198,"key":"Enter","phase":"menu1","tick":397}
+{"ev":"key_up","frame":200,"key":"Enter","phase":"menu1","tick":401}

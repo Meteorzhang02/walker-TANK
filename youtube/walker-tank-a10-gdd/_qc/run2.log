@@ -1,0 +1,29 @@
+[run] skip BOUT_Title — BOUT already filled
+[run] nothing to render — recompiling only
+[run] GATE L — beat-mix lint
+[beat-lint] clean — beat mix OK (beat_sheet.json)
+[run] GATE SHAPE — finance chart-shape enforcement
+[gate-shape] skip — not a finance reel (beat_sheet.json)
+[remotion] B00: filled already (skip)
+[remotion] B01: filled already (skip)
+[remotion] B19: filled already (skip)
+[remotion] B20: filled already (skip)
+[remotion] B21: filled already (skip)
+[remotion] B22: filled already (skip)
+[remotion] B23: filled already (skip)
+[remotion] B24: filled already (skip)
+[remotion] B25: filled already (skip)
+[remotion] B26: filled already (skip)
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut
+[art] motion histogram: video:17  remotion:10  graphic:1
+[art] SKIN LINT: BOUT: palette=claude but the outro is 'un-annotated' — OUTRO LAW wants ClaudeTitleOutro
+[art] build stamp → beat_sheet.json (28/28 filled)
+[art] QC contact sheet → D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a10-gdd\qc-sheet.png
+[art] wrote D:\CSYE7270\assignment2\walker-TANK\youtube\walker-tank-a10-gdd\walker-tank-a10-gdd-slate.mp4  (498.7s, audio: per-beat timeline (source audio preserved), drawtext: no — PIL overlays)
+[art] slots: 28/28 filled — B00:VIDEO B01:VIDEO B02:VIDEO B03:VIDEO B04:VIDEO B05:VIDEO B06:VIDEO B07:VIDEO B08:VIDEO B09:VIDEO B10:VIDEO B11:VIDEO B12:VIDEO B13:VIDEO B14:VIDEO B15:VIDEO B16:VIDEO B17:VIDEO B18:VIDEO B19:VIDEO B20:VIDEO B21:VIDEO B22:VIDEO B23:VIDEO B24:VIDEO B25:VIDEO B26:VIDEO BOUT:MANIM
+[run] GATE V — frame-level visual QC on the compiled reel
+[gate-v] frames=56 BLOCKER=34 MAJOR=0 → D:/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a10-gdd\_qc\REPORT.md
+[gate-v] FAILED — 34 blocking defect(s). Reel not clean; fix and re-render.
+[run] GATE V FAILED: visual defects in the compiled cut —
+[run] see /d/CSYE7270/assignment2/walker-TANK/youtube/walker-tank-a10-gdd/_qc/REPORT.md and _qc/contact_sheet.png.
+[run] Fix the scene source and re-run. (ART_STRICT=0 downgrades MAJOR to warnings.)

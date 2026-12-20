@@ -44,3 +44,7 @@ sheet's `display_text` holds the written form. Frame numbers are Movie Maker fra
 | 29 | BOUT | walker-TANK, Yunqi Zhang, revision 8780c5d | PASS | — |
 
 Not claimed anywhere: any number not in the sources above; fun; accessibility beyond keyboard play; performance.
+
+## Human sign-off
+
+I watched and listened to the whole final export from start to finish (2026-12-19). The narration is clear, the labels are readable, and every first-person claim matches what I did. No problems found. — Yunqi Zhang

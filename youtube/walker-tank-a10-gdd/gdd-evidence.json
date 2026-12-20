@@ -1,0 +1,366 @@
+{
+ "schema_version": 1,
+ "document": {
+  "path": "GDD.md (repository root)",
+  "sha256": "50a204c442675303bc07540567277f0b335fed5f0318d1c653535470c34b4bec",
+  "repo_head": "f4ac869",
+  "game_source_shown": "8780c5d",
+  "note": "GDD.md changed after 8780c5d only by the 19 Dec A5 correction (3f1175e); quoted at HEAD"
+ },
+ "sections": [
+  {
+   "heading": "1. Name of the game",
+   "beat_ids": [
+    "B00"
+   ],
+   "how": "name, genre, platform, engine, single player, the player tank YunqiZ"
+  },
+  {
+   "heading": "2. Concept and pillars",
+   "beat_ids": [
+    "B03"
+   ],
+   "how": "pillar 'cover is not permanent' (tested), shown with the wall breaking"
+  },
+  {
+   "heading": "3. Game flow",
+   "beat_ids": [
+    "B04",
+    "B05",
+    "B12"
+   ],
+   "how": "pause (tested), title screen best time (tested), start menu and respawn"
+  },
+  {
+   "heading": "4. Game elements and assets",
+   "beat_ids": [
+    "B08"
+   ],
+   "how": "proposed enemies, pickups, lives; the one built level"
+  },
+  {
+   "heading": "5. Main characters",
+   "beat_ids": [
+    "B06"
+   ],
+   "how": "YunqiZ's independent turret, keyboard aim Q / E at 180°/s (tested)"
+  },
+  {
+   "heading": "6. Story",
+   "beat_ids": [
+    "B08"
+   ],
+   "how": "the Grauwick story and five-stage route: proposed"
+  },
+  {
+   "heading": "7. Gameplay",
+   "beat_ids": [
+    "B03",
+    "B07",
+    "B08",
+    "B09"
+   ],
+   "how": "mechanics tested vs implemented, proposed levels and abilities, the E key change"
+  },
+  {
+   "heading": "8. Graphics and styling",
+   "beat_ids": [
+    "B07",
+    "B23"
+   ],
+   "how": "camera shake (implemented); the A5 brick materials are not in the 2D game"
+  },
+  {
+   "heading": "9. Music and sound effects",
+   "exclusion": "Not given its own beat: the film prompt fixes the beat list (beats 1-18) and its implemented-not-tested beat names four items, none of them sound. Film 1 showed the sound in play. The section's rows stay as GDD.md labels them (each sound once per event and the five SFX tested by test_sound_triggers.gd; music loop, music pause, death cut and M / N mute implemented; menu track and boss music proposed)."
+  },
+  {
+   "heading": "10. Technical description",
+   "beat_ids": [
+    "B11",
+    "B14",
+    "B15",
+    "B16",
+    "B17",
+    "B18"
+   ],
+   "how": "the AI, save data, testing, export, platform and price"
+  },
+  {
+   "heading": "Known limitations (decided, not pending)",
+   "beat_ids": [
+    "B02",
+    "B13"
+   ],
+   "how": "why 0 pending; spawn camping and sprite overlap measured and not fixed by my decision"
+  }
+ ],
+ "excerpts": [
+  {
+   "beat_id": "B02",
+   "start_line": 9,
+   "end_line": 14,
+   "text": "| Label | Meaning |\n|---|---|\n| **tested** | in the game, and an automated test checks it (the test file is named) |\n| **implemented** | in the game and seen by me in a window, but no automated test checks it |\n| **proposed** | designed in A4, not built |\n| **human decision pending** | built or not, but waiting on a decision of mine |"
+  },
+  {
+   "beat_id": "B03",
+   "start_line": 131,
+   "end_line": 131,
+   "text": "| Cover breaks after 4 hits | Broken cover stops blocking | **tested** | `tests/test_ai_r2_wall.gd`, `tests/test_ai_r6_wall_loss.gd` (walls broken with 4 shells) |"
+  },
+  {
+   "beat_id": "B04",
+   "start_line": 53,
+   "end_line": 53,
+   "text": "| Pause (Esc / P), game and music stop | BUILT | **tested** | `tests/test_pause.gd` (enemies frozen for 300 paused ticks, LOSE_TIME does not run) |"
+  },
+  {
+   "beat_id": "B05",
+   "start_line": 113,
+   "end_line": 113,
+   "text": "| Beat your best time (added in A10, saved between runs) | **tested** | `tests/test_save_store.gd` (57 checks: round trip, missing, corrupt, newer version, unwritable), `tests/test_save_isolation.gd`; best survived a relaunch in my playtest and in the exported build |"
+  },
+  {
+   "beat_id": "B06",
+   "start_line": 86,
+   "end_line": 86,
+   "text": "| Keyboard aim, Q / E at 180°/s, last input wins (added in A10) | **tested** | `tests/test_keyboard_aim.gd` (+180.000° / −180.000° in 1 s at 30, 60, 144 fps) |"
+  },
+  {
+   "beat_id": "B07",
+   "start_line": 132,
+   "end_line": 132,
+   "text": "| Cover cracks after 2 hits | Visual stage | **implemented** | `scripts/cover.gd` (`HITS_TO_CRACK := 2`); no test checks the cracked stage |"
+  },
+  {
+   "beat_id": "B08",
+   "start_line": 149,
+   "end_line": 153,
+   "text": "| 2. Brick Quarter, 3 medium tanks | **tested** | `scenes/main.tscn`; every A9 and A10 game test runs it |\n| 1. Outskirts (tutorial) | **proposed** | |\n| 3. Rail Yard | **proposed** | |\n| 4. River Bridge | **proposed** | |\n| 5. Factory Ruins, Iron Warden in three phases with artillery | **proposed** | |"
+  },
+  {
+   "beat_id": "B09",
+   "start_line": 130,
+   "end_line": 130,
+   "text": "| E (A4: use pickup) | Use pickup | **proposed**; E now turns the turret, so a pickup key would need another binding |"
+  },
+  {
+   "beat_id": "B11",
+   "start_line": 203,
+   "end_line": 203,
+   "text": "| Enemy AI | A4 planned \"patrol → seek cover → fire with line of sight → reposition when cover cracks\". Built in A9 as a four-state machine, PATROL / CHASE / ATTACK / TAKE_COVER, with a 0.1 s decision clock and hysteresis; it takes cover at ≤ 40 % health and moves when its wall **breaks** (not when it cracks) | **tested** | `tests/test_ai_r1_notice.gd` … `test_ai_r11_unstick.gd`, `test_ai_f2_hysteresis.gd`, `test_ai_debug.gd`, `test_ai_pin.gd`; CPU budget `tests/cost_ai.gd` |"
+  },
+  {
+   "beat_id": "B13",
+   "start_line": 213,
+   "end_line": 213,
+   "text": "- **Sprite overlap:** enemy collision bodies never sink in by more than 1.1 px, but their 88.5 px sprites are drawn over each other on 13–69 % of ticks (A10 audit). Visual only; not fixed."
+  },
+  {
+   "beat_id": "B14",
+   "start_line": 205,
+   "end_line": 205,
+   "text": "| Save data | A4 planned unlocked levels and stars in a ConfigFile. Built in A10: the best round time in `user://save.json` (version first, whole-file validation, temp file then rename, warn and keep playing) | **tested** | `tests/test_save_store.gd`, `tests/test_save_isolation.gd` |"
+  },
+  {
+   "beat_id": "B15",
+   "start_line": 207,
+   "end_line": 207,
+   "text": "| Testing | headless tests at 30, 60, 144 fps through `scripts/run-a10-checks.sh` and `scripts/run-baseline.sh` | — | `TEST-REPORT.md` |"
+  },
+  {
+   "beat_id": "B16",
+   "start_line": 206,
+   "end_line": 206,
+   "text": "| Export | Windows Desktop preset; release build played on my machine only | **implemented** | `evidence/a10/export/` (pack listing, SHA-256, editor-vs-export log) |"
+  },
+  {
+   "beat_id": "B18",
+   "start_line": 202,
+   "end_line": 202,
+   "text": "| Platform target | Windows 11 PC, 60 FPS at 1920×1080 | **implemented** | the exported build ran on my machine; 60 FPS at 1920×1080 was not measured; CPU budgets in `PERFORMANCE.md` |"
+  }
+ ],
+ "evidence": [
+  {
+   "path": "evidence/01-preset-no-templates.png",
+   "sha256": "130f875dd08bacbc0c2cdec598be8a7da4e78ac10e96cd02b236ce6455ec1f41",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B16: my editor screenshot, no export templates (17 Dec)"
+  },
+  {
+   "path": "evidence/02-export-pack.log",
+   "sha256": "3fa1c5562405ac009cfac2a6a1f5f1333ba7a09e4ca3a2cd9ed6f667be23fd3a",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B16: export-pack exit=0"
+  },
+  {
+   "path": "evidence/03a-pack-listing-first.txt",
+   "sha256": "ec7e6b6eca9481dc574047d8955ad6fb10fbb2599176767907225908cee51b43",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B16: first pack, 147 files, 13 scenes"
+  },
+  {
+   "path": "evidence/03b-pack-listing-final.txt",
+   "sha256": "2b2a6b5df332863f24098647bfd0774650f34bcfafb65af342c1146591640f04",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B16: final pack, 121 files, 5 scenes"
+  },
+  {
+   "path": "evidence/04-export-release-no-templates.log",
+   "sha256": "897d34e83961143a7ba76a9c789257eb3d608ea7edef7e9e6985d605de5d1671",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B16: export-release exit=1 naming the two missing templates"
+  },
+  {
+   "path": "evidence/06-export-release.log",
+   "sha256": "297e826730b824189553d03d8c1d65d9dd13e944b9a4fe6e0ef042302a027a4a",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B17: export-release exit=0"
+  },
+  {
+   "path": "evidence/07-build-sha256.txt",
+   "sha256": "963de44ac7856ad827fa2e5eefa3a993d80dee76fe67fba3f4a19ad2c572dd72",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B17: SHA-256 of walker-TANK.exe and .pck, source 67162a9"
+  },
+  {
+   "path": "evidence/08-exported-menu-best.png",
+   "sha256": "ca423c351fd9ea33f1a0945b3d5e2a897846b6bf3b46546c993ccfa1f782b60d",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B17: my screenshot of the exported build, Best: 46.32 s (17 Dec)"
+  },
+  {
+   "path": "evidence/8780c5d__scripts_ai_enemy_fsm.gd",
+   "sha256": "3d23c5be3a41e71f48a93ea81ec31810f36b22bac501a82ee144e3582c75c05e",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B11: DECISION_TICK := 0.1, LOSE_TIME := 2.0, four states"
+  },
+  {
+   "path": "evidence/8780c5d__scripts_cover.gd",
+   "sha256": "8119edbb208ac88a2f33ba81a7d5fd8b12e62a79d789aafb37de911260077f55",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B07: HITS_TO_CRACK := 2 (line 5), HITS_TO_BREAK := 4"
+  },
+  {
+   "path": "evidence/8780c5d__scripts_main.gd",
+   "sha256": "f4dcf407c47cee63592a83c96370e5e1411eac087972d077799636c9c2ea3828",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B07: func shake() (line 287); music_set_paused"
+  },
+  {
+   "path": "evidence/8780c5d__scripts_tank.gd",
+   "sha256": "5b1a5f217613cee1447ba86c34ceed7ffbc18a71436b47cfd010c9c301f8426e",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B07: reload_time := 0.8 (line 29), invuln_left = 0.3 (line 253)"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_ai_r2_wall.gd",
+   "sha256": "0e283f4ca633901b45df05770b6c9c2f153d1a009cd1be1ebe059480d942b8be",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B03: the test named for cover breaking after 4 hits"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_keyboard_aim.gd",
+   "sha256": "4ac805d0a47896bef3971430ac033d0e8f914f303a13df947410c7c1b0fbbff7",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B06: the keyboard aim test"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_pause.gd",
+   "sha256": "54e979a060bbc1f6517f015723797370de6b49e87211fb1e958e6c118cd719d4",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B04: the pause test"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_respawn_message.gd",
+   "sha256": "d3b7a1524cc1d916c142e19ab1f64a56720da034092cd919d5fbb7bdb34ac843",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B12, B13: respawn message test"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_respawn_rules.gd",
+   "sha256": "f323840561dfbcf074c06d3ccfd20a3a2837c16c096490b95b3e9a596d854194",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B12, B13: respawn rules test"
+  },
+  {
+   "path": "evidence/8780c5d__tests_test_save_store.gd",
+   "sha256": "26ecce2d26b5a755b159e258a332797cdc2094de039ccc4042a82831df0f24b7",
+   "method": "git show 8780c5d:<path> (the game-source revision shown)",
+   "supports": "B05: the save store test"
+  },
+  {
+   "path": "evidence/appdata-backstop.txt",
+   "sha256": "ceba6391a35a94494eefb07c6c89bd88c97a7c1ce6be9608b0f8460a31c28b58",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B15: user:// with and without with-scratch.sh (evidence/a10/appdata-backstop.txt)"
+  },
+  {
+   "path": "evidence/EDITOR-VS-EXPORT.md",
+   "sha256": "bf75e17c9f573525c6d873605bd27594b7aec5f23cf42cb74f8182b7c62ced94",
+   "method": "copied byte-for-byte from evidence/a10/ in the repository (export/ or the folder root)",
+   "supports": "B17, B23: the build played by me; brick materials corrected 19 Dec"
+  },
+  {
+   "path": "evidence/f4ac869__CHANGE-BRIEF.md",
+   "sha256": "de0d42f9d0e92217b11e7bf492ee20da415ad6aa706c36d8e939bfa8c2e27217",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B12, B14: what 'finished' means for the FSM; save rules and the load table; R1-R6"
+  },
+  {
+   "path": "evidence/f4ac869__FRICTIONAL.md",
+   "sha256": "9116448fcad20a60119690540fa7f686a4c79b9250bd55820205dfa099c6bb20",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B19-B23: the five Supervisory Capacities and their commits; the A5 correction"
+  },
+  {
+   "path": "evidence/f4ac869__GDD.md",
+   "sha256": "50a204c442675303bc07540567277f0b335fed5f0318d1c653535470c34b4bec",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "the four labels, the counts 36/22/27/0, every excerpt, A4-vs-build differences, known limitations"
+  },
+  {
+   "path": "evidence/f4ac869__PERFORMANCE.md",
+   "sha256": "e57671edc27295b9efe1d65f2ec2e9375add972e4e4e7ce372b63ba32a7b0920",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B18: AI cost 0.0161-0.0165 ms, budget 0.05, the A9 control run"
+  },
+  {
+   "path": "evidence/f4ac869__PITCH-LEDGER.md",
+   "sha256": "2d984c1922b02ba8df43284fdd63a28e062e7593f2d077180553576034925af3",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B10: the five A8 items, 16 Dec predictions and outcomes"
+  },
+  {
+   "path": "evidence/f4ac869__SOURCES.md",
+   "sha256": "7bf4ef3e25f53e1e02155cd3efe9600cf2a7e90b703e4f51acd6103d69737aac",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B26: stage reached Export; the labor-separation disclosure"
+  },
+  {
+   "path": "evidence/f4ac869__TEST-REPORT.md",
+   "sha256": "c133a3cc51e96dc7624044b90eb9fda6a2417a286c1c50dfad118ff61f54866b",
+   "method": "copied byte-for-byte from the repository working tree at HEAD f4ac869 (documents only changed since 8780c5d)",
+   "supports": "B03-B07, B13, B15: test counts, failed-first results, audit before/after, isolation, not-tested list"
+  },
+  {
+   "path": "evidence/film1__CAPTURE.md",
+   "sha256": "88c60cb8a980ea739849095a355d73d95242b786ed280e6fee530621ed767f60",
+   "method": "copied from ../walker-tank-a10-walkthrough/ (film 1, same revision 8780c5d)",
+   "supports": "B03-B07, B11, B12: how film 1's takes of 8780c5d were made (scripted input, film-appdata)"
+  },
+  {
+   "path": "evidence/film1__relaunch-inputs.jsonl",
+   "sha256": "3a709509c6a5cac8eda13698deef2df87e18a0734c2e69699ee3d43315086bbd",
+   "method": "copied from ../walker-tank-a10-walkthrough/ (film 1, same revision 8780c5d)",
+   "supports": "B05: the relaunch take, Best: 50.35 s after a new process"
+  },
+  {
+   "path": "evidence/film1__round-inputs.jsonl",
+   "sha256": "41825beb89ea72b214a64bbfd568c1b04cf78cba80df199570efb8c0b67eb4b2",
+   "method": "copied from ../walker-tank-a10-walkthrough/ (film 1, same revision 8780c5d)",
+   "supports": "B03-B07, B11, B12: event frames of the round take (wall hits, Q/E, F3, states, pause, respawn)"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+# APPDATA backstop check, 2026-12-16 17:33, Windows 11, Godot 4.7.2
+## without override
+USER_DATA_DIR=C:/Users/HP/AppData/Roaming/Godot/app_userdata/walker-TANK
+APPDATA_ENV=C:\Users\HP\AppData\Roaming
+## with scripts/with-scratch.sh
+USER_DATA_DIR=D:/CSYE7270/assignment2/scratch-appdata/Godot/app_userdata/walker-TANK
+APPDATA_ENV=D:/CSYE7270/assignment2/scratch-appdata

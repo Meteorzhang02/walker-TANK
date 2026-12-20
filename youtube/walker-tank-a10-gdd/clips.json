@@ -1,0 +1,377 @@
+{
+ "B06": {
+  "kind": "capture",
+  "frames": 519,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "round",
+    "start": 340,
+    "end": 400,
+    "label": "E, then Q, turn the turret"
+   }
+  ],
+  "held_frames": 459,
+  "window_frames": 60,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B02": {
+  "kind": "labels",
+  "frames": 905,
+  "states": 7,
+  "cue_times": [
+   [
+    3.41,
+    0
+   ],
+   [
+    7.75,
+    1
+   ],
+   [
+    11.13,
+    2
+   ],
+   [
+    15.41,
+    3
+   ],
+   [
+    16.45,
+    4
+   ],
+   [
+    22.03,
+    5
+   ]
+  ]
+ },
+ "B03": {
+  "kind": "capture",
+  "frames": 442,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "round",
+    "start": 394,
+    "end": 514,
+    "label": "hits 1–4 on one wall; rubble at hit 4"
+   }
+  ],
+  "held_frames": 322,
+  "window_frames": 120,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B04": {
+  "kind": "capture",
+  "frames": 510,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "round",
+    "start": 1440,
+    "end": 1669,
+    "label": "destroyed, then Esc: PAUSED, until Resume"
+   }
+  ],
+  "held_frames": 281,
+  "window_frames": 229,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B05": {
+  "kind": "capture",
+  "frames": 486,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "relaunch",
+    "start": 0,
+    "end": 200,
+    "label": "new process, same save folder: Best: 50.35 s"
+   }
+  ],
+  "held_frames": 286,
+  "window_frames": 200,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B07": {
+  "kind": "capture_cards",
+  "frames": 508,
+  "states": 5,
+  "cue_times": [
+   [
+    3.77,
+    0
+   ],
+   [
+    4.59,
+    1
+   ],
+   [
+    7.69,
+    2
+   ],
+   [
+    10.43,
+    3
+   ]
+  ],
+  "segments": [
+   {
+    "take": "round",
+    "start": 404,
+    "end": 470,
+    "label": "hit 2: the wall cracks"
+   }
+  ],
+  "held_frames": 442,
+  "window_frames": 66,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B08": {
+  "kind": "proposed",
+  "frames": 539,
+  "states": 5,
+  "cue_times": [
+   [
+    2.97,
+    0
+   ],
+   [
+    6.59,
+    1
+   ],
+   [
+    9.37,
+    2
+   ],
+   [
+    12.79,
+    3
+   ]
+  ]
+ },
+ "B09": {
+  "kind": "diff",
+  "frames": 546,
+  "states": 4,
+  "cue_times": [
+   [
+    3.03,
+    0
+   ],
+   [
+    8.07,
+    1
+   ],
+   [
+    12.93,
+    2
+   ]
+  ]
+ },
+ "B10": {
+  "kind": "ledger",
+  "frames": 870,
+  "states": 6,
+  "cue_times": [
+   [
+    7.37,
+    0
+   ],
+   [
+    14.65,
+    1
+   ],
+   [
+    16.01,
+    2
+   ],
+   [
+    21.09,
+    3
+   ],
+   [
+    25.09,
+    4
+   ]
+  ]
+ },
+ "B11": {
+  "kind": "capture",
+  "frames": 528,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "round",
+    "start": 800,
+    "end": 1200,
+    "label": "F3 debug view: CHASE 0:01, ATTACK 0:02, PATROL 0:04, TAKE_COVER 0:10"
+   }
+  ],
+  "held_frames": 128,
+  "window_frames": 400,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B12": {
+  "kind": "capture",
+  "frames": 449,
+  "states": 1,
+  "cue_times": [],
+  "segments": [
+   {
+    "take": "round",
+    "start": 200,
+    "end": 262,
+    "label": "start menu: Enter starts the round"
+   },
+   {
+    "take": "round",
+    "start": 1660,
+    "end": 1762,
+    "label": "Resume; YunqiZ respawns 1.6 s later"
+   }
+  ],
+  "held_frames": 285,
+  "window_frames": 164,
+  "plaques": "film 1 take · REAL CAPTURE · revision 8780c5d · scripted input — not a playtest · HELD LAST FRAME on the hold"
+ },
+ "B13": {
+  "kind": "audit",
+  "frames": 673,
+  "states": 5,
+  "cue_times": [
+   [
+    1.39,
+    0
+   ],
+   [
+    11.13,
+    1
+   ],
+   [
+    14.99,
+    2
+   ],
+   [
+    17.75,
+    3
+   ]
+  ]
+ },
+ "B14": {
+  "kind": "loadtable",
+  "frames": 893,
+  "states": 10,
+  "cue_times": [
+   [
+    8.49,
+    0
+   ],
+   [
+    10.41,
+    1
+   ],
+   [
+    12.73,
+    2
+   ],
+   [
+    16.75,
+    3
+   ],
+   [
+    18.67,
+    4
+   ],
+   [
+    20.13,
+    5
+   ],
+   [
+    21.59,
+    6
+   ],
+   [
+    24.73,
+    7
+   ],
+   [
+    26.61,
+    8
+   ]
+  ]
+ },
+ "B15": {
+  "kind": "isolation",
+  "frames": 450,
+  "states": 4,
+  "cue_times": [
+   [
+    2.91,
+    0
+   ],
+   [
+    7.41,
+    1
+   ],
+   [
+    8.87,
+    2
+   ]
+  ]
+ },
+ "B16": {
+  "kind": "export1",
+  "frames": 555,
+  "states": 5,
+  "cue_times": [
+   [
+    2.67,
+    0
+   ],
+   [
+    4.49,
+    1
+   ],
+   [
+    10.15,
+    2
+   ],
+   [
+    12.69,
+    3
+   ]
+  ]
+ },
+ "B17": {
+  "kind": "export2",
+  "frames": 637,
+  "states": 4,
+  "cue_times": [
+   [
+    5.77,
+    0
+   ],
+   [
+    9.49,
+    1
+   ],
+   [
+    17.93,
+    2
+   ]
+  ]
+ },
+ "B18": {
+  "kind": "price",
+  "frames": 542,
+  "states": 1,
+  "cue_times": []
+ }
+}
